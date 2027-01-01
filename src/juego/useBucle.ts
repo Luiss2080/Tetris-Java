@@ -1,5 +1,5 @@
 /** Reloj de la pantalla de juego: avanza a paso fijo y reparte sonidos y efectos. */
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { sonar, type Efecto } from '../audio/sonidos'
 import { COLORES } from '../dibujo/colores'
 import type { Efectos } from '../dibujo/particulas'
@@ -42,9 +42,14 @@ function repartir({ quien, evento }: Aviso, o: Opciones): void {
 /** Devuelve un contador que cambia cuando hay que refrescar los marcadores. */
 export function useBucle(opciones: Opciones): number {
   const [cambios, setCambios] = useState(0)
+  // El reloj no debe reiniciarse en cada repintado, o se perdería tiempo de juego.
+  const ultimas = useRef(opciones)
+  useEffect(() => {
+    ultimas.current = opciones
+  })
+  const { sesion, corriendo, velocidad } = opciones
 
   useEffect(() => {
-    const { sesion, corriendo, velocidad, repetir, alTerminar } = opciones
     if (!corriendo) return
     let cuadro = 0
     let antes = performance.now()
@@ -55,18 +60,18 @@ export function useBucle(opciones: Opciones): number {
       antes = ahora
       while (acumulado >= PASO_MS && !sesion.terminada) {
         acumulado -= PASO_MS
-        repetir(PASO_MS)
+        ultimas.current.repetir(PASO_MS)
         sesion.paso()
       }
       const avisos = sesion.recoger()
-      avisos.forEach((a) => repartir(a, opciones))
+      avisos.forEach((a) => repartir(a, ultimas.current))
       if (avisos.length || ++n % 6 === 0) setCambios((c) => c + 1)
-      if (sesion.terminada) alTerminar()
+      if (sesion.terminada) ultimas.current.alTerminar()
       else cuadro = requestAnimationFrame(ciclo)
     }
     cuadro = requestAnimationFrame(ciclo)
     return () => cancelAnimationFrame(cuadro)
-  })
+  }, [sesion, corriendo, velocidad])
 
   return cambios
 }
