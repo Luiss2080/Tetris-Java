@@ -11,11 +11,11 @@ const LEGALES = [['/privacidad', 'Privacidad'], ['/terminos', 'Términos'], ['/c
 export function Pie({ alPreguntar }: { alPreguntar: () => void }) {
   const columnas = MENUS.filter((m) => m.id !== 'hornada')
   return (
-    <footer className="relative border-t-4 border-maiz bg-panel bg-[linear-gradient(var(--borde)_1px,transparent_1px)] bg-[length:100%_2.5rem]">
+    <footer className="fondo-plano relative border-t-4 border-maiz">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 pb-24 pt-10">
         <BandaPie alPreguntar={alPreguntar} />
         <div className="flex flex-wrap justify-center gap-x-14 gap-y-8 text-center">
-          <div className="flex max-w-60 flex-col items-center gap-3">
+          <div className="flex max-w-72 flex-col items-center gap-3">
             <img src="/favicon.svg" alt="" className="size-16" />
             <b className="font-titulo text-2xl">Hornada</b>
             <p className="m-0 text-sm text-suave">Encaja ladrillos, completa hiladas y aprende a no dejar huecos.</p>
