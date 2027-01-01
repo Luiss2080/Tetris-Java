@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Trophy } from 'lucide-react'
+import { MuroRoto } from '../arte/MuroRoto'
 import { claseBoton } from '../componentes/claseBoton'
 import { Segmentos } from '../componentes/Campos'
 import { numero, tiempo } from '../componentes/formato'
@@ -30,14 +30,14 @@ export function Records() {
       <Encabezado etiqueta="Guardado en este equipo" titulo="Tus mejores" resalte="muros" texto="Los diez mejores resultados de cada modo y las cifras de todo lo que llevas construido." />
       <Segmentos etiqueta="Modo" valor={modo} alElegir={setModo} opciones={(Object.keys(MODOS) as Modo[]).map((m) => [m, MODOS[m].nombre])} />
       {lista.length ? (
-        <div className="w-full overflow-x-auto rounded-2xl border border-borde bg-panel">
+        <div className="ladrillo w-full overflow-x-auto pt-1">
           <table className="w-full border-collapse text-center tabular-nums">
             <thead>
               <tr className="text-suave">{['Puesto', 'Puntos', 'Líneas', 'Tiempo', 'Fecha'].map((t) => <th key={t} className="p-2">{t}</th>)}</tr>
             </thead>
             <tbody>
               {lista.map((r, i) => (
-                <tr key={i} className="border-t border-borde">
+                <tr key={i} style={{ animationDelay: `${i * 45}ms` }} className="cae border-t border-borde hover:bg-fondo">
                   <td className="p-2 font-titulo font-extrabold text-maiz">{i + 1}</td>
                   <td>{numero(r.puntos)}</td>
                   <td>{r.lineas}</td>
@@ -49,15 +49,15 @@ export function Records() {
           </table>
         </div>
       ) : (
-        <div className="flex w-full flex-col items-center gap-3 rounded-2xl border border-dashed border-borde p-8 text-center">
-          <Trophy aria-hidden className="size-12 text-maiz" />
+        <div className="ladrillo flex w-full flex-col items-center gap-3 p-8 text-center">
+          <MuroRoto className="w-48" />
           <p className="m-0">Todavía no hay marcas en {MODOS[modo].nombre}.</p>
           <Link to={`/jugar/${modo}`} className={claseBoton('brasa')}>Levantar el primer muro</Link>
         </div>
       )}
       <dl className="m-0 grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
         {cifras.map(([n, v]) => (
-          <div key={n} className="rounded-2xl border border-borde bg-panel p-3 text-center">
+          <div key={n} className="ladrillo alzar p-3 text-center">
             <dt className="text-sm text-suave">{n}</dt>
             <dd className="m-0 font-titulo text-xl font-extrabold">{v}</dd>
           </div>
