@@ -1,5 +1,6 @@
 import type { NivelIA } from '../ia/niveles'
 import type { Reparto } from '../motor/aleatorio'
+import type { Sombrero } from '../taller/coleccion'
 import type { Almacen } from './almacen'
 
 export type Orden = 'izq' | 'der' | 'abajo' | 'rotar' | 'rotarInv' | 'caida' | 'reserva' | 'pausa' | 'piloto' | 'pista'
@@ -31,6 +32,8 @@ export interface Ajustes {
   pista: boolean
   nota: boolean
   ataques: boolean
+  esmaltado: string
+  sombrero: Sombrero['id']
 }
 
 export const AJUSTES_BASE: Ajustes = {
@@ -41,6 +44,7 @@ export const AJUSTES_BASE: Ajustes = {
   },
   demora: 150, repeticion: 45, fantasma: true, siguientes: 3, reparto: 'bolsa', fijadoInmediato: false,
   nivelInicial: 1, nivelIA: 'oficial', velocidadIA: 2, pista: false, nota: true, ataques: true,
+  esmaltado: 'fabrica', sombrero: 'casco',
 }
 
 export function cargarAjustes(almacen: Almacen): Ajustes {
