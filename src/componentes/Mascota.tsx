@@ -1,5 +1,5 @@
 /** Tito, el hornero albañil. */
-export type Animo = 'normal' | 'feliz' | 'preocupado'
+export type Animo = 'normal' | 'feliz' | 'preocupado' | 'dormido'
 
 export function Mascota({ animo = 'normal', className = '' }: { animo?: Animo; className?: string }) {
   return (
@@ -11,7 +11,9 @@ export function Mascota({ animo = 'normal', className = '' }: { animo?: Animo; c
       <path d="M50 38c2-20 42-24 50-2Z" fill="#f5b83d" />
       <rect x="46" y="36" width="58" height="6" rx="3" fill="#d99a1e" />
       <path d="m95 50 20 5-20 7z" fill="#4a2c1a" />
-      {animo === 'feliz' ? (
+      {animo === 'dormido' ? (
+        <path d="M76 50q6 7 12 0" fill="none" stroke="#231019" strokeWidth="4" strokeLinecap="round" />
+      ) : animo === 'feliz' ? (
         <path d="M76 52q6-8 12 0" fill="none" stroke="#231019" strokeWidth="4" strokeLinecap="round" />
       ) : (
         <>
