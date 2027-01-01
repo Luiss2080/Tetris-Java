@@ -87,7 +87,7 @@ export function ModuloLista({ modulo, def }: { modulo: Modulo; def: Definicion }
           ))}
         </div>
       )}
-      <section aria-label={modulo.nombre} className="overflow-hidden rounded-3xl border border-borde bg-panel">
+      <section aria-label={modulo.nombre} className="overflow-hidden ladrillo pt-1">
         {!datos && !error && <p role="status" className="p-10 text-center text-suave">Contando ladrillos…</p>}
         {(error || (datos && !datos.filas.length)) && (
           <div className="flex flex-col items-center gap-3 p-10 text-center">
