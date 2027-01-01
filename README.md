@@ -18,6 +18,10 @@ mascota propios (Tito, un hornero albañil). No está afiliado a Tetris ni a sus
 | ![Pantalla de ingreso con acceso rápido de desarrollo](docs/screenshots/ingreso.png) | ![Tabla de posiciones de maratón](docs/screenshots/clasificacion.png) |
 | **Duelo contra el piloto** | **Piloto automático** |
 | ![Duelo con el tablero del rival](docs/screenshots/duelo.png) | ![El piloto completando líneas](docs/screenshots/piloto.png) |
+| **Panel: portada** | **Panel: marcas** |
+| ![Portada del panel con contadores y avisos](docs/screenshots/panel-inicio.png) | ![Listado de marcas con cifras, pestañas y tabla](docs/screenshots/panel-marcas.png) |
+| **Panel: detalle** | **Panel: roles** |
+| ![Modal de dos columnas con la repetición comprobada](docs/screenshots/panel-modal.png) | ![Matriz de permisos por rol](docs/screenshots/panel-roles.png) |
 
 <p align="center"><img src="docs/screenshots/movil.png" width="260" alt="Juego en un teléfono con botonera táctil" /></p>
 
@@ -33,6 +37,9 @@ mascota propios (Tito, un hornero albañil). No está afiliado a Tetris ni a sus
 - **Progreso:** récords por modo, estadísticas, once logros y repetición de la última partida. Sin cuenta, todo queda en el navegador.
 - **Cuentas (opcionales):** roles de jugador, moderador y administrador, recuperación de contraseña, perfil,
   sincronización, clasificación por modo y reto diario.
+- **Panel de gestión** (`/panel`, moderación y administración): jugadores, marcas (anular, restaurar, borrar),
+  clasificaciones, reto diario, logros, auditoría, permisos del moderador y ajustes de redes y contacto. Listados con
+  búsqueda, filtros, pestañas, orden y paginación en el servidor, exportación CSV y buscador con Ctrl K.
 
 ## Inicio rápido
 
@@ -43,7 +50,7 @@ npm ci
 npm run dev        # http://localhost:5320
 ```
 
-En Windows basta con `ejecutar.bat`. Para producción: `npm run build` y `npm run preview`.
+En Windows basta con `ejecutar.bat`: la primera vez prepara la base (con MySQL en marcha) y arranca la web y la API. Para producción: `npm run build` y `npm run preview`.
 
 ## Cuentas, API y base de datos
 
@@ -71,7 +78,8 @@ origen.
 
 ## Contacto y redes
 
-Copia `.env.example` a `.env` y completa lo que tengas (WhatsApp, correo, TikTok, Instagram, Facebook y X). Lo que
+Se editan en **Panel > Ajustes** (solo enlaces `https://`; lo vacío no se muestra). Lo que nunca se guardó allí sale
+del entorno: copia `.env.example` a `.env` y completa lo que tengas (WhatsApp, correo, TikTok, Instagram, Facebook y X). Lo que
 quede vacío no se muestra.
 
 ## Controles
@@ -93,6 +101,7 @@ src/juego/         Sesión, cierre de partida, reloj y entrada
 src/persistencia/  Ajustes, récords y logros detrás de la interfaz Almacen
 src/dibujo, audio/ Lienzo, partículas y sonido sintetizado
 src/componentes, paginas, diseno/  Interfaz React
+src/panel/         Panel de gestión (se descarga aparte)
 src/sitio, chat, widgets/  Web pública, respuestas de Tito y ventanas flotantes
 src/compartido, cuenta/    Reglas y verificación comunes con la API; sesión y sincronización
 server/                    API (Fastify + mysql2), migraciones, semilla y pruebas
@@ -111,12 +120,13 @@ nunca actuaba; ahora se cuentan las que la jugada elimina. No es una red entrena
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-106 pruebas (incluyen el porte de las 42 pruebas JUnit de la versión en Java). Las 13 de la API usan la base
+115 pruebas (incluyen el porte de las 42 pruebas JUnit de la versión en Java). Las 22 de la API usan la base
 `hornada_web_test` y se omiten si no se ejecutó `db:crear` (como en CI). La interfaz no tiene pruebas automáticas.
 
 ## Lo que todavía no existe
 
-El panel de administración. Moderar marcas y asignar roles ya existe en la API, todavía sin pantallas.
+No hay roles nuevos (los tres son fijos), papelera ni importación de datos. La interfaz del panel no tiene pruebas
+automáticas.
 
 ## 🤝 Contribuir
 
