@@ -2,7 +2,7 @@
 import type { Pieza } from '../motor/piezas'
 import { apoyar, copiar, estampar, limpiarFilas, type Rejilla } from '../motor/tablero'
 import { ordenar, type Movimiento } from './buscar'
-import { analizar, PESOS_FINOS, type Analisis } from './evaluar'
+import { analizar, PESOS_FINOS, puntuar, type Analisis } from './evaluar'
 
 export function analizarMovimiento(g: Rejilla, m: Movimiento): Analisis {
   const rejilla = copiar(g)
@@ -23,20 +23,16 @@ const FRASES: [number, string][] = [
   [0, 'Esa pared queda chueca'],
 ]
 
-/** Nota de 0 a 100 según el puesto de la colocación entre todas las posibles. */
+/** Puntos que resta cada unidad de diferencia con la mejor colocación. */
+const RIGOR = 25
+
+/** Nota de 0 a 100 según cuánto se aleja la colocación de la mejor posible. */
 export function calificar(antes: Rejilla, puesta: Pieza): Veredicto {
   const despues = copiar(antes)
   estampar(despues, puesta)
-  const clave = JSON.stringify(despues)
-  const lista = ordenar(antes, puesta.tipo, { pesos: PESOS_FINOS })
-  const puesto = lista.findIndex((m) => {
-    const prueba = copiar(antes)
-    estampar(prueba, { tipo: m.tipo, x: m.x, y: m.y, rot: m.rot })
-    return JSON.stringify(prueba) === clave
-  })
-  const mejor = lista[0]?.puntuacion ?? 0
-  const peor = lista.at(-1)?.puntuacion ?? 0
-  const valor = puesto < 0 ? peor : lista[puesto].puntuacion
-  const nota = mejor === peor ? 100 : Math.round(((valor - peor) / (mejor - peor)) * 100)
+  const lineas = limpiarFilas(despues).length
+  const valor = puntuar(analizar(despues, lineas), PESOS_FINOS)
+  const mejor = ordenar(antes, puesta.tipo, { pesos: PESOS_FINOS })[0]?.puntuacion ?? valor
+  const nota = Math.round(Math.min(100, Math.max(0, 100 - (mejor - valor) * RIGOR)))
   return { nota, texto: (FRASES.find(([min]) => nota >= min) as [number, string])[1] }
 }
