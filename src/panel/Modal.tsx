@@ -24,9 +24,9 @@ export function Modal({ ficha, titulo, icono: Icono, alCerrar, pie, children, al
 
   return createPortal(
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-3" onMouseDown={(e) => e.target === e.currentTarget && alCerrar()}>
-      <div ref={caja} role="dialog" aria-modal="true" aria-labelledby={id} className="aparece grid max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-y-auto rounded-3xl border border-borde bg-panel shadow-2xl md:grid-cols-[2fr_3fr] md:overflow-hidden">
+      <div ref={caja} role="dialog" aria-modal="true" aria-labelledby={id} className="cae grid max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-y-auto rounded-2xl border-4 border-[#a8321b] bg-panel shadow-[0_10px_0_#4a1c12,0_30px_60px_-20px_#000] md:grid-cols-[2fr_3fr] md:overflow-hidden">
         <aside className={`flex flex-col items-center justify-center gap-2 p-3 text-center md:gap-4 md:p-5 text-white md:overflow-y-auto ${peligro ? 'bg-[linear-gradient(160deg,#a8321b,#4a1230)]' : 'bg-[linear-gradient(160deg,#a8321b,#5b2a6e_55%,#0b5f57)]'}`}>
-          <span className="flota grid size-16 place-items-center rounded-2xl bg-white/15 max-md:hidden"><Icono aria-hidden className="size-8" /></span>
+          <span className="arco grid h-24 w-20 shrink-0 place-items-center border-4 border-[#f5b83d] bg-black/35 pt-3 max-md:hidden"><Icono aria-hidden className="size-8" /></span>
           <p className="m-0 break-words font-titulo text-xl font-extrabold">{ficha.titulo}</p>
           <p className="m-0 w-full rounded-2xl bg-black/25 p-2 md:p-3">
             <span className="block text-xs font-bold uppercase tracking-widest text-white/80">{ficha.destacado[0]}</span>
