@@ -19,7 +19,7 @@ export function Cabecera() {
         </Link>
         <nav aria-label="Principal" className="flex gap-1">
           {ENLACES.map(([ruta, nombre, Icono]) => (
-            <NavLink key={ruta} to={ruta} end className={({ isActive }) => `flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-bold no-underline transition ${isActive ? 'bg-maiz text-fondo' : 'text-texto hover:bg-borde'}`}>
+            <NavLink key={ruta} to={ruta} end className={({ isActive }) => `flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-bold no-underline transition ${isActive ? 'bg-maiz text-fondo' : 'text-texto hover:bg-borde'}`}>
               <Icono aria-hidden className="size-4" />
               <span className="max-sm:sr-only">{nombre}</span>
             </NavLink>
