@@ -64,7 +64,7 @@ describe.skipIf(!HAY_BASE)('API de partidas y clasificación', () => {
     const b = await boleto(dani, 'ultra')
     await b.empezar()
     const envio = jugarBot('ultra', b.semilla, { piezas: 20 })
-    banco.reloj.t += envio.pasos * PASO_MS * 3
+    banco.reloj.t += envio.pasos * PASO_MS * 1.2 + 31_000
     expect((await dani.pedir('POST', `/api/partidas/${b.id}`, envio)).estado).toBe(422)
   })
 
