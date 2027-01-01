@@ -57,7 +57,7 @@ export function Ajustes({ modulo }: { modulo: Modulo }) {
     <div className="flex flex-col gap-4">
       <EncabezadoPanel modulo={modulo} />
       <div className="grid items-stretch gap-4 lg:grid-cols-[3fr_2fr]">
-        <form onSubmit={(e) => void guardar(e)} noValidate className="flex flex-col gap-3 rounded-3xl border border-borde bg-panel p-4 text-center">
+        <form onSubmit={(e) => void guardar(e)} noValidate className="flex flex-col gap-3 ladrillo p-4 text-center">
           <div className="grid gap-3 sm:grid-cols-2">
             {CAMPOS.map((c) => {
               const error = errorSitio(c, (valores[c] ?? '').trim())
