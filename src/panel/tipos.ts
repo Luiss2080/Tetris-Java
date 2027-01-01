@@ -19,6 +19,8 @@ export interface Columna {
   icono: LucideIcon
   /** Nombre de la columna para ordenar en el servidor. */
   orden?: string
+  /** Ocupa todo el ancho en las fichas del teléfono. */
+  ancha?: boolean
   celda: (f: Fila) => ReactNode
 }
 
