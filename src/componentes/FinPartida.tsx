@@ -32,7 +32,7 @@ function titulo({ modo, reproductor }: Sesion, ganada: boolean): string {
 export function FinPartida({ sesion, resumen, alRepetir, alVer, alCerrar, nota, desafio }: Props) {
   const { partida } = sesion
   const { ajustes } = useAjustes()
-  const venciste = desafio ? superado(desafio, partida.juego.puntuacion, partida.tiempoMs, resumen.ganada) : false
+  const venciste = desafio && !sesion.usoPiloto ? superado(desafio, partida.juego.puntuacion, partida.tiempoMs, resumen.ganada) : false
   const celebra = venciste || resumen.puesto === 1 || resumen.logros.length > 0 || resumen.encargos.length > 0 || !!resumen.nivelNuevo
   const datos = [
     ['Puntos', numero(partida.juego.puntuacion)],
