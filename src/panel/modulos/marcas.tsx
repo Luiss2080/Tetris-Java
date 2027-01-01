@@ -1,8 +1,9 @@
-import { Ban, CalendarDays, Gamepad2, Layers, Medal, RotateCcw, Timer, ToggleRight, Trash2, Trophy, User } from 'lucide-react'
+import { Ban, CalendarDays, Check, Gamepad2, Layers, Medal, RotateCcw, Timer, ToggleRight, Trash2, Trophy, User } from 'lucide-react'
 import { api } from '../../api/cliente'
 import type { Fila } from '../../compartido/panel'
 import { dia, duracion, modo, momento, num, OPCIONES_MODO, texto } from '../formato'
 import type { Accion, Definicion } from '../tipos'
+import { Hiladas, MiniModo, Pastilla, Persona } from '../Adornos'
 
 const borrar = (f: Fila) => ({
   confirmar: {
@@ -30,13 +31,13 @@ export const marcas: Definicion = {
   uno: 'marca',
   icono: Trophy,
   columnas: [
-    { clave: 'jugador', titulo: 'Jugador', icono: User, orden: 'jugador', celda: (f) => <b>{texto(f.jugador)}</b> },
-    { clave: 'categoria', titulo: 'Modo', icono: Gamepad2, orden: 'categoria', celda: (f) => modo(f.categoria) },
+    { clave: 'jugador', titulo: 'Jugador', icono: User, orden: 'jugador', celda: (f) => <Persona nombre={f.jugador} /> },
+    { clave: 'categoria', titulo: 'Modo', icono: Gamepad2, orden: 'categoria', celda: (f) => <span className="flex items-center justify-center gap-2"><MiniModo modo={f.categoria} /> {modo(f.categoria)}</span> },
     { clave: 'puntos', titulo: 'Puntos', icono: Medal, orden: 'puntos', celda: (f) => num(f.puntos) },
-    { clave: 'lineas', titulo: 'Líneas', icono: Layers, orden: 'lineas', celda: (f) => num(f.lineas) },
+    { clave: 'lineas', titulo: 'Líneas', icono: Layers, orden: 'lineas', celda: (f) => <Hiladas lineas={f.lineas} texto={num(f.lineas)} /> },
     { clave: 'tiempo', titulo: 'Tiempo', icono: Timer, orden: 'tiempo', celda: (f) => duracion(f.tiempo) },
     { clave: 'fecha', titulo: 'Fecha', icono: CalendarDays, orden: 'fecha', celda: (f) => momento(f.fecha) },
-    { clave: 'oculta', titulo: 'Estado', icono: ToggleRight, celda: (f) => <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${f.oculta ? 'border-brasa text-brasa' : 'border-esmalte text-esmalte'}`}>{f.oculta ? 'Anulada' : 'Válida'}</span> },
+    { clave: 'oculta', titulo: 'Estado', icono: ToggleRight, celda: (f) => <Pastilla bien={!f.oculta} icono={f.oculta ? Ban : Check}>{f.oculta ? 'Anulada' : 'Válida'}</Pastilla> },
   ],
   filtros: [
     { nombre: 'categoria', etiqueta: 'Modo', tipo: 'select', opciones: [['', 'Todos'], ...OPCIONES_MODO] },
