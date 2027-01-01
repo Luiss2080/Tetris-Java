@@ -16,7 +16,7 @@ export function Mascota({ animo = 'normal', className = '' }: { animo?: Animo; c
       ) : (
         <>
           <circle cx="82" cy="51" r="6" fill="#fff" />
-          <circle cx="84" cy={animo === 'preocupado' ? 53 : 51} r="3.4" fill="#231019" />
+          <circle cx="84" cy={animo === 'preocupado' ? 53 : 51} r="3.4" fill="#231019" style={{ translate: 'var(--mira-x, 0px) var(--mira-y, 0px)' }} />
         </>
       )}
       {animo === 'preocupado' && <path d="m74 42 15 4" stroke="#4a2c1a" strokeWidth="3" strokeLinecap="round" />}
