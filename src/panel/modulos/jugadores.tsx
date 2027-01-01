@@ -1,9 +1,10 @@
-import { CalendarDays, Mail, Pencil, ShieldCheck, ToggleRight, Trash2, Trophy, User, Users } from 'lucide-react'
+import { CalendarDays, Check, Lock, Mail, Pencil, ShieldCheck, ToggleRight, Trash2, Trophy, User, Users } from 'lucide-react'
 import { api } from '../../api/cliente'
 import { NOMBRE_ROL, ROLES } from '../../compartido/cuentas'
 import type { Fila } from '../../compartido/panel'
 import { dia, modo, num, rol, texto } from '../formato'
 import type { Campo, Definicion, Valores } from '../tipos'
+import { Pastilla, Persona } from '../Adornos'
 
 const ROLES_OPCIONES: [string, string][] = ROLES.map((r) => [r, NOMBRE_ROL[r]])
 const CAMPOS: Campo[] = [
@@ -12,14 +13,14 @@ const CAMPOS: Campo[] = [
   { nombre: 'rol', etiqueta: 'Rol', tipo: 'select', opciones: ROLES_OPCIONES },
 ]
 const estado = (f: Fila) => (f.bloqueado ? 'Suspendida' : 'Activa')
-const pintarEstado = (f: Fila) => <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${f.bloqueado ? 'border-brasa text-brasa' : 'border-esmalte text-esmalte'}`}>{estado(f)}</span>
+const pintarEstado = (f: Fila) => <Pastilla bien={!f.bloqueado} icono={f.bloqueado ? Lock : Check}>{estado(f)}</Pastilla>
 
 export const jugadores: Definicion = {
   vista: 'jugadores',
   uno: 'jugador',
   icono: Users,
   columnas: [
-    { clave: 'nombre', titulo: 'Jugador', icono: User, orden: 'nombre', celda: (f) => <><b className="block">{texto(f.nombre)}</b>{f.demo ? <small className="text-suave">Cuenta de demostración</small> : null}</> },
+    { clave: 'nombre', titulo: 'Jugador', icono: User, orden: 'nombre', celda: (f) => <Persona nombre={f.nombre} nota={f.demo ? 'Cuenta de demostración' : undefined} /> },
     { clave: 'correo', titulo: 'Correo', icono: Mail, orden: 'correo', ancha: true, celda: (f) => <span className="break-all">{texto(f.correo)}</span> },
     { clave: 'rol', titulo: 'Rol', icono: ShieldCheck, orden: 'rol', celda: (f) => rol(f.rol) },
     { clave: 'mejor', titulo: 'Mejor', icono: Trophy, orden: 'mejor', celda: (f) => num(f.mejor) },
