@@ -29,7 +29,7 @@ export function Franja({ encogida }: { encogida: boolean }) {
         <span className="flex items-center gap-2 text-left">
           <span aria-hidden className={`size-2 shrink-0 rounded-full ${conRed ? 'bg-esmalte' : 'bg-maiz'}`} />
           {conRed ? 'Horno encendido' : 'Sin conexión: se juega igual'}
-          <span className="max-sm:hidden">· sin cuentas, tu progreso queda en este navegador</span>
+          <span className="max-sm:hidden">· juega sin cuenta o sincroniza con una</span>
         </span>
         <button type="button" onClick={() => cambiar({ tema: sigue })} aria-label={`Tema ${nombre}. Cambiar de tema`} className="flex min-h-7 cursor-pointer items-center gap-1.5 border-0 bg-transparent text-xs font-bold text-texto">
           <Icono aria-hidden className="size-3.5 text-maiz" /> {nombre}
