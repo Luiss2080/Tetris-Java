@@ -30,8 +30,22 @@ Referencia en `C:\laragon\www\FULIEB-Digital\frontend\src`, de solo lectura; se 
 | Mascota | components/cuenta/UliIngreso.tsx: leído | Tito sigue el cursor, cierra los ojos y se preocupa | Nada relevante |
 | Clave nueva | components/cuenta/CampoClave.tsx: leído | Regla visible y la misma en la API | Nada relevante |
 
-Las redes se configuran en `.env`; editarlas desde Ajustes queda para el panel. Panel, tablas de gestión y modales
-(CrucePass, LaBoutique, VOLTRA) no se han hecho ni leído en este tramo.
+Las redes se editan desde Ajustes del panel y, si allí no se guardó nada, salen de `.env`.
+
+## Panel (tramo 4)
+
+Referencias de solo lectura; se leyó el código, no se levantaron.
+
+| Pieza | Referencia leída | Qué tiene Hornada | Qué faltaba o sigue distinto | Commit |
+|---|---|---|---|---|
+| Menú y cabecera | CrucePass/backend/panel/src/App.jsx: leído en parte | Categorías plegables con contadores, reducción a iconos con memoria, Ctrl K, avisos, fecha y perfil | Fila sin «leído»: archivo no abierto entero | 662f9d6 |
+| Encabezado | CrucePass components/CabeceraPagina.jsx: leído | Migas, icono, etiqueta, título resaltado, texto y acciones | Nada relevante | 3c703e9 |
+| Paginación | CrucePass components/PiePagina.jsx: leído | Resumen, páginas y filas por página, en el servidor | Nada relevante | abe7024 |
+| Filtros, pestañas y tabla | CrucePass pages/Usuarios.jsx: leído | Cifras, filtros, pestañas con conteo, tabla con icono por columna | No se leyeron blocks.jsx, icons.jsx ni los estilos | d0204db |
+| Modal de dos columnas | LaBoutique PanelLateralModal.jsx: leído | Panel de color con dato destacado y contenido sin repetir | Sin fotografías ni lista en el panel de color | eaa6873 |
+| Confirmaciones | LaBoutique Modales/ModalConfirmacion.jsx: leído | Confirmación propia en dos columnas | Nada relevante | 7c7acf4 |
+| Formularios y filtros avanzados | ModalGestion.jsx y ModalFiltrosAvanzados.jsx: leídos en parte | Formulario, contador, chips y reinicio | Fila sin «leído»; no se leyeron los modales de Clientes | 9e2df93 |
+| Segunda referencia | VOLTRA: no leída | | No hecha | |
 
 ## Idea propia
 
