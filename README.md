@@ -23,6 +23,10 @@ mascota propios (Tito, un hornero albañil). No está afiliado a Tetris ni a sus
 | **Panel: detalle** | **Panel: roles** |
 | ![Modal de dos columnas con la repetición comprobada](docs/screenshots/panel-modal.png) | ![Matriz de permisos por rol](docs/screenshots/panel-roles.png) |
 
+| **Temporada de obra** | **Insertable para colegios y negocios** |
+|:---:|:---:|
+| ![Pase, encargos y alacena](docs/screenshots/temporada.png) | ![Generador del marco con vista previa](docs/screenshots/negocios.png) |
+
 <p align="center"><img src="docs/screenshots/movil.png" width="260" alt="Juego en un teléfono con botonera táctil" /></p>
 
 ## Características
@@ -35,6 +39,8 @@ mascota propios (Tito, un hornero albañil). No está afiliado a Tetris ni a sus
 - **Web:** portada con el piloto en vivo y el taller «Pregúntale al maestro», buscador con Ctrl K, chat con Tito,
   preguntas, páginas legales, créditos y novedades. Comparación con la referencia en `docs/comparacion.md`.
 - **Progreso:** récords por modo, estadísticas, once logros y repetición de la última partida. Sin cuenta, todo queda en el navegador.
+- **Obra y temporada:** pase gratuito con doce niveles, tres encargos diarios, esmaltes y sombreros que se ganan jugando.
+- **Compartir:** tarjeta de obra en SVG, reto por enlace (misma semilla, sin servidor) y juego insertable en `/negocios`.
 - **Cuentas (opcionales):** roles de jugador, moderador y administrador, recuperación de contraseña, perfil,
   sincronización, clasificación por modo y reto diario.
 - **Panel de gestión** (`/panel`, moderación y administración): jugadores, marcas (anular, restaurar, borrar),
@@ -98,6 +104,8 @@ quede vacío no se muestra.
 src/motor/         Reglas puras en TypeScript, sin DOM (piezas, tablero, juego, partida, repetición)
 src/ia/            Heurística, búsqueda, niveles, piloto y consejos
 src/juego/         Sesión, cierre de partida, reloj y entrada
+src/taller/        Temporada, encargos, colección, retos, tarjeta e insertable
+src/arte/          Ilustraciones SVG de la obra
 src/persistencia/  Ajustes, récords y logros detrás de la interfaz Almacen
 src/dibujo, audio/ Lienzo, partículas y sonido sintetizado
 src/componentes, paginas, diseno/  Interfaz React
@@ -120,7 +128,7 @@ nunca actuaba; ahora se cuentan las que la jugada elimina. No es una red entrena
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-115 pruebas (incluyen el porte de las 42 pruebas JUnit de la versión en Java). Las 22 de la API usan la base
+124 pruebas (incluyen el porte de las 42 pruebas JUnit de la versión en Java). Las 22 de la API usan la base
 `hornada_web_test` y se omiten si no se ejecutó `db:crear` (como en CI). La interfaz no tiene pruebas automáticas.
 
 ## Lo que todavía no existe
