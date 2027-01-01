@@ -1,6 +1,7 @@
 /** Logos reales de redes (Simple Icons). Solo aparecen las que tienen enlace. */
 import { siFacebook, siInstagram, siTiktok, siWhatsapp, siX } from 'simple-icons'
-import { CONTACTO, type IdRed } from './config'
+import type { IdRed } from './config'
+import { useContacto } from './contacto'
 
 const MARCAS: Record<IdRed, { trazo: string; color: string }> = {
   tiktok: { trazo: siTiktok.path, color: '#000000' },
@@ -19,10 +20,11 @@ export function LogoRed({ red, className = 'size-5' }: { red: IdRed; className?:
 }
 
 export function Redes() {
-  if (!CONTACTO.redes.length) return null
+  const { redes } = useContacto()
+  if (!redes.length) return null
   return (
     <ul className="m-0 flex list-none flex-wrap justify-center gap-2 p-0" aria-label="Redes sociales">
-      {CONTACTO.redes.map((r) => (
+      {redes.map((r) => (
         <li key={r.id}>
           <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={r.nombre} title={r.nombre} style={{ background: MARCAS[r.id].color }} className="grid size-11 place-items-center rounded-full border border-white/20 text-white transition hover:-translate-y-1 hover:brightness-125">
             <LogoRed red={r.id} />
