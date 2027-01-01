@@ -35,9 +35,11 @@ export async function rutasCuenta(app: FastifyInstance, { base, sesiones, config
     const llave = `${peticion.ip}|${correo}`
     const permitido = porIp.intentar(peticion.ip) && porCuenta.intentar(llave)
     exigir(permitido, 429, 'Demasiados intentos. Espera unos minutos.')
-    const fila = await base.una<Usuario & { clave_hash: string }>('SELECT id, nombre, correo, rol, clave_hash FROM usuarios WHERE correo = ?', [correo])
+    const fila = await base.una<Usuario & { clave_hash: string; bloqueado: number }>('SELECT id, nombre, correo, rol, clave_hash, bloqueado FROM usuarios WHERE correo = ?', [correo])
     const correcta = await comprobarClave(clave, fila?.clave_hash ?? senuelo)
     if (!fila || !correcta) throw new ErrorHttp(401, 'El correo o la contraseña no son correctos.')
+    // Solo se avisa a quien acertó la clave.
+    exigir(!fila.bloqueado, 403, 'Esta cuenta está suspendida. Escribe al equipo de Hornada.')
     porCuenta.olvidar(llave)
     await sesiones.abrir(respuesta, fila.id)
     const { id, nombre, rol } = fila
