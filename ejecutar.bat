@@ -1,29 +1,23 @@
 @echo off
 title TetrisIA
-echo.
-echo ========================================
-echo               TETRISIA
-echo ========================================
-echo.
-
 cd /d "%~dp0"
 
-REM bin\ ya no se versiona en git (ver .gitignore), asi que compilamos
-REM siempre antes de ejecutar en vez de asumir que ya existe un build.
-echo Compilando...
-if not exist bin mkdir bin
-javac -d bin src\main\*.java src\logica\*.java src\presentacion\*.java
+where npm >nul 2>nul
 if errorlevel 1 (
-    echo.
-    echo La compilacion fallo. Revisa los errores de arriba.
+    echo Falta Node.js 22 o superior: https://nodejs.org
     pause
     exit /b 1
 )
 
-echo Iniciando el juego...
-echo.
-java -cp bin main.Main
+if not exist node_modules (
+    echo Instalando dependencias...
+    call npm ci
+    if errorlevel 1 (
+        pause
+        exit /b 1
+    )
+)
 
-echo.
-echo El juego ha terminado.
+echo Abriendo el juego en http://localhost:5320
+call npm run dev -- --open
 pause
