@@ -53,9 +53,9 @@ export function Perfil() {
         <h2 className="m-0 text-xl font-extrabold">Tus marcas clasificadas</h2>
         {aviso && <p role="alert" className="m-0 text-sm">{aviso}</p>}
         {marcas.length ? (
-          <ul className="m-0 flex w-full list-none flex-wrap justify-center gap-3 p-0">
+          <ul className="m-0 grid w-full list-none grid-cols-2 gap-3 p-0 sm:flex sm:flex-wrap sm:justify-center">
             {marcas.map((m) => (
-              <li key={m.categoria} className="flex min-w-40 flex-col rounded-2xl bg-fondo p-3">
+              <li key={m.categoria} className="flex flex-col rounded-2xl bg-fondo p-3 max-sm:last:odd:col-span-2 sm:min-w-40">
                 <b className="font-titulo">{nombreDe(m.categoria)}</b>
                 <span className="font-titulo text-2xl font-extrabold text-maiz">{numero(m.puntos)}</span>
                 <span className="text-sm text-suave">{m.partidas === 1 ? '1 partida' : `${m.partidas} partidas`}</span>
