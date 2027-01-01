@@ -17,7 +17,7 @@ const COLUMNAS = [['Puesto', Medal], ['Jugador', User], ['Puntos', Flame], ['Lí
 
 export function TablaClasificacion({ filas, mio }: { filas: FilaTabla[]; mio?: number }) {
   return (
-    <div className="w-full overflow-x-auto rounded-2xl border border-borde bg-panel">
+    <div className="w-full overflow-x-auto ladrillo pt-1">
       <table className="w-full border-collapse text-center text-sm tabular-nums sm:text-base">
         <thead>
           <tr className="text-suave">
