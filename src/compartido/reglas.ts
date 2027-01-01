@@ -1,5 +1,4 @@
 /** Reglas de las partidas que entran en la clasificación. Las usan la web y el servidor. */
-import type { Modo } from '../motor/modos'
 import { AJUSTES_BASE, type Ajustes } from '../persistencia/ajustes'
 
 export const MODOS_CLASIFICADOS = ['maraton', 'sprint', 'ultra', 'duelo'] as const
@@ -16,7 +15,7 @@ export const esClasificado = (m: string): m is ModoClasificado =>
 
 export const categoriaValida = (c: string): c is Categoria => c === 'reto' || esClasificado(c)
 
-export const modoDe = (c: Categoria): Modo => (c === 'reto' ? MODO_RETO : c)
+export const modoDe = (c: Categoria): ModoClasificado => (c === 'reto' ? MODO_RETO : c)
 
 /** Ajustes que cambian el juego y deben coincidir para clasificar. */
 const DE_JUEGO = ['reparto', 'fijadoInmediato', 'nivelInicial', 'nivelIA', 'velocidadIA', 'ataques', 'pista'] as const
