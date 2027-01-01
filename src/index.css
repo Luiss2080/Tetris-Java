@@ -2,6 +2,7 @@
 @import '@fontsource-variable/bricolage-grotesque';
 @import '@fontsource-variable/figtree';
 @import './sitio.css';
+@import './obra.css';
 
 @theme inline {
   --font-titulo: 'Bricolage Grotesque Variable', sans-serif;
