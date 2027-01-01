@@ -55,7 +55,7 @@ export function Buscador({ alCerrar }: { alCerrar: () => void }) {
               <button type="button" onClick={() => abrir(r.ruta)} onPointerEnter={() => setIndice(i)} className={`flex w-full cursor-pointer items-center gap-3 rounded-xl border-0 px-3 py-2 text-left text-texto ${i === indice ? 'bg-borde' : 'bg-transparent'}`}>
                 <span className="loseta">{(() => { const Icono = ICONOS.get(r.ruta) ?? Search; return <Icono aria-hidden className="size-4 text-maiz" /> })()}</span>
                 <span className="min-w-0">
-                <b className="block className="text-sm">{r.titulo}</b>
+                <b className="block text-sm">{r.titulo}</b>
                 <span className="line-clamp-1 text-xs text-suave">{r.detalle}</span>
                 </span>
               </button>
