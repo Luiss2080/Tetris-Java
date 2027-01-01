@@ -1,6 +1,7 @@
 import { Activity, Boxes, CalendarDays, FileText, ScrollText, User } from 'lucide-react'
 import { accion, entidad, ENTIDADES, momento, texto } from '../formato'
 import type { Definicion } from '../tipos'
+import { Persona } from '../Adornos'
 
 export const auditoria: Definicion = {
   vista: 'auditoria',
@@ -8,7 +9,7 @@ export const auditoria: Definicion = {
   icono: ScrollText,
   columnas: [
     { clave: 'fecha', titulo: 'Cuándo', icono: CalendarDays, orden: 'fecha', celda: (f) => momento(f.fecha) },
-    { clave: 'autor', titulo: 'Quién', icono: User, orden: 'autor', celda: (f) => <b>{texto(f.autor)}</b> },
+    { clave: 'autor', titulo: 'Quién', icono: User, orden: 'autor', celda: (f) => <Persona nombre={f.autor} /> },
     { clave: 'accion', titulo: 'Acción', icono: Activity, orden: 'accion', celda: (f) => accion(f.accion) },
     { clave: 'entidad', titulo: 'Módulo', icono: Boxes, orden: 'entidad', celda: (f) => entidad(f.entidad) },
     { clave: 'detalle', titulo: 'Detalle', icono: FileText, ancha: true, celda: (f) => texto(f.detalle) || texto(f.referencia) },
