@@ -16,8 +16,8 @@ export function Restablecer() {
   const [clave, setClave] = useState('')
   const { enviando, error, hecho, alEnviar } = useEnvio(async () => {
     await api('POST', '/api/cuenta/restablecer', { token, clave })
-    // El servidor cierra todas las sesiones de la cuenta.
-    if (usuario) olvidar()
+    // El cambio cierra las sesiones de esa cuenta; si era la de este equipo, se olvida.
+    if (usuario && !(await api<{ usuario: unknown }>('GET', '/api/cuenta')).usuario) olvidar()
     return 'Tu contraseña cambió. Ya puedes ingresar.'
   })
 
