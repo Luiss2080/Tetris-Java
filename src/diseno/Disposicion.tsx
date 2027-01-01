@@ -17,7 +17,7 @@ export function Disposicion() {
     <>
       <Cabecera enJuego={enJuego} />
       <main>
-        <Migas />
+        {!enJuego && <Migas />}
         <Outlet />
       </main>
       {!enJuego && (
