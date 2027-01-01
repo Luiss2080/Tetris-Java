@@ -1,5 +1,5 @@
 /** Estructura de la cabecera, el pie y el menú móvil. */
-import { Award, BookOpen, Bot, Calculator, Cookie, Flame, HelpCircle, Hourglass, Image, Leaf, Megaphone, ScrollText, Settings, ShieldCheck, Swords, Timer, Trophy } from 'lucide-react'
+import { Award, BookOpen, Bot, Calculator, CalendarDays, CircleUserRound, Cookie, Flame, HelpCircle, Hourglass, Image, Leaf, ListOrdered, Megaphone, ScrollText, Settings, ShieldCheck, Swords, Timer, Trophy } from 'lucide-react'
 import { MODOS, type Modo } from '../motor/modos'
 
 export type Icono = typeof Flame
@@ -41,11 +41,14 @@ export const MENUS: Menu[] = [
   {
     id: 'progreso',
     nombre: 'Tu progreso',
-    pie: 'Todo queda en este equipo.',
+    pie: 'Juega sin cuenta o sincroniza con una.',
     enlaces: [
+      { ruta: '/clasificacion', nombre: 'Clasificación', detalle: 'Los muros más altos por modo.', icono: ListOrdered },
+      { ruta: '/jugar/reto', nombre: 'Reto diario', detalle: 'Las mismas piezas para todos.', icono: CalendarDays },
       { ruta: '/records', nombre: 'Récords', detalle: 'Tus diez mejores por modo.', icono: Trophy },
       { ruta: '/logros', nombre: 'Logros', detalle: 'Once metas por cumplir.', icono: Award },
       { ruta: '/opciones', nombre: 'Opciones', detalle: 'Tema, sonido y controles.', icono: Settings },
+      { ruta: '/perfil', nombre: 'Mi cuenta', detalle: 'Ingresar, perfil y sincronización.', icono: CircleUserRound },
     ],
   },
   {
