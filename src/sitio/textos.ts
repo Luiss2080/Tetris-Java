@@ -15,9 +15,10 @@ export const DOCUMENTOS: Documento[] = [
     ruta: 'privacidad', etiqueta: 'Legal', titulo: 'Tu', resalte: 'privacidad', resumen: 'Qué se guarda al jugar y dónde.',
     bloques: [
       { titulo: 'Qué guardamos', texto: 'Ajustes, récords, estadísticas, logros, la última repetición y la charla con Tito (esta última solo mientras dura la pestaña).' },
-      { titulo: 'Dónde', texto: 'En el almacenamiento de tu navegador. Hornada no tiene servidor propio ni cuentas, y no envía esos datos.' },
+      { titulo: 'Dónde', texto: 'Sin cuenta, solo en el almacenamiento de tu navegador: no se envía nada.' },
+      { titulo: 'Si creas una cuenta', texto: 'Se guardan en el servidor tu nombre visible, correo, contraseña cifrada, progreso, preferencias y las jugadas de tus partidas clasificadas. El nombre y las marcas se ven en la clasificación.' },
       { titulo: 'Enlaces externos', texto: 'Si pulsas un enlace de WhatsApp o de una red social, se aplican las condiciones de ese servicio.' },
-      { titulo: 'Cómo borrarlo', texto: 'Borra los datos del sitio desde la configuración de tu navegador.' },
+      { titulo: 'Cómo borrarlo', texto: 'Borra los datos del sitio desde tu navegador y, si tienes cuenta, bórrala desde «Mi cuenta».' },
       AVISO_LEGAL,
     ],
   },
@@ -31,8 +32,9 @@ export const DOCUMENTOS: Documento[] = [
     ],
   },
   {
-    ruta: 'cookies', etiqueta: 'Legal', titulo: 'Cookies y', resalte: 'almacenamiento', resumen: 'No hay cookies de rastreo ni publicidad.',
+    ruta: 'cookies', etiqueta: 'Legal', titulo: 'Cookies y', resalte: 'almacenamiento', resumen: 'No hay cookies de rastreo ni publicidad; solo la de tu sesión.',
     bloques: [
+      { titulo: 'Cookie de sesión', texto: 'Si inicias sesión, una cookie propia te mantiene dentro hasta 14 días. No sirve para rastrearte.' },
       { titulo: 'Almacenamiento local', texto: 'Las claves que empiezan por «hornada:» guardan el progreso y la respuesta a este aviso.' },
       { titulo: 'Caché', texto: 'Un service worker guarda la aplicación para que funcione sin conexión.' },
       { titulo: 'Terceros', texto: 'No hay analítica ni anuncios.' },
@@ -51,6 +53,7 @@ export const DOCUMENTOS: Documento[] = [
   {
     ruta: 'novedades', etiqueta: 'Registro', titulo: 'Qué hay de', resalte: 'nuevo', resumen: 'Los cambios más recientes.',
     bloques: [
+      { titulo: 'Cuentas', texto: 'Cuenta opcional con sincronización, perfil, clasificación por modo y reto diario comprobados en el servidor.' },
       { titulo: 'Sitio completo', texto: 'Taller para preguntar al maestro, buscador con Ctrl K, menú renovado, chat con Tito y páginas informativas.' },
       { titulo: 'Versión web', texto: 'El juego deja Java y pasa al navegador con cinco modos, cuatro niveles de piloto, récords, logros y repetición.' },
       { titulo: 'Corrección del piloto', texto: 'La heurística ahora cuenta las hiladas que elimina cada jugada.' },
