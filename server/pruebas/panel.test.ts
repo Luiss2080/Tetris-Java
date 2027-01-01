@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { jugarBot } from '../../src/compartido/bot'
-import type { Lista, Resumen } from '../../src/compartido/panel'
+import type { Graficos, Lista, Resumen } from '../../src/compartido/panel'
 import { fechaReto } from '../servicios/reto'
 import { celdaCsv } from '../panel/listado'
 import { HAY_BASE, montarBanco, type Banco } from './banco'
@@ -44,6 +44,14 @@ describe.skipIf(!HAY_BASE)('API del panel', () => {
     const r = await mod.pedir<Resumen>('GET', '/api/panel/resumen')
     expect(r.datos.permisos).toContain('marcas.moderar')
     expect(r.datos.conteos.auditoria).toBeUndefined()
+  })
+
+  it('entrega catorce días de actividad y el reparto por modo', async () => {
+    expect((await jugador.pedir('GET', '/api/panel/graficos')).estado).toBe(403)
+    const r = await admin.pedir<Graficos>('GET', '/api/panel/graficos')
+    expect(r.datos.dias).toHaveLength(14)
+    expect(r.datos.dias.at(-1)!.partidas).toBeGreaterThan(0)
+    expect(r.datos.modos.find((m) => m.categoria === 'ultra')?.mejor).toBe(999999)
   })
 
   it('lista con pestañas, cifras, búsqueda y orden con lista blanca', async () => {
