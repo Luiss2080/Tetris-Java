@@ -27,6 +27,7 @@ import { useEnvioPartida } from '../juego/useEnvioPartida'
 import { useGestos } from '../juego/useGestos'
 import { MODOS, type Modo } from '../motor/modos'
 import type { Repeticion } from '../motor/repeticion'
+import { coloresDe } from '../taller/coleccion'
 
 interface Props {
   modo: Modo
@@ -92,7 +93,7 @@ export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto }
   }, [])
 
   const vista = () => ({
-    tema: ajustes.tema, estilo: ajustes.estilo, fantasma: ajustes.fantasma,
+    tema: ajustes.tema, estilo: ajustes.estilo, fantasma: ajustes.fantasma, colores: coloresDe(ajustes.esmaltado),
     pista: ajustes.pista && !boleto && !sesion.automatico && !sesion.reproductor ? sesion.pista() : null,
   })
   const tablero = sesion.rival ? 'w-[min(62vw,calc((100dvh-25rem)/2))] lg:w-[min(21rem,calc((100dvh-11rem)/2))]' : 'w-[min(82vw,calc((100dvh-25rem)/2))] lg:w-[min(23rem,calc((100dvh-11rem)/2))]'
