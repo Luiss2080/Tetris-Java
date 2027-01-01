@@ -45,7 +45,7 @@ mascota propios (Tito, un hornero albañil). No está afiliado a Tetris ni a sus
   sincronización, clasificación por modo y reto diario.
 - **Panel de gestión** (`/panel`, moderación y administración): jugadores, marcas (anular, restaurar, borrar),
   clasificaciones, reto diario, logros, auditoría, permisos del moderador y ajustes de redes y contacto. Listados con
-  búsqueda, filtros, pestañas, orden y paginación en el servidor, exportación CSV y buscador con Ctrl K.
+  búsqueda, filtros, pestañas, orden y paginación en el servidor, exportación CSV, buscador con Ctrl K y gráficos de actividad y modos.
 
 ## Inicio rápido
 
@@ -128,7 +128,7 @@ nunca actuaba; ahora se cuentan las que la jugada elimina. No es una red entrena
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-124 pruebas (incluyen el porte de las 42 pruebas JUnit de la versión en Java). Las 22 de la API usan la base
+125 pruebas (incluyen el porte de las 42 pruebas JUnit de la versión en Java). Las 23 de la API usan la base
 `hornada_web_test` y se omiten si no se ejecutó `db:crear` (como en CI). La interfaz no tiene pruebas automáticas.
 
 ## Lo que todavía no existe
