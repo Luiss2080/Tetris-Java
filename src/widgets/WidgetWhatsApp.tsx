@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react'
 import { enlaceWhatsApp } from '../sitio/config'
 import { useContacto } from '../sitio/contacto'
 import { LogoRed } from '../sitio/Redes'
+import { useBajando } from './useBajando'
 import { Ventana } from './Ventana'
 
 const CONSULTAS = [
@@ -18,11 +19,12 @@ export function WidgetWhatsApp() {
   const [mensaje, setMensaje] = useState('')
   const cerrar = useCallback(() => setAbierto(false), [])
   const numero = useContacto().whatsapp
+  const bajando = useBajando()
   if (!numero) return null
 
   if (!abierto)
     return (
-      <button type="button" onClick={() => setAbierto(true)} aria-label="Escribir por WhatsApp" className="fixed bottom-3 right-3 z-40 grid size-14 cursor-pointer place-items-center rounded-full border-0 bg-[#25d366] text-white shadow-xl transition hover:scale-105 sm:bottom-5 sm:right-5 sm:size-16">
+      <button type="button" onClick={() => setAbierto(true)} aria-label="Escribir por WhatsApp" className={`fixed bottom-3 right-3 z-40 grid transition-transform ${bajando ? 'max-sm:translate-y-24' : ''} size-14 cursor-pointer place-items-center rounded-full border-0 bg-[#25d366] text-white shadow-xl transition hover:scale-105 sm:bottom-5 sm:right-5 sm:size-16`}>
         <LogoRed red="whatsapp" className="size-8" />
       </button>
     )
