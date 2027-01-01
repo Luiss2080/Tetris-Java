@@ -32,11 +32,14 @@ export async function rutasPartidas(app: FastifyInstance, { base, sesiones, conf
     return b
   }
 
+  const retoDe = (fecha: string) => base.una<{ titulo: string; nota: string; activo: number }>('SELECT titulo, nota, activo FROM retos WHERE fecha = ?', [fecha])
+
   app.get('/api/reto', async (peticion) => {
     const u = await sesiones.usuario(peticion)
     const fecha = fechaReto(ahora())
     const usados = u ? await intentos(u.id, fecha) : 0
-    return { fecha, intentos: INTENTOS_RETO, usados }
+    const programado = await retoDe(fecha)
+    return { fecha, intentos: INTENTOS_RETO, usados, titulo: programado?.titulo ?? null, nota: programado?.nota ?? '', abierto: programado?.activo !== 0 }
   })
 
   app.post('/api/partidas', async (peticion, respuesta) => {
@@ -45,7 +48,10 @@ export async function rutasPartidas(app: FastifyInstance, { base, sesiones, conf
     exigir(categoriaValida(categoria), 400, 'Ese modo no tiene clasificación.')
     exigir(boletos.intentar(String(u.id)), 429, 'Demasiadas partidas seguidas. Espera un momento.')
     const fecha = categoria === 'reto' ? fechaReto(ahora()) : null
-    if (fecha) exigir((await intentos(u.id, fecha)) < INTENTOS_RETO, 409, 'Ya usaste tus intentos de hoy.')
+    if (fecha) {
+      exigir((await retoDe(fecha))?.activo !== 0, 409, 'El reto de hoy está cerrado.')
+      exigir((await intentos(u.id, fecha)) < INTENTOS_RETO, 409, 'Ya usaste tus intentos de hoy.')
+    }
     const id = randomBytes(16).toString('hex')
     const semilla = fecha ? semillaReto(config.secreto, fecha) : randomInt(2 ** 31)
     // Los boletos sin usar caducan al día; borrar los recientes podría anular uno recién entregado.
