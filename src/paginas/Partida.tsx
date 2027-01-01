@@ -79,7 +79,7 @@ export function Partida({ modo, repeticion, alReiniciar, alVer }: Props) {
     tema: ajustes.tema, estilo: ajustes.estilo, fantasma: ajustes.fantasma,
     pista: ajustes.pista && !sesion.automatico && !sesion.reproductor ? sesion.pista() : null,
   })
-  const tablero = sesion.rival ? 'w-[min(62vw,calc((100dvh-23rem)/2))] lg:w-[min(21rem,calc((100dvh-11rem)/2))]' : 'w-[min(82vw,calc((100dvh-22rem)/2))] lg:w-[min(23rem,calc((100dvh-11rem)/2))]'
+  const tablero = sesion.rival ? 'w-[min(62vw,calc((100dvh-25rem)/2))] lg:w-[min(21rem,calc((100dvh-11rem)/2))]' : 'w-[min(82vw,calc((100dvh-25rem)/2))] lg:w-[min(23rem,calc((100dvh-11rem)/2))]'
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-2 px-3 py-2 lg:gap-4">
@@ -98,7 +98,7 @@ export function Partida({ modo, repeticion, alReiniciar, alVer }: Props) {
           <div className="max-lg:hidden"><Consejo sesion={sesion} pista={ajustes.pista} /></div>
         </aside>
         <div className="flex items-start justify-center gap-3">
-          <TableroLienzo juego={sesion.partida.juego} vista={vista} efectos={efectos.yo} etiqueta="Tu tablero" className={`${tablero} min-w-36`} {...gestos} />
+          <TableroLienzo juego={sesion.partida.juego} vista={vista} efectos={efectos.yo} etiqueta="Tu tablero" className={`${tablero} min-w-32`} {...gestos} />
           {sesion.rival && (
             <div className="flex w-24 flex-col items-center gap-1 sm:w-32 lg:hidden">
               <TableroLienzo juego={sesion.rival.juego} vista={() => ({ tema: ajustes.tema, estilo: ajustes.estilo, fantasma: false })} efectos={efectos.rival} etiqueta="Tablero del piloto" className="w-full" />
