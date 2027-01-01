@@ -7,7 +7,8 @@ export function useBajando(): boolean {
     let antes = window.scrollY
     const mirar = () => {
       const ahora = window.scrollY
-      if (Math.abs(ahora - antes) < 8) return
+      // La franja de la cabecera al encogerse mueve la página unos píxeles: subir cuenta desde 48.
+      if (ahora - antes < 8 && antes - ahora < 48) return
       setBajando(ahora > antes && ahora > 160)
       antes = ahora
     }
