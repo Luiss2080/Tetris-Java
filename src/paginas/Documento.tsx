@@ -8,7 +8,7 @@ export function Documento({ datos }: { datos: Datos }) {
       <Encabezado etiqueta={datos.etiqueta} titulo={datos.titulo} resalte={datos.resalte} texto={datos.resumen} />
       <ol className="m-0 grid w-full list-none gap-3 p-0 sm:grid-cols-2">
         {datos.bloques.map((b, i) => (
-          <li key={b.titulo} style={{ animationDelay: `${i * 70}ms` }} className="aparece flex flex-col items-center gap-2 rounded-3xl border border-borde bg-panel p-5 text-center sm:last:odd:col-span-2">
+          <li key={b.titulo} style={{ animationDelay: `${i * 70}ms` }} className="ladrillo alzar cae flex flex-col items-center gap-2 p-5 text-center sm:last:odd:col-span-2">
             <span className="grid size-9 place-items-center rounded-xl bg-fondo font-titulo font-extrabold text-maiz">{i + 1}</span>
             <h2 className="m-0 text-xl font-extrabold">{b.titulo}</h2>
             <p className="m-0 text-suave">{b.texto}</p>
