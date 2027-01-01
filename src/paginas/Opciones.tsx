@@ -10,7 +10,7 @@ import { OpcionesControles } from './OpcionesControles'
 
 function Grupo({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-4 rounded-3xl border border-borde bg-panel p-5">
+    <section className="flex flex-col gap-4 ladrillo p-5">
       <h2 className="m-0 text-center text-2xl font-extrabold">{titulo}</h2>
       {children}
     </section>
