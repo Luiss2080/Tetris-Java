@@ -8,7 +8,7 @@ import { useEnvio } from '../../componentes/cuenta/useEnvio'
 import { REGLA_CLAVE, REGLA_NOMBRE, type Usuario } from '../../compartido/cuentas'
 import { useCuenta } from '../../cuenta/contexto'
 
-const TARJETA = 'flex flex-col items-stretch gap-3 rounded-3xl border border-borde bg-panel p-5 text-center'
+const TARJETA = 'flex flex-col items-stretch gap-3 ladrillo p-5 text-center'
 
 export function CambiarNombre({ usuario }: { usuario: Usuario }) {
   const { entrar } = useCuenta()
