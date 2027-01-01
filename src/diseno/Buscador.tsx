@@ -22,14 +22,14 @@ export function Buscador({ alCerrar }: { alCerrar: () => void }) {
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/70 px-3 pt-[10dvh]" onPointerDown={(e) => e.target === e.currentTarget && alCerrar()}>
       <div ref={caja} role="dialog" aria-modal="true" aria-label="Buscar en Hornada" className="aparece w-full max-w-xl overflow-hidden rounded-3xl border border-borde bg-panel shadow-2xl">
-        <label className="flex items-center gap-3 border-b border-borde px-4">
+        <label className="flex items-center gap-3 border-b border-borde px-4 focus-within:border-maiz">
           <Search aria-hidden className="size-5 text-maiz" />
           <input
             data-foco
             value={consulta}
             placeholder="Busca un modo, una página o una duda"
             aria-label="Buscar"
-            className="min-h-14 min-w-0 flex-1 border-0 bg-transparent text-base text-texto outline-none"
+            className="min-h-14 min-w-0 flex-1 border-0 bg-transparent text-base text-texto outline-none focus-visible:outline-none"
             onChange={(e) => {
               setConsulta(e.target.value)
               setIndice(0)
