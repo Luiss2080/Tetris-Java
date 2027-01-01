@@ -17,7 +17,7 @@ export interface Modulo {
 export const GRUPOS = ['Comunidad', 'Competencia', 'Sistema'] as const
 
 export const INICIO: Modulo = {
-  id: '', nombre: 'Inicio', grupo: 'Panel', titulo: 'El taller del', resalte: 'horno', etiqueta: 'Resumen',
+  id: '', nombre: 'Inicio', grupo: 'Resumen', titulo: 'El taller del', resalte: 'horno', etiqueta: 'Resumen',
   texto: 'Lo que pasa en Hornada y lo que pide atención.', icono: Gauge,
 }
 
