@@ -1,0 +1,138 @@
+/** Pantalla de una partida concreta (se vuelve a montar al reiniciar). */
+import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { tocarMusica, detenerMusica } from '../audio/musica'
+import { BarraPartida } from '../componentes/BarraPartida'
+import { Boton } from '../componentes/Boton'
+import { claseBoton } from '../componentes/claseBoton'
+import { Segmentos } from '../componentes/Campos'
+import { Reserva, Siguientes } from '../componentes/Colas'
+import { Consejo } from '../componentes/Consejo'
+import { Dialogo } from '../componentes/Dialogo'
+import { FinPartida } from '../componentes/FinPartida'
+import { Marcadores } from '../componentes/Marcadores'
+import { TableroLienzo } from '../componentes/TableroLienzo'
+import { Tactil } from '../componentes/Tactil'
+import { Efectos } from '../dibujo/particulas'
+import { NIVELES_IA } from '../ia/niveles'
+import { useAjustes } from '../estado/contexto'
+import { cerrarSesion, type Resumen } from '../juego/cierre'
+import { Sesion } from '../juego/sesion'
+import { useBucle } from '../juego/useBucle'
+import { useEntrada } from '../juego/useEntrada'
+import { useGestos } from '../juego/useGestos'
+import { MODOS, type Modo } from '../motor/modos'
+import type { Repeticion } from '../motor/repeticion'
+
+interface Props {
+  modo: Modo
+  repeticion?: Repeticion
+  alReiniciar: () => void
+  alVer: () => void
+}
+
+type Fase = 'listo' | 'jugando' | 'pausa' | 'fin'
+
+export function Partida({ modo, repeticion, alReiniciar, alVer }: Props) {
+  const { ajustes, cambiar, almacen } = useAjustes()
+  const [sesion] = useState(() => new Sesion(modo, ajustes, repeticion))
+  const [efectos] = useState(() => ({ yo: new Efectos(), rival: new Efectos() }))
+  const [fase, setFase] = useState<Fase>('listo')
+  const [resumen, setResumen] = useState<Resumen | null>(null)
+  const [velocidad, setVelocidad] = useState(1)
+  const [, refrescar] = useState(0)
+  const activo = fase === 'jugando'
+
+  const pausar = useCallback(() => setFase((f) => (f === 'jugando' ? 'pausa' : f === 'fin' ? f : 'jugando')), [])
+  const alternarPiloto = () => {
+    sesion.alternarPiloto()
+    refrescar((n) => n + 1)
+  }
+  const alOrden = (orden: 'pausa' | 'piloto' | 'pista') => {
+    if (orden === 'pausa') pausar()
+    else if (orden === 'piloto') alternarPiloto()
+    else cambiar({ pista: !ajustes.pista })
+  }
+  const { pulsar, soltar, repetir } = useEntrada({ sesion, ajustes, activo, alOrden })
+  const gestos = useGestos(sesion, activo)
+  useBucle({
+    sesion, ajustes, efectos, repetir, velocidad, corriendo: activo,
+    alTerminar: () => {
+      setResumen(cerrarSesion(sesion, almacen))
+      setFase('fin')
+    },
+  })
+
+  useEffect(() => {
+    if (activo && !ajustes.silencio) tocarMusica()
+    else detenerMusica()
+    return detenerMusica
+  }, [activo, ajustes.silencio, ajustes.musica])
+
+  useEffect(() => {
+    const ocultar = () => document.hidden && setFase((f) => (f === 'jugando' ? 'pausa' : f))
+    document.addEventListener('visibilitychange', ocultar)
+    return () => document.removeEventListener('visibilitychange', ocultar)
+  }, [])
+
+  const vista = () => ({
+    tema: ajustes.tema, estilo: ajustes.estilo, fantasma: ajustes.fantasma,
+    pista: ajustes.pista && !sesion.automatico && !sesion.reproductor ? sesion.pista() : null,
+  })
+  const tablero = sesion.rival ? 'w-[min(62vw,calc((100dvh-23rem)/2))] lg:w-[min(21rem,calc((100dvh-11rem)/2))]' : 'w-[min(82vw,calc((100dvh-22rem)/2))] lg:w-[min(23rem,calc((100dvh-11rem)/2))]'
+
+  return (
+    <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-2 px-3 py-2 lg:gap-4">
+      <BarraPartida sesion={sesion} alPausar={pausar} alPiloto={alternarPiloto} />
+      {sesion.reproductor && (
+        <Segmentos etiqueta="Velocidad de la repetición" valor={velocidad} alElegir={setVelocidad} opciones={[[1, 'x1'], [2, 'x2'], [4, 'x4']]} />
+      )}
+      <div className="grid w-full items-start justify-center gap-2 lg:grid-cols-[16rem_auto_16rem] lg:gap-6">
+        <aside className="flex flex-col gap-3 max-lg:order-first">
+          <div className="max-lg:hidden"><Reserva sesion={sesion} alGuardar={() => pulsar('reserva')} /></div>
+          <Marcadores sesion={sesion} />
+          <div className="flex justify-center gap-2 lg:hidden">
+            <Reserva sesion={sesion} alGuardar={() => pulsar('reserva')} />
+            <Siguientes sesion={sesion} cuantas={ajustes.siguientes} />
+          </div>
+          <div className="max-lg:hidden"><Consejo sesion={sesion} pista={ajustes.pista} /></div>
+        </aside>
+        <div className="flex items-start justify-center gap-3">
+          <TableroLienzo juego={sesion.partida.juego} vista={vista} efectos={efectos.yo} etiqueta="Tu tablero" className={`${tablero} min-w-36`} {...gestos} />
+          {sesion.rival && (
+            <div className="flex w-24 flex-col items-center gap-1 sm:w-32 lg:hidden">
+              <TableroLienzo juego={sesion.rival.juego} vista={() => ({ tema: ajustes.tema, estilo: ajustes.estilo, fantasma: false })} efectos={efectos.rival} etiqueta="Tablero del piloto" className="w-full" />
+              <span className="text-xs text-suave">Piloto: {sesion.rival.juego.lineas}</span>
+            </div>
+          )}
+        </div>
+        <aside className="flex flex-col items-stretch gap-3 max-lg:hidden">
+          <Siguientes sesion={sesion} cuantas={ajustes.siguientes} />
+          {sesion.rival && (
+            <div className="flex flex-col items-center gap-1">
+              <span className="font-titulo font-bold">{NIVELES_IA[ajustes.nivelIA].nombre}: {sesion.rival.juego.lineas} líneas</span>
+              <TableroLienzo juego={sesion.rival.juego} vista={() => ({ tema: ajustes.tema, estilo: ajustes.estilo, fantasma: false })} efectos={efectos.rival} etiqueta="Tablero del piloto" className="w-40" />
+            </div>
+          )}
+        </aside>
+      </div>
+      <Tactil pulsar={pulsar} soltar={soltar} />
+      {fase === 'listo' && (
+        <Dialogo titulo={repeticion ? 'Repetición' : MODOS[modo].nombre} alCerrar={pausar}>
+          <p className="m-0 text-suave">{repeticion ? 'La última partida, paso a paso.' : MODOS[modo].lema}</p>
+          <Boton tono="brasa" onClick={pausar}>Empezar</Boton>
+          <Link to="/" className={claseBoton('contorno')}>Volver</Link>
+        </Dialogo>
+      )}
+      {fase === 'pausa' && (
+        <Dialogo titulo="En pausa" alCerrar={pausar}>
+          <Boton tono="esmalte" onClick={pausar}>Reanudar</Boton>
+          <Boton onClick={alReiniciar}>Reiniciar</Boton>
+          <Link to="/opciones" className={claseBoton('contorno')}>Opciones</Link>
+          <Link to="/" className={claseBoton('contorno')}>Salir</Link>
+        </Dialogo>
+      )}
+      {fase === 'fin' && resumen && <FinPartida sesion={sesion} resumen={resumen} alRepetir={alReiniciar} alVer={alVer} alCerrar={() => setResumen(null)} />}
+    </div>
+  )
+}
