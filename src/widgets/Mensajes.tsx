@@ -3,7 +3,8 @@ import { Pencil } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import type { Mensaje } from '../chat/tipos'
-import { CONTACTO, enlaceWhatsApp } from '../sitio/config'
+import { enlaceWhatsApp } from '../sitio/config'
+import { useContacto } from '../sitio/contacto'
 
 interface Props {
   mensajes: Mensaje[]
@@ -16,6 +17,7 @@ const PILDORA = 'min-h-9 cursor-pointer rounded-full border border-borde bg-fond
 
 export function Mensajes({ mensajes, escribiendo, alEnviar, alNavegar }: Props) {
   const zona = useRef<HTMLDivElement>(null)
+  const { whatsapp } = useContacto()
   useEffect(() => {
     const z = zona.current
     if (!z || mensajes.length < 2) return
@@ -46,10 +48,10 @@ export function Mensajes({ mensajes, escribiendo, alEnviar, alNavegar }: Props) 
                 ))}
               </dl>
             )}
-            {(m.enlaces || (m.whatsapp && CONTACTO.whatsapp)) && (
+            {(m.enlaces || (m.whatsapp && whatsapp)) && (
               <div className="flex flex-wrap gap-1.5">
                 {m.enlaces?.map((e) => <Link key={e.ruta} to={e.ruta} onClick={alNavegar} className="rounded-full bg-esmalte px-3 py-1.5 text-sm font-bold text-fondo no-underline">{e.etiqueta}</Link>)}
-                {m.whatsapp && CONTACTO.whatsapp && <a href={enlaceWhatsApp(CONTACTO.whatsapp, m.whatsapp)} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#25d366] px-3 py-1.5 text-sm font-bold text-[#06230f] no-underline">Enviar por WhatsApp</a>}
+                {m.whatsapp && whatsapp && <a href={enlaceWhatsApp(whatsapp, m.whatsapp)} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#25d366] px-3 py-1.5 text-sm font-bold text-[#06230f] no-underline">Enviar por WhatsApp</a>}
               </div>
             )}
             {m.opciones && ultimo && !escribiendo && (
