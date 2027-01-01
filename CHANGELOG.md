@@ -15,6 +15,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - Cinco modos, cuatro niveles de piloto, pista, reserva, fantasma, cola, repetición, récords, logros y opciones.
 - Cuentas opcionales con roles, ingreso de dos zonas, registro, recuperación, perfil y sincronización.
 - Clasificación por modo y reto diario, comprobados en el servidor reproduciendo cada partida.
+- Panel de gestión: jugadores, marcas, clasificaciones, reto diario, logros, auditoría, permisos, ajustes y CSV.
 - API Node + MySQL con migraciones, datos de demostración y verificación.
 - Web pública completa: cabecera con buscador, menús y menú móvil, pie, portada con taller, chat con Tito,
   WhatsApp configurable, preguntas, páginas legales, créditos y novedades.
