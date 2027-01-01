@@ -16,7 +16,7 @@ export function crearSesiones(base: Base, produccion: boolean) {
     if (!token) return null
     const fila = await base.una<Usuario>(
       `SELECT u.id, u.nombre, u.correo, u.rol FROM sesiones s JOIN usuarios u ON u.id = s.usuario_id
-       WHERE s.token_hash = ? AND s.expira_en > ?`,
+       WHERE s.token_hash = ? AND s.expira_en > ? AND u.bloqueado = 0`,
       [huella(token), new Date()],
     )
     return fila ?? null
