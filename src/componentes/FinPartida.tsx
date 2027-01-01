@@ -1,4 +1,8 @@
 import { Link } from 'react-router-dom'
+import { Confeti } from '../arte/Confeti'
+import { useAjustes } from '../estado/contexto'
+import { superado, type Desafio } from '../taller/retoEnlace'
+import { Compartir } from './Compartir'
 import type { Resumen } from '../juego/cierre'
 import type { Sesion } from '../juego/sesion'
 import { Boton } from './Boton'
@@ -14,6 +18,7 @@ interface Props {
   alVer: () => void
   alCerrar: () => void
   nota?: string
+  desafio?: Desafio | null
 }
 
 function titulo({ modo, reproductor }: Sesion, ganada: boolean): string {
@@ -24,8 +29,11 @@ function titulo({ modo, reproductor }: Sesion, ganada: boolean): string {
   return 'El muro llegó al techo'
 }
 
-export function FinPartida({ sesion, resumen, alRepetir, alVer, alCerrar, nota }: Props) {
+export function FinPartida({ sesion, resumen, alRepetir, alVer, alCerrar, nota, desafio }: Props) {
   const { partida } = sesion
+  const { ajustes } = useAjustes()
+  const venciste = desafio ? superado(desafio, partida.juego.puntuacion, partida.tiempoMs, resumen.ganada) : false
+  const celebra = venciste || resumen.puesto === 1 || resumen.logros.length > 0 || resumen.encargos.length > 0 || !!resumen.nivelNuevo
   const datos = [
     ['Puntos', numero(partida.juego.puntuacion)],
     ['Líneas', numero(partida.juego.lineas)],
@@ -34,7 +42,11 @@ export function FinPartida({ sesion, resumen, alRepetir, alVer, alCerrar, nota }
   ]
   return (
     <Dialogo titulo={titulo(sesion, resumen.ganada)} alCerrar={alCerrar}>
-      <Mascota animo={resumen.ganada ? 'feliz' : 'preocupado'} className="flota size-24" />
+      {celebra && <Confeti />}
+      <Mascota sombrero={ajustes.sombrero} animo={resumen.ganada || celebra ? 'feliz' : 'preocupado'} className="flota size-24" />
+      {desafio && <p role="status" className="m-0 rounded-xl border-2 border-maiz px-3 py-2 font-titulo text-lg font-extrabold">{venciste ? `Superaste el reto de ${desafio.nombre}` : `El reto de ${desafio.nombre} sigue en pie`}</p>}
+      {resumen.xp > 0 && <p className="m-0 text-sm font-bold text-maiz">+{resumen.xp} puntos de obra{resumen.nivelNuevo ? ` · ¡Subiste al nivel ${resumen.nivelNuevo} del pase!` : ''}</p>}
+      {resumen.encargos.map((e) => <p key={e.id} className="m-0 text-sm font-bold text-esmalte">Encargo cumplido: {e.texto}</p>)}
       <dl className="m-0 grid w-full grid-cols-2 gap-2">
         {datos.map(([n, v]) => (
           <div key={n} className="rounded-xl border border-borde p-2">
@@ -49,6 +61,7 @@ export function FinPartida({ sesion, resumen, alRepetir, alVer, alCerrar, nota }
       {resumen.logros.map((l) => (
         <p key={l.id} className="m-0 font-bold text-esmalte">Logro nuevo: {l.nombre}</p>
       ))}
+      {!sesion.reproductor && !sesion.usoPiloto && <Compartir sesion={sesion} ganada={resumen.ganada} />}
       <div className="flex flex-wrap justify-center gap-2">
         <Boton tono="brasa" onClick={alRepetir}>Otra vez</Boton>
         {!sesion.reproductor && <Boton tono="maiz" onClick={alVer}>Ver repetición</Boton>}
