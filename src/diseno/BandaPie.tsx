@@ -1,14 +1,15 @@
 /** «Necesito…»: arma un mensaje para WhatsApp; sin número, abre a Tito. */
 import { useState } from 'react'
 import { Mascota } from '../componentes/Mascota'
-import { CONTACTO, enlaceWhatsApp } from '../sitio/config'
+import { enlaceWhatsApp } from '../sitio/config'
+import { useContacto } from '../sitio/contacto'
 
 const EJEMPLOS = ['aprender a encajar sin dejar huecos', 'un duelo para mi clase', 'entender cómo piensa el piloto']
 
 export function BandaPie({ alPreguntar }: { alPreguntar: () => void }) {
   const [texto, setTexto] = useState('')
   const [ejemplo, setEjemplo] = useState(0)
-  const numero = CONTACTO.whatsapp
+  const numero = useContacto().whatsapp
 
   return (
     <div className="grid items-center gap-8 border-b border-borde pb-8 lg:grid-cols-[2fr_3fr]">
