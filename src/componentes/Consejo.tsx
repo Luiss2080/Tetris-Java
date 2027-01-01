@@ -10,7 +10,7 @@ export function Consejo({ sesion, pista }: { sesion: Sesion; pista: boolean }) {
   const animo = veredicto && veredicto.nota < 40 ? 'preocupado' : veredicto && veredicto.nota >= 90 ? 'feliz' : 'normal'
   const media = sesion.calificadas ? Math.round(sesion.sumaNotas / sesion.calificadas) : null
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-borde bg-panel p-3">
+    <div className="flex items-center gap-3 ladrillo p-3">
       <Mascota animo={animo} className="size-16 shrink-0" />
       <div className="text-sm" aria-live="polite">
         <p className="m-0 font-titulo font-bold">
