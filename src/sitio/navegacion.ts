@@ -1,0 +1,63 @@
+/** Estructura de la cabecera, el pie y el menú móvil. */
+import { Award, BookOpen, Bot, Calculator, Cookie, Flame, HelpCircle, Hourglass, Image, Leaf, Megaphone, ScrollText, Settings, ShieldCheck, Swords, Timer, Trophy } from 'lucide-react'
+import { MODOS, type Modo } from '../motor/modos'
+
+export type Icono = typeof Flame
+
+export interface Enlace {
+  ruta: string
+  nombre: string
+  detalle: string
+  icono: Icono
+}
+
+export interface Menu {
+  id: string
+  nombre: string
+  pie: string
+  enlaces: Enlace[]
+}
+
+export const ICONOS_MODO: Record<Modo, Icono> = { maraton: Flame, sprint: Timer, ultra: Hourglass, zen: Leaf, duelo: Swords }
+
+export const MENUS: Menu[] = [
+  {
+    id: 'modos',
+    nombre: 'Modos',
+    pie: 'Cinco formas de levantar el muro.',
+    enlaces: (Object.keys(MODOS) as Modo[]).map((m) => ({ ruta: `/jugar/${m}`, nombre: MODOS[m].nombre, detalle: MODOS[m].lema, icono: ICONOS_MODO[m] })),
+  },
+  {
+    id: 'taller',
+    nombre: 'Taller',
+    pie: 'Aprende cómo piensa el piloto.',
+    enlaces: [
+      { ruta: '/#maestro', nombre: 'Pregúntale al maestro', detalle: 'Elige pieza y mira dónde la pondría.', icono: Bot },
+      { ruta: '/#puntos', nombre: 'Puntos y ritmo', detalle: 'Cuánto vale cada hilada.', icono: Calculator },
+      { ruta: '/#casos', nombre: 'Casos de uso', detalle: 'Para qué sirve cada modo.', icono: BookOpen },
+      { ruta: '/#preguntas', nombre: 'Preguntas', detalle: 'Lo que conviene saber.', icono: HelpCircle },
+    ],
+  },
+  {
+    id: 'progreso',
+    nombre: 'Tu progreso',
+    pie: 'Todo queda en este equipo.',
+    enlaces: [
+      { ruta: '/records', nombre: 'Récords', detalle: 'Tus diez mejores por modo.', icono: Trophy },
+      { ruta: '/logros', nombre: 'Logros', detalle: 'Once metas por cumplir.', icono: Award },
+      { ruta: '/opciones', nombre: 'Opciones', detalle: 'Tema, sonido y controles.', icono: Settings },
+    ],
+  },
+  {
+    id: 'hornada',
+    nombre: 'Hornada',
+    pie: 'Lo que hay detrás del horno.',
+    enlaces: [
+      { ruta: '/novedades', nombre: 'Novedades', detalle: 'Qué cambió en cada versión.', icono: Megaphone },
+      { ruta: '/creditos', nombre: 'Créditos', detalle: 'Tipografías, iconos y código.', icono: Image },
+      { ruta: '/privacidad', nombre: 'Privacidad', detalle: 'Qué se guarda y dónde.', icono: ShieldCheck },
+      { ruta: '/terminos', nombre: 'Términos', detalle: 'Condiciones de uso.', icono: ScrollText },
+      { ruta: '/cookies', nombre: 'Cookies', detalle: 'Almacenamiento del navegador.', icono: Cookie },
+    ],
+  },
+]
