@@ -4,7 +4,7 @@ import { Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { MODOS, type Modo } from '../../motor/modos'
 import { Partida } from '../Partida'
 
-const SIN_BOLETO = { boleto: null, cargando: false, aviso: '' }
+const SIN_BOLETO = { cargando: false, aviso: '' }
 
 export function MarcoJuego() {
   const { modo = '' } = useParams()
