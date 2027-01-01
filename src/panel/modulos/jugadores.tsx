@@ -20,7 +20,7 @@ export const jugadores: Definicion = {
   icono: Users,
   columnas: [
     { clave: 'nombre', titulo: 'Jugador', icono: User, orden: 'nombre', celda: (f) => <><b className="block">{texto(f.nombre)}</b>{f.demo ? <small className="text-suave">Cuenta de demostración</small> : null}</> },
-    { clave: 'correo', titulo: 'Correo', icono: Mail, orden: 'correo', celda: (f) => <span className="break-all">{texto(f.correo)}</span> },
+    { clave: 'correo', titulo: 'Correo', icono: Mail, orden: 'correo', ancha: true, celda: (f) => <span className="break-all">{texto(f.correo)}</span> },
     { clave: 'rol', titulo: 'Rol', icono: ShieldCheck, orden: 'rol', celda: (f) => rol(f.rol) },
     { clave: 'mejor', titulo: 'Mejor', icono: Trophy, orden: 'mejor', celda: (f) => num(f.mejor) },
     { clave: 'alta', titulo: 'Alta', icono: CalendarDays, orden: 'alta', celda: (f) => dia(f.alta) },
