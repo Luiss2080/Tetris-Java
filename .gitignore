@@ -27,3 +27,7 @@ capturas/
 .env.*
 !.env.example
 *.tsbuildinfo
+
+# Correos simulados de la API
+server/correos/
+respaldos/
