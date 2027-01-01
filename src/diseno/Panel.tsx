@@ -9,18 +9,16 @@ export function Panel({ menu, alNavegar }: { menu: Menu; alNavegar: () => void }
   const vista = menu.enlaces[activo] ?? menu.enlaces[0]
   const Vista = vista.icono
   return (
-    <div className="aparece w-[38rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-3xl border border-borde bg-panel text-left shadow-2xl">
-      <div className="h-1 bg-[linear-gradient(90deg,var(--brasa)_33%,var(--maiz)_33%_66%,var(--esmalte)_66%)]" />
+    <div className="cae horno-marco w-[40rem] max-w-[calc(100vw-2rem)] overflow-hidden bg-panel text-left">
+      <p className="pared m-0 flex items-center justify-center gap-2 py-2 font-titulo text-lg font-extrabold">{menu.nombre} <span className="rounded-md bg-black/45 px-2 text-xs">{menu.enlaces.length}</span></p>
+      <div aria-hidden className="cornisa" />
       <div className="grid grid-cols-[1fr_13rem]">
         <div className="p-3">
-          <p className="m-0 mb-2 flex items-center gap-2 font-titulo font-extrabold">
-            {menu.nombre} <span className="rounded-full border border-borde px-2 text-xs text-suave">{menu.enlaces.length}</span>
-          </p>
           <ul className="m-0 flex list-none flex-col p-0">
             {menu.enlaces.map(({ ruta, nombre, detalle, icono: Icono }, i) => (
               <li key={ruta}>
                 <Link to={ruta} onClick={alNavegar} onPointerEnter={() => setActivo(i)} onFocus={() => setActivo(i)} className="group flex items-center gap-3 rounded-xl px-2 py-1.5 text-texto no-underline hover:bg-borde">
-                  <Icono aria-hidden className="size-4 shrink-0 text-maiz transition group-hover:scale-125" />
+                  <span className="loseta"><Icono aria-hidden className="size-4 text-maiz transition group-hover:scale-125" /></span>
                   <span>
                     <b className="block text-sm">{nombre}</b>
                     <span className="block text-xs text-suave">{detalle}</span>
@@ -31,7 +29,7 @@ export function Panel({ menu, alNavegar }: { menu: Menu; alNavegar: () => void }
           </ul>
         </div>
         <div key={vista.ruta} className="aparece flex flex-col items-center justify-center gap-2 border-l border-borde bg-fondo p-4 text-center">
-          <Vista aria-hidden className="flota size-14 text-esmalte" />
+          <span className="arco pared grid h-28 w-24 place-items-center pt-3"><Vista aria-hidden className="flota size-12 text-[#fff7ea]" /></span>
           <b className="font-titulo text-lg">{vista.nombre}</b>
           <span className="text-xs text-suave">{vista.detalle}</span>
         </div>
