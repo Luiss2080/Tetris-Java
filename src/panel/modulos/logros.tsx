@@ -1,8 +1,9 @@
-import { Award, Gauge, Pencil, Tag, Target, ToggleRight, Trash2, Users } from 'lucide-react'
+import { Award, Eye, EyeOff, Gauge, Pencil, Tag, Target, ToggleRight, Trash2, Users } from 'lucide-react'
 import { api } from '../../api/cliente'
 import { METRICAS } from '../../compartido/panel'
 import { metrica, num, texto } from '../formato'
 import type { Campo, Definicion, Valores } from '../tipos'
+import { Pastilla } from '../Adornos'
 
 const OPCIONES = Object.entries(METRICAS) as [string, string][]
 const CAMPOS: Campo[] = [
@@ -23,7 +24,7 @@ export const logros: Definicion = {
     { clave: 'metrica', titulo: 'Métrica', icono: Gauge, orden: 'metrica', celda: (f) => metrica(f.metrica) },
     { clave: 'meta', titulo: 'Meta', icono: Target, orden: 'meta', celda: (f) => num(f.meta) },
     { clave: 'conseguido', titulo: 'Lo consiguieron', icono: Users, orden: 'conseguido', celda: (f) => num(f.conseguido) },
-    { clave: 'activo', titulo: 'Estado', icono: ToggleRight, celda: (f) => <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${f.activo ? 'border-esmalte text-esmalte' : 'border-borde text-suave'}`}>{f.activo ? 'Publicado' : 'Oculto'}</span> },
+    { clave: 'activo', titulo: 'Estado', icono: ToggleRight, celda: (f) => <Pastilla bien={Boolean(f.activo)} icono={f.activo ? Eye : EyeOff}>{f.activo ? 'Publicado' : 'Oculto'}</Pastilla> },
   ],
   filtros: [{ nombre: 'metrica', etiqueta: 'Métrica', tipo: 'select', opciones: [['', 'Todas'], ...OPCIONES] }],
   ficha: (f) => ({
