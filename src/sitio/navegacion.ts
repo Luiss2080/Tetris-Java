@@ -1,5 +1,5 @@
 /** Estructura de la cabecera, el pie y el menú móvil. */
-import { Award, BookOpen, Bot, Calculator, CalendarDays, CircleUserRound, Cookie, Flame, HelpCircle, Hourglass, Image, Leaf, ListOrdered, Megaphone, ScrollText, Settings, ShieldCheck, Swords, Timer, Trophy } from 'lucide-react'
+import { Award, BookOpen, Bot, Calculator, CalendarDays, CircleUserRound, Cookie, Flame, HardHat, HelpCircle, Hourglass, Image, Leaf, ListOrdered, Megaphone, ScrollText, Settings, ShieldCheck, Store, Swords, Timer, Trophy } from 'lucide-react'
 import { MODOS, type Modo } from '../motor/modos'
 
 export type Icono = typeof Flame
@@ -43,6 +43,7 @@ export const MENUS: Menu[] = [
     nombre: 'Tu progreso',
     pie: 'Juega sin cuenta o sincroniza con una.',
     enlaces: [
+      { ruta: '/temporada', nombre: 'Temporada de obra', detalle: 'Pase gratuito, encargos y alacena.', icono: HardHat },
       { ruta: '/clasificacion', nombre: 'Clasificación', detalle: 'Los muros más altos por modo.', icono: ListOrdered },
       { ruta: '/jugar/reto', nombre: 'Reto diario', detalle: 'Las mismas piezas para todos.', icono: CalendarDays },
       { ruta: '/records', nombre: 'Récords', detalle: 'Tus diez mejores por modo.', icono: Trophy },
@@ -56,6 +57,7 @@ export const MENUS: Menu[] = [
     nombre: 'Hornada',
     pie: 'Lo que hay detrás del horno.',
     enlaces: [
+      { ruta: '/negocios', nombre: 'Para colegios y negocios', detalle: 'Inserta el juego en tu web.', icono: Store },
       { ruta: '/novedades', nombre: 'Novedades', detalle: 'Qué cambió en cada versión.', icono: Megaphone },
       { ruta: '/creditos', nombre: 'Créditos', detalle: 'Tipografías, iconos y código.', icono: Image },
       { ruta: '/privacidad', nombre: 'Privacidad', detalle: 'Qué se guarda y dónde.', icono: ShieldCheck },
