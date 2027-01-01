@@ -18,6 +18,10 @@ if not exist node_modules (
     )
 )
 
+rem La API solo arranca si ya se preparo la base con "npm run db:crear".
+findstr /b "SECRETO=" .env >nul 2>nul
+if not errorlevel 1 start "Hornada API" cmd /k npm run api
+
 echo Abriendo el juego en http://localhost:5320
 call npm run dev -- --open
 pause
