@@ -1,6 +1,7 @@
 import { CalendarDays } from 'lucide-react'
 import { useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
+import { Cargando } from '../arte/Cargando'
 import { claseBoton } from '../componentes/claseBoton'
 import { esClasificado, MODO_RETO, type Categoria } from '../compartido/reglas'
 import { useCuenta } from '../cuenta/contexto'
@@ -8,6 +9,7 @@ import { useAjustes } from '../estado/contexto'
 import { useBoleto } from '../juego/useBoleto'
 import { MODOS, type Modo } from '../motor/modos'
 import type { Repeticion } from '../motor/repeticion'
+import { leerDesafio } from '../taller/retoEnlace'
 import { Partida } from './Partida'
 
 export function Jugar() {
@@ -21,11 +23,13 @@ function Mesa({ ruta }: { ruta: Modo | 'reto' }) {
   const { usuario } = useCuenta()
   const [intento, setIntento] = useState<{ n: number; repeticion?: Repeticion }>({ n: 0 })
   const reto = ruta === 'reto'
+  const { search } = useLocation()
+  const desafio = intento.repeticion ? null : leerDesafio(ruta, search)
   const modo = reto ? MODO_RETO : ruta
-  const categoria: Categoria | null = intento.repeticion ? null : reto ? 'reto' : esClasificado(modo) ? modo : null
+  const categoria: Categoria | null = intento.repeticion || desafio ? null : reto ? 'reto' : esClasificado(modo) ? modo : null
   const admision = useBoleto(categoria, String(intento.n))
 
-  if (admision.cargando) return <p role="status" className="min-h-[60dvh] py-20 text-center text-suave">Preparando el horno…</p>
+  if (admision.cargando) return <Cargando texto="Preparando el horno…" className="min-h-[60dvh]" />
   if (reto && !intento.repeticion && !admision.boleto) {
     return (
       <div className="mx-auto flex min-h-[60dvh] max-w-md flex-col items-center justify-center gap-4 px-4 text-center">
@@ -44,6 +48,7 @@ function Mesa({ ruta }: { ruta: Modo | 'reto' }) {
       key={intento.n}
       modo={modo}
       reto={reto}
+      desafio={desafio}
       admision={admision}
       repeticion={intento.repeticion}
       alReiniciar={() => setIntento((i) => ({ n: i.n + 1 }))}
