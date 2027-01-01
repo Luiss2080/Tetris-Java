@@ -8,15 +8,18 @@ interface Props {
   sesion: Sesion
   alPausar: () => void
   alPiloto: () => void
+  titulo?: string
+  /** En las partidas clasificadas no hay pista. */
+  sinPista?: boolean
 }
 
-export function BarraPartida({ sesion, alPausar, alPiloto }: Props) {
+export function BarraPartida({ sesion, alPausar, alPiloto, titulo, sinPista }: Props) {
   const { ajustes, cambiar } = useAjustes()
   const repeticion = !!sesion.reproductor
   return (
     <div className="flex w-full items-center justify-between gap-2">
       <h1 className="m-0 text-xl font-extrabold sm:text-3xl">
-        {repeticion ? 'Repetición' : MODOS[sesion.modo].nombre}
+        {repeticion ? 'Repetición' : (titulo ?? MODOS[sesion.modo].nombre)}
       </h1>
       <div className="flex gap-1.5">
         {!repeticion && (
@@ -24,9 +27,11 @@ export function BarraPartida({ sesion, alPausar, alPiloto }: Props) {
             <Boton tono={sesion.automatico ? 'esmalte' : 'contorno'} aria-pressed={sesion.automatico} onClick={alPiloto} className="!px-3">
               <Bot aria-hidden className="size-5" /> <span className="max-sm:sr-only">Piloto</span>
             </Boton>
-            <Boton tono={ajustes.pista ? 'maiz' : 'contorno'} aria-pressed={ajustes.pista} onClick={() => cambiar({ pista: !ajustes.pista })} className="!px-3">
-              <Lightbulb aria-hidden className="size-5" /> <span className="max-sm:sr-only">Pista</span>
-            </Boton>
+            {!sinPista && (
+              <Boton tono={ajustes.pista ? 'maiz' : 'contorno'} aria-pressed={ajustes.pista} onClick={() => cambiar({ pista: !ajustes.pista })} className="!px-3">
+                <Lightbulb aria-hidden className="size-5" /> <span className="max-sm:sr-only">Pista</span>
+              </Boton>
+            )}
           </>
         )}
         <Boton onClick={() => cambiar({ silencio: !ajustes.silencio })} aria-label={ajustes.silencio ? 'Activar sonido' : 'Silenciar'} className="!px-3">

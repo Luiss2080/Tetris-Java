@@ -99,7 +99,7 @@ export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto }
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-2 px-3 py-2 lg:gap-4">
-      <BarraPartida sesion={sesion} alPausar={pausar} alPiloto={alternarPiloto} />
+      <BarraPartida sesion={sesion} alPausar={pausar} alPiloto={alternarPiloto} titulo={reto ? 'Reto diario' : undefined} sinPista={Boolean(boleto)} />
       {sesion.reproductor && (
         <Segmentos etiqueta="Velocidad de la repetición" valor={velocidad} alElegir={setVelocidad} opciones={[[1, 'x1'], [2, 'x2'], [4, 'x4']]} />
       )}
