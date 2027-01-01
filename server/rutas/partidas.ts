@@ -48,7 +48,8 @@ export async function rutasPartidas(app: FastifyInstance, { base, sesiones, conf
     if (fecha) exigir((await intentos(u.id, fecha)) < INTENTOS_RETO, 409, 'Ya usaste tus intentos de hoy.')
     const id = randomBytes(16).toString('hex')
     const semilla = fecha ? semillaReto(config.secreto, fecha) : randomInt(2 ** 31)
-    await base.ejecutar('DELETE FROM boletos WHERE usuario_id = ? AND iniciado_en IS NULL', [u.id])
+    // Los boletos sin usar caducan al día; borrar los recientes podría anular uno recién entregado.
+    await base.ejecutar('DELETE FROM boletos WHERE usuario_id = ? AND iniciado_en IS NULL AND creado_en < ?', [u.id, new Date(ahora() - 86_400_000)])
     await base.ejecutar('INSERT INTO boletos (id, usuario_id, categoria, reto_fecha, semilla, creado_en) VALUES (?, ?, ?, ?, ?, ?)', [
       id, u.id, categoria, fecha, semilla, new Date(ahora()),
     ])
