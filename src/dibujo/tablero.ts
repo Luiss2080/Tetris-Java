@@ -12,6 +12,8 @@ export interface Vista {
   estilo: Estilo
   fantasma: boolean
   pista?: Movimiento | null
+  /** Esmalte de la alacena; sin él se usan los del tema. */
+  colores?: string[]
 }
 
 function contorno(ctx: CanvasRenderingContext2D, p: Pieza, t: number, color: string, guiones: number[]): void {
@@ -30,7 +32,7 @@ function contorno(ctx: CanvasRenderingContext2D, p: Pieza, t: number, color: str
 }
 
 export function pintarTablero(ctx: CanvasRenderingContext2D, juego: Juego, t: number, vista: Vista): void {
-  const colores = COLORES[vista.tema]
+  const colores = vista.colores ?? COLORES[vista.tema]
   ctx.clearRect(0, 0, ANCHO * t, ALTO * t)
   ctx.fillStyle = vista.tema === 'cal' ? 'rgba(90,60,30,.16)' : 'rgba(255,255,255,.07)'
   for (let y = 1; y < ALTO; y++) {
