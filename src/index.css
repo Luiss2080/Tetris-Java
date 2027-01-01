@@ -75,3 +75,10 @@ canvas { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+progress { appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: var(--borde); }
+progress::-webkit-progress-bar { background: var(--borde); }
+progress::-webkit-progress-value { background: var(--esmalte); }
+progress::-moz-progress-bar { background: var(--esmalte); }
+.pozo { background: rgb(0 0 0 / 0.25); }
+[data-tema='cal'] .pozo { background: #efe1cc; }
