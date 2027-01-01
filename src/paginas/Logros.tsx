@@ -17,8 +17,8 @@ export function Logros() {
           const listo = listos.includes(l.id)
           const Icono = listo ? Award : Lock
           return (
-            <li key={l.id} style={{ animationDelay: `${i * 50}ms` }} className={`aparece flex flex-col items-center gap-2 rounded-3xl border bg-panel p-5 text-center ${listo ? 'border-maiz' : 'border-borde'} ${i === LOGROS.length - 1 ? 'sm:col-span-2' : ''}`}>
-              <Icono aria-hidden className={`size-9 ${listo ? 'text-maiz' : 'text-suave'}`} />
+            <li key={l.id} style={{ animationDelay: `${i * 50}ms` }} className={`ladrillo alzar cae flex flex-col items-center gap-2 p-5 text-center ${listo ? '!border-maiz' : ''} ${i === LOGROS.length - 1 ? 'sm:col-span-2' : ''}`}>
+              <span className={`grid size-16 place-items-center rounded-full border-4 border-double ${listo ? '-rotate-6 border-maiz bg-fondo text-maiz' : 'border-borde text-suave'}`}><Icono aria-hidden className="size-7" /></span>
               <h2 className="m-0 text-xl font-extrabold">{l.nombre}</h2>
               <p className="m-0 grow text-suave">{l.detalle}</p>
               <progress value={valor} max={meta} aria-label={`Avance de ${l.nombre}`} className="h-2 w-full accent-[var(--esmalte)]" />
