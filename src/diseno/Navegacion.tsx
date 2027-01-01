@@ -29,7 +29,7 @@ export function Navegacion() {
             if (e.pointerType === 'mouse') espera.current = setTimeout(cerrar, CIERRE_MS)
           }}
         >
-          <button type="button" aria-expanded={abierto === m.id} onClick={() => abrir(m.id)} className={`flex min-h-11 cursor-pointer items-center gap-1 border-0 bg-transparent px-3 text-sm font-bold ${abierto === m.id ? 'text-maiz' : 'text-texto'}`}>
+          <button type="button" aria-expanded={abierto === m.id} onClick={() => abrir(m.id)} className={`flex min-h-11 cursor-pointer items-center gap-1 rounded-t-lg border-0 border-b-4 bg-transparent px-3 text-sm font-bold transition ${abierto === m.id ? 'border-maiz bg-fondo text-maiz' : 'border-transparent text-texto hover:border-brasa'}`}>
             {m.nombre}
             <ChevronDown aria-hidden className={`size-3.5 transition ${abierto === m.id ? 'rotate-180' : ''}`} />
           </button>
