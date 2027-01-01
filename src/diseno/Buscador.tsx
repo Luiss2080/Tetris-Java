@@ -29,7 +29,7 @@ export function Buscador({ alCerrar }: { alCerrar: () => void }) {
             value={consulta}
             placeholder="Busca un modo, una página o una duda"
             aria-label="Buscar"
-            className="min-h-14 min-w-0 flex-1 border-0 bg-transparent text-base text-texto outline-none focus-visible:outline-none"
+            className="min-h-14 min-w-0 flex-1 border-0 bg-transparent text-base text-texto focus-visible:outline-none!"
             onChange={(e) => {
               setConsulta(e.target.value)
               setIndice(0)
