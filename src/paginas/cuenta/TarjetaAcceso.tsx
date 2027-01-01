@@ -32,7 +32,7 @@ export function TarjetaAcceso({ titulo, texto, error, children }: { titulo: stri
             <ArrowLeft aria-hidden className="size-4" /> Ir a la web
           </Link>
         </div>
-        <div onFocus={mirar} onBlur={() => setFoco('normal')} className="aparece mt-10 w-full max-w-md rounded-[2rem] border border-borde bg-panel text-center shadow-2xl">
+        <div onFocus={mirar} onBlur={() => setFoco('normal')} className="cae mt-10 w-full max-w-md rounded-t-[10rem] rounded-b-2xl border-4 border-[#a8321b] bg-panel text-center shadow-[0_10px_0_#4a1c12,0_30px_50px_-20px_#000]">
           <div ref={zona} className="-mt-14 flex justify-center">
             <Mascota animo={error ? 'preocupado' : foco} className="size-28 drop-shadow-xl" />
           </div>
