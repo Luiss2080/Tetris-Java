@@ -54,7 +54,7 @@ export function Roles({ modulo }: { modulo: Modulo }) {
         {ROLES.map((r) => {
           const Icono = ICONOS[r]
           return (
-            <li key={r} className="aparece flex flex-col items-center gap-1 rounded-2xl border border-borde bg-panel p-4 text-center">
+            <li key={r} className="aparece flex flex-col items-center gap-1 ladrillo p-4 text-center">
               <Icono aria-hidden className="size-8 text-maiz" />
               <b className="font-titulo text-lg">{NOMBRE_ROL[r]}</b>
               <span className="font-titulo text-3xl font-extrabold text-esmalte">{datos?.cuentas[r] ?? 0}</span>
@@ -63,7 +63,7 @@ export function Roles({ modulo }: { modulo: Modulo }) {
           )
         })}
       </ul>
-      <section aria-label="Matriz de permisos" className="overflow-x-auto rounded-3xl border border-borde bg-panel">
+      <section aria-label="Matriz de permisos" className="overflow-x-auto ladrillo">
         <table className="w-full border-collapse text-center text-sm">
           <thead>
             <tr className="bg-fondo">
