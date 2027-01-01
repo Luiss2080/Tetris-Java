@@ -17,3 +17,12 @@ lib/
 # OS cruft
 Thumbs.db
 .DS_Store
+
+# Web
+node_modules/
+dist/
+coverage/
+capturas/
+.env
+.env.*
+!.env.example
