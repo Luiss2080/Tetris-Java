@@ -33,7 +33,7 @@ export function Tabla(props: Props) {
   const { columnas, filas, orden, sentido, alOrdenar } = props
   return (
     <>
-      <div className="overflow-x-auto max-md:hidden print:block">
+      <div className="ladrillo overflow-x-auto pt-1 max-md:hidden print:block">
         <table className="w-full border-collapse text-center text-sm">
           <thead>
             <tr className="bg-fondo">
@@ -56,7 +56,7 @@ export function Tabla(props: Props) {
           </thead>
           <tbody>
             {filas.map((f, i) => (
-              <tr key={`${f.id}-${i}`} style={{ animationDelay: `${i * 30}ms` }} className="aparece border-b border-borde transition hover:bg-fondo">
+              <tr key={`${f.id}-${i}`} style={{ animationDelay: `${i * 30}ms` }} className="cae border-b border-dashed border-borde transition even:bg-fondo/45 hover:bg-borde/60 hover:shadow-[inset_5px_0_0_var(--maiz)]">
                 {columnas.map((c) => <td key={c.clave} className="p-2">{c.celda(f)}</td>)}
                 <td className="p-2 print:hidden"><Acciones {...props} fila={f} /></td>
               </tr>
@@ -66,7 +66,7 @@ export function Tabla(props: Props) {
       </div>
       <ul className="m-0 flex list-none flex-col gap-3 p-3 md:hidden print:hidden">
         {filas.map((f, i) => (
-          <li key={`${f.id}-${i}`} className="aparece flex flex-col gap-2 rounded-2xl border border-borde bg-fondo p-3 text-center">
+          <li key={`${f.id}-${i}`} className="ladrillo cae flex flex-col gap-2 p-3 text-center">
             <dl className="m-0 grid grid-cols-2 gap-2 text-sm">
               {columnas.map((c, j) => (
                 <div key={c.clave} className={`min-w-0 break-words ${j === 0 || c.ancha || (j === columnas.length - 1 && columnas.filter((x) => !x.ancha).length % 2 === 0) ? 'col-span-2' : ''}`}>
