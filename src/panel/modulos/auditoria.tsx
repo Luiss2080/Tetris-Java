@@ -11,7 +11,7 @@ export const auditoria: Definicion = {
     { clave: 'autor', titulo: 'Quién', icono: User, orden: 'autor', celda: (f) => <b>{texto(f.autor)}</b> },
     { clave: 'accion', titulo: 'Acción', icono: Activity, orden: 'accion', celda: (f) => accion(f.accion) },
     { clave: 'entidad', titulo: 'Módulo', icono: Boxes, orden: 'entidad', celda: (f) => entidad(f.entidad) },
-    { clave: 'detalle', titulo: 'Detalle', icono: FileText, celda: (f) => texto(f.detalle) || texto(f.referencia) },
+    { clave: 'detalle', titulo: 'Detalle', icono: FileText, ancha: true, celda: (f) => texto(f.detalle) || texto(f.referencia) },
   ],
   filtros: [
     { nombre: 'entidad', etiqueta: 'Módulo', tipo: 'select', opciones: [['', 'Todos'], ...Object.entries(ENTIDADES)] },
