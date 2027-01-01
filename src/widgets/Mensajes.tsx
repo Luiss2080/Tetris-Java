@@ -26,13 +26,13 @@ export function Mensajes({ mensajes, escribiendo, alEnviar, alNavegar }: Props) 
   }, [mensajes, escribiendo])
 
   return (
-    <div ref={zona} role="log" aria-live="polite" className="relative flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-3 text-left">
+    <div ref={zona} role="log" aria-live="polite" className="relative flex min-h-0 flex-1 flex-col gap-2 fondo-ladrillos overflow-y-auto overscroll-contain p-3 text-left">
       {mensajes.map((m, i) => {
         const ultimo = i === mensajes.length - 1
-        if (m.de === 'yo') return <p key={m.id} data-yo className="aparece m-0 ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-maiz px-3 py-2 text-sm font-semibold text-fondo">{m.texto}</p>
+        if (m.de === 'yo') return <p key={m.id} data-yo className="aparece m-0 ml-auto max-w-[85%] rounded-xl rounded-br-none border-b-4 border-black/30 bg-maiz px-3 py-2 text-sm font-semibold text-fondo">{m.texto}</p>
         return (
           <div key={m.id} className="aparece flex max-w-[92%] flex-col gap-2">
-            <p className="m-0 w-fit whitespace-pre-line rounded-2xl rounded-bl-sm border border-borde bg-fondo px-3 py-2 text-sm leading-relaxed">{m.texto}</p>
+            <p className="m-0 w-fit whitespace-pre-line rounded-xl rounded-bl-none border border-l-4 border-borde border-l-brasa bg-panel px-3 py-2 text-sm leading-relaxed shadow-lg">{m.texto}</p>
             {m.resumen && (
               <dl className="m-0 rounded-2xl border border-esmalte px-3 py-1 text-sm">
                 {m.resumen.map((f) => (
