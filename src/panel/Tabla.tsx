@@ -69,7 +69,7 @@ export function Tabla(props: Props) {
           <li key={`${f.id}-${i}`} className="aparece flex flex-col gap-2 rounded-2xl border border-borde bg-fondo p-3 text-center">
             <dl className="m-0 grid grid-cols-2 gap-2 text-sm">
               {columnas.map((c, j) => (
-                <div key={c.clave} className={`min-w-0 break-words ${j === 0 || (j === columnas.length - 1 && columnas.length % 2 === 0) ? 'col-span-2' : ''}`}>
+                <div key={c.clave} className={`min-w-0 break-words ${j === 0 || c.ancha || (j === columnas.length - 1 && columnas.filter((x) => !x.ancha).length % 2 === 0) ? 'col-span-2' : ''}`}>
                   <dt className="flex items-center justify-center gap-1 text-xs text-suave"><c.icono aria-hidden className="size-3" />{c.titulo}</dt>
                   <dd className="m-0 font-semibold">{c.celda(f)}</dd>
                 </div>
