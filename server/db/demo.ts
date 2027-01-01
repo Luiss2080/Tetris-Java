@@ -73,5 +73,12 @@ for (const [indice, [nombre, alias, rol]] of CUENTAS.entries()) {
   }
   await base.ejecutar('INSERT INTO progresos (usuario_id, datos) VALUES (?, ?)', [insertId, JSON.stringify(progreso)])
 }
+// Calendario y sellos de muestra: no pisan lo que ya se haya creado desde el panel.
+const RETOS = [['Reto de la primera hornada', 'Dos minutos para levantar el muro.'], ['Muro sin huecos', 'Gana quien mejor acomoda.'], ['Hora del cafecito', 'Una partida corta para la tarde.'], ['Sábado de cuartetos', 'Guarda la barra larga.']]
+for (const [i, [titulo, nota]] of RETOS.entries()) {
+  await base.ejecutar('INSERT IGNORE INTO retos (fecha, titulo, nota) VALUES (?, ?, ?)', [fechaReto(hoy + i * 86_400_000), titulo, nota])
+}
+const SELLOS: [string, string, string, number][] = [['Albañil constante', 'Juega cinco partidas.', 'partidas', 5], ['Pared larga', 'Completa 30 líneas en total.', 'lineas', 30], ['Buen acopio', 'Coloca 200 piezas.', 'piezas', 200]]
+for (const sello of SELLOS) await base.ejecutar('INSERT IGNORE INTO logros (nombre, detalle, metrica, meta) VALUES (?, ?, ?, ?)', sello)
 await base.cerrar()
 console.log(`Demostración lista: ${CUENTAS.length} cuentas y ${partidas} partidas verificadas.`)
