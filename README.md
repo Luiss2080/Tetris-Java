@@ -26,6 +26,8 @@ mascota propios (Tito, un hornero albañil). No está afiliado a Tetris ni a sus
   siguientes), velocidad regulable, pista sobre el tablero y nota de cada pieza colocada.
 - **Juego:** reserva, pieza fantasma, cola de hasta cinco piezas, fijado suave o inmediato, bolsa de siete o azar puro.
 - **Personalización:** tres temas, cuatro estilos de bloque, volumen de efectos y música, teclas y repetición configurables.
+- **Web:** portada con el piloto en vivo y el taller «Pregúntale al maestro», buscador con Ctrl K, chat con Tito,
+  preguntas, páginas legales, créditos y novedades. Comparación con la referencia en `docs/comparacion.md`.
 - **Progreso:** récords por modo, estadísticas, once logros y repetición de la última partida. Todo en el navegador.
 
 ## Inicio rápido
@@ -38,6 +40,11 @@ npm run dev        # http://localhost:5320
 ```
 
 En Windows basta con `ejecutar.bat`. Para producción: `npm run build` y `npm run preview`.
+
+## Contacto y redes
+
+Copia `.env.example` a `.env` y completa lo que tengas (WhatsApp, correo, TikTok, Instagram, Facebook y X). Lo que
+quede vacío no se muestra.
 
 ## Controles
 
@@ -58,6 +65,7 @@ src/juego/         Sesión, cierre de partida, reloj y entrada
 src/persistencia/  Ajustes, récords y logros detrás de la interfaz Almacen
 src/dibujo, audio/ Lienzo, partículas y sonido sintetizado
 src/componentes, paginas, diseno/  Interfaz React
+src/sitio, chat, widgets/  Web pública, respuestas de Tito y ventanas flotantes
 src/pruebas/       Pruebas con Vitest
 ```
 
@@ -73,7 +81,7 @@ nunca actuaba; ahora se cuentan las que la jugada elimina. No es una red entrena
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-68 pruebas (incluyen el porte de las 42 pruebas JUnit de la versión en Java). La interfaz no tiene pruebas
+82 pruebas (incluyen el porte de las 42 pruebas JUnit de la versión en Java). La interfaz no tiene pruebas
 automáticas.
 
 ## Lo que todavía no existe
