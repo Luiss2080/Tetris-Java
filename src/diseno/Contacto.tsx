@@ -1,13 +1,13 @@
 /** Columna de contacto del pie; solo si hay algún dato configurado. */
 import { Check, Copy, Mail, Phone } from 'lucide-react'
 import { useState } from 'react'
-import { CONTACTO } from '../sitio/config'
+import { useContacto } from '../sitio/contacto'
 
 const FILA = 'flex items-center justify-center gap-2 text-sm text-texto no-underline hover:text-maiz'
 
 export function Contacto() {
   const [copiado, setCopiado] = useState(false)
-  const { whatsapp, correo } = CONTACTO
+  const { whatsapp, correo } = useContacto()
   if (!whatsapp && !correo) return null
 
   const copiar = async () => {
