@@ -128,11 +128,10 @@ export function Partida({ modo, repeticion, alReiniciar, alVer }: Props) {
         <Dialogo titulo="En pausa" alCerrar={pausar}>
           <Boton tono="esmalte" onClick={pausar}>Reanudar</Boton>
           <Boton onClick={alReiniciar}>Reiniciar</Boton>
-          <Link to="/opciones" className={claseBoton('contorno')}>Opciones</Link>
           <Link to="/" className={claseBoton('contorno')}>Salir</Link>
         </Dialogo>
       )}
-      {fase === 'fin' && resumen && <FinPartida sesion={sesion} resumen={resumen} alRepetir={alReiniciar} alVer={alVer} alCerrar={() => setResumen(null)} />}
+      {fase === 'fin' && resumen && <FinPartida sesion={sesion} resumen={resumen} alRepetir={alReiniciar} alVer={alVer} alCerrar={alReiniciar} />}
     </div>
   )
 }
