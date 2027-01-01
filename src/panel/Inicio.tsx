@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { Mascota } from '../componentes/Mascota'
 import { usePanel } from './contexto'
 import { EncabezadoPanel } from './Encabezado'
+import { Graficos } from './Graficos'
 import { INICIO, MODULOS } from './modulos'
 
 export function InicioPanel() {
@@ -25,6 +26,7 @@ export function InicioPanel() {
           </li>
         ))}
       </ul>
+      {permisos.includes('marcas.ver') && <Graficos />}
       <section aria-label="Avisos" className="ladrillo grid items-center gap-4 p-5 text-center sm:grid-cols-[auto_1fr]">
         <Mascota animo={avisos.length ? 'normal' : 'feliz'} className="mx-auto size-24" />
         <div className="flex flex-col items-center gap-2">
