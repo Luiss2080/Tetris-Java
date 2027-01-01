@@ -1,0 +1,11 @@
+{
+  "name": "Hornada",
+  "short_name": "Hornada",
+  "description": "Encaja ladrillos y completa hiladas, solo o contra el piloto automático.",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1b1124",
+  "theme_color": "#1b1124",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
