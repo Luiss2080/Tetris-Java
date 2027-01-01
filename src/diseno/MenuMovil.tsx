@@ -15,7 +15,7 @@ export function MenuMovil({ alCerrar }: { alCerrar: () => void }) {
   useCapa(caja, true, alCerrar, { bloquear: true })
 
   return createPortal(
-    <div ref={caja} role="dialog" aria-modal="true" aria-label="Menú" className="aparece fondo-ladrillos fixed inset-0 z-50 flex flex-col gap-3 overflow-y-auto bg-fondo p-4">
+    <div ref={caja} role="dialog" aria-modal="true" aria-label="Menú" style={{ backgroundColor: 'var(--fondo)' }} className="aparece fondo-ladrillos fixed inset-0 z-50 flex flex-col gap-3 overflow-y-auto bg-fondo p-4">
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-2 font-titulo text-xl font-extrabold">
           <img src="/favicon.svg" alt="" className="size-8" /> Hornada
