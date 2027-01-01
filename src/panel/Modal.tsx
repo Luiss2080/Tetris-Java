@@ -25,12 +25,12 @@ export function Modal({ ficha, titulo, icono: Icono, alCerrar, pie, children, al
   return createPortal(
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-3" onMouseDown={(e) => e.target === e.currentTarget && alCerrar()}>
       <div ref={caja} role="dialog" aria-modal="true" aria-labelledby={id} className="aparece grid max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-y-auto rounded-3xl border border-borde bg-panel shadow-2xl md:grid-cols-[2fr_3fr] md:overflow-hidden">
-        <aside className={`flex flex-col items-center justify-center gap-4 p-5 text-center text-white md:overflow-y-auto ${peligro ? 'bg-[linear-gradient(160deg,#a8321b,#4a1230)]' : 'bg-[linear-gradient(160deg,#a8321b,#5b2a6e_55%,#0b5f57)]'}`}>
-          <span className="flota grid size-16 place-items-center rounded-2xl bg-white/15"><Icono aria-hidden className="size-8" /></span>
+        <aside className={`flex flex-col items-center justify-center gap-2 p-3 text-center md:gap-4 md:p-5 text-white md:overflow-y-auto ${peligro ? 'bg-[linear-gradient(160deg,#a8321b,#4a1230)]' : 'bg-[linear-gradient(160deg,#a8321b,#5b2a6e_55%,#0b5f57)]'}`}>
+          <span className="flota grid size-16 place-items-center rounded-2xl bg-white/15 max-md:hidden"><Icono aria-hidden className="size-8" /></span>
           <p className="m-0 break-words font-titulo text-xl font-extrabold">{ficha.titulo}</p>
-          <p className="m-0 w-full rounded-2xl bg-black/25 p-3">
+          <p className="m-0 w-full rounded-2xl bg-black/25 p-2 md:p-3">
             <span className="block text-xs font-bold uppercase tracking-widest text-white/80">{ficha.destacado[0]}</span>
-            <span className="block break-words font-titulo text-3xl font-extrabold">{ficha.destacado[1]}</span>
+            <span className="block break-words font-titulo text-2xl font-extrabold md:text-3xl">{ficha.destacado[1]}</span>
           </p>
           <dl className="m-0 grid w-full grid-cols-2 gap-2">
             {ficha.datos.map(([n, v]) => (
@@ -42,13 +42,13 @@ export function Modal({ ficha, titulo, icono: Icono, alCerrar, pie, children, al
           </dl>
         </aside>
         <Cuerpo className="flex min-h-0 flex-col md:max-h-[calc(100dvh-1.5rem)]" {...(alEnviar ? { onSubmit: alEnviar, noValidate: true } : {})}>
-          <header className="flex items-center gap-3 border-b border-borde px-5 py-4">
+          <header className="flex items-center gap-3 border-b border-borde px-5 py-3">
             <span className="grid size-11 shrink-0 place-items-center rounded-2xl border border-borde bg-fondo text-maiz"><Icono aria-hidden className="size-5" /></span>
             <h2 id={id} className="m-0 grow text-xl font-extrabold">{titulo}</h2>
             <button type="button" onClick={alCerrar} aria-label="Cerrar" className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border border-borde bg-fondo text-suave hover:text-texto"><X aria-hidden className="size-4" /></button>
           </header>
           <div className="flex min-h-56 flex-1 flex-col justify-center gap-3 overflow-y-auto p-5">{children}</div>
-          <footer className="flex flex-wrap justify-center gap-3 border-t border-borde px-5 py-4">{pie}</footer>
+          <footer className="flex flex-wrap justify-center gap-3 border-t border-borde bg-panel px-5 py-3 max-md:sticky max-md:bottom-0">{pie}</footer>
         </Cuerpo>
       </div>
     </div>,
