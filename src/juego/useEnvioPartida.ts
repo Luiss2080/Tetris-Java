@@ -1,5 +1,5 @@
 /** Avisa el inicio de una partida clasificada y envía sus jugadas al terminar. */
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { api, mensajeDe } from '../api/cliente'
 import { envioDe } from '../compartido/verificar'
 import type { Boleto } from './useBoleto'
@@ -9,11 +9,11 @@ export function useEnvioPartida(boleto: Boleto | undefined) {
   const inicio = useRef<Promise<unknown> | null>(null)
   const [nota, setNota] = useState('')
 
-  const empezar = () => {
+  const empezar = useCallback(() => {
     if (!boleto || inicio.current) return
     inicio.current = api('POST', `/api/partidas/${boleto.id}/empezar`)
     inicio.current.catch((e) => setNota(`No clasifica: ${mensajeDe(e)}`))
-  }
+  }, [boleto])
 
   const enviar = async (sesion: Sesion) => {
     if (!boleto || sesion.usoPiloto) return
