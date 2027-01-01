@@ -48,7 +48,7 @@ export function ChatTito({ abierto, alCambiar }: Props) {
     return (
       <Ventana
         titulo="Tito"
-        subtitulo={escribiendo ? 'escribiendo…' : 'Hornero de guardia · responde al instante'}
+        subtitulo={escribiendo ? 'escribiendo…' : 'Hornero de guardia'}
         lado="izquierda"
         alCerrar={cerrar}
         icono={<Mascota animo={escribiendo ? 'preocupado' : 'feliz'} className="size-12 shrink-0" />}
