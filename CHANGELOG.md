@@ -13,6 +13,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 ### Añadido
 
 - Cinco modos, cuatro niveles de piloto, pista, reserva, fantasma, cola, repetición, récords, logros y opciones.
+- Web pública completa: cabecera con buscador, menús y menú móvil, pie, portada con taller, chat con Tito,
+  WhatsApp configurable, preguntas, páginas legales, créditos y novedades.
 
 ### Corregido
 
