@@ -1,9 +1,10 @@
 /** Resumen del panel (contadores y avisos), listados y exportación CSV. */
 import type { FastifyInstance } from 'fastify'
-import type { Resumen } from '../../../src/compartido/panel'
+import type { Graficos, Resumen } from '../../../src/compartido/panel'
 import type { Contexto } from '../../contexto'
 import { ErrorHttp, exigir } from '../../errores'
 import { exigirPermiso, permisosDe } from '../../panel/acceso'
+import { graficos } from '../../panel/graficos'
 import { exportar, listar, type Consulta, type Vista } from '../../panel/listado'
 import { VISTAS } from '../../panel/vistas'
 
@@ -46,6 +47,11 @@ export async function rutasListas(app: FastifyInstance, contexto: Contexto) {
       if (n && permisos.includes(permiso)) avisos.push({ texto: texto(n), ruta })
     }
     return { permisos, conteos, avisos }
+  })
+
+  app.get('/api/panel/graficos', async (peticion): Promise<Graficos> => {
+    await exigirPermiso(contexto, peticion, 'marcas.ver')
+    return graficos(base)
   })
 
   app.get<{ Params: { vista: string }; Querystring: Consulta }>('/api/panel/listas/:vista', async (peticion) => {
