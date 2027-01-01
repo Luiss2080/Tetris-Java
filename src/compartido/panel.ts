@@ -60,4 +60,9 @@ export interface Resumen {
   avisos: { texto: string; ruta: string }[]
 }
 
+export interface Graficos {
+  dias: { fecha: string; partidas: number; lineas: number }[]
+  modos: { categoria: string; partidas: number; mejor: number }[]
+}
+
 export const TAMANOS = [10, 25, 50]
