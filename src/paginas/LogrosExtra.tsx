@@ -21,7 +21,7 @@ export function LogrosExtra({ estadisticas }: { estadisticas: Estadisticas }) {
           const listo = valor >= l.meta
           const Icono = listo ? Award : Lock
           return (
-            <li key={l.id} className={`aparece flex w-full flex-col items-center gap-2 rounded-3xl border bg-panel p-5 text-center sm:w-72 ${listo ? 'border-maiz' : 'border-borde'}`}>
+            <li key={l.id} className={`aparece flex w-full flex-col items-center gap-2 ladrillo alzar p-5 text-center sm:w-72 ${listo ? '!border-maiz' : ''}`}>
               <Icono aria-hidden className={`size-9 ${listo ? 'text-maiz' : 'text-suave'}`} />
               <h3 className="m-0 text-xl font-extrabold">{l.nombre}</h3>
               <p className="m-0 grow text-suave">{l.detalle}</p>
