@@ -42,13 +42,13 @@ export function Perfil() {
       <Encabezado etiqueta={NOMBRE_ROL[usuario.rol]} titulo="El horno de" resalte={usuario.nombre} texto={`${usuario.correo} · tu progreso se sincroniza con esta cuenta.`} />
       <dl className="m-0 grid w-full grid-cols-3 gap-3">
         {[['Partidas', numero(e.partidas)], ['Líneas', numero(e.lineas)], ['Logros', `${conseguidos(e).length}/${LOGROS.length}`]].map(([n, v]) => (
-          <div key={n} className="flex flex-col-reverse rounded-2xl border border-borde bg-panel p-3 text-center">
+          <div key={n} className="flex flex-col-reverse ladrillo p-3 text-center">
             <dt className="text-sm text-suave">{n}</dt>
             <dd className="m-0 font-titulo text-2xl font-extrabold text-maiz">{v}</dd>
           </div>
         ))}
       </dl>
-      <section aria-label="Tus marcas clasificadas" className="flex w-full flex-col items-center gap-3 rounded-3xl border border-borde bg-panel p-5 text-center">
+      <section aria-label="Tus marcas clasificadas" className="flex w-full flex-col items-center gap-3 ladrillo p-5 text-center">
         <Trophy aria-hidden className="size-8 text-maiz" />
         <h2 className="m-0 text-xl font-extrabold">Tus marcas clasificadas</h2>
         {aviso && <p role="alert" className="m-0 text-sm">{aviso}</p>}
