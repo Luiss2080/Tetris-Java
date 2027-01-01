@@ -2,6 +2,7 @@ import { Award, Lock } from 'lucide-react'
 import { useAjustes } from '../estado/contexto'
 import { conseguidos, leerEstadisticas, LOGROS } from '../persistencia/progreso'
 import { Encabezado } from './Encabezado'
+import { LogrosExtra } from './LogrosExtra'
 
 export function Logros() {
   const { almacen } = useAjustes()
@@ -26,6 +27,7 @@ export function Logros() {
           )
         })}
       </ul>
+      <LogrosExtra estadisticas={e} />
     </div>
   )
 }
