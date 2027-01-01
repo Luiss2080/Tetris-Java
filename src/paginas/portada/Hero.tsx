@@ -11,8 +11,11 @@ const INSIGNIAS = ['Cuenta opcional', 'Pase gratuito', 'Sin anuncios', 'Funciona
 
 export function Hero() {
   return (
-    <section className="fondo-ladrillos relative overflow-hidden px-4 pb-36 pt-10 sm:pt-14">
-      <Horizonte className="absolute inset-x-0 bottom-0 h-36 w-full" />
+    <section className="fondo-ladrillos relative overflow-hidden px-4 pb-40 pt-10 sm:pt-14">
+      <div className="absolute inset-x-0 bottom-0 flex">
+        <Horizonte className="h-auto w-full" />
+        <Horizonte className="h-auto w-full max-lg:hidden" />
+      </div>
       <div className="relative mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[3fr_2fr]">
         <div className="aparece flex flex-col items-center gap-4 text-center">
           <Mascota animo="feliz" className="flota size-24" />
