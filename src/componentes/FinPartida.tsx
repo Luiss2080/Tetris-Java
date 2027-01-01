@@ -13,6 +13,7 @@ interface Props {
   alRepetir: () => void
   alVer: () => void
   alCerrar: () => void
+  nota?: string
 }
 
 function titulo({ modo, reproductor }: Sesion, ganada: boolean): string {
@@ -23,7 +24,7 @@ function titulo({ modo, reproductor }: Sesion, ganada: boolean): string {
   return 'El muro llegó al techo'
 }
 
-export function FinPartida({ sesion, resumen, alRepetir, alVer, alCerrar }: Props) {
+export function FinPartida({ sesion, resumen, alRepetir, alVer, alCerrar, nota }: Props) {
   const { partida } = sesion
   const datos = [
     ['Puntos', numero(partida.juego.puntuacion)],
@@ -43,6 +44,7 @@ export function FinPartida({ sesion, resumen, alRepetir, alVer, alCerrar }: Prop
         ))}
       </dl>
       {resumen.puesto && <p className="m-0 font-bold text-maiz">Entraste al puesto {resumen.puesto} de los récords.</p>}
+      {nota && <p role="status" className="m-0 font-bold">{nota}</p>}
       {sesion.usoPiloto && <p className="m-0 text-sm text-suave">Usaste el piloto: esta partida no cuenta para récords.</p>}
       {resumen.logros.map((l) => (
         <p key={l.id} className="m-0 font-bold text-esmalte">Logro nuevo: {l.nombre}</p>
