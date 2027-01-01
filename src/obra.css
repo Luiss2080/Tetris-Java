@@ -1,0 +1,97 @@
+/* Lenguaje visual de la obra: bloques apilados, letreros colgados, horno y cascotes. */
+.ladrillo {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, var(--brasa) 0 34%, var(--maiz) 34% 67%, var(--esmalte) 67%) top / 100% 5px no-repeat,
+    linear-gradient(165deg, color-mix(in oklab, var(--panel) 88%, var(--maiz)), var(--panel) 38%);
+  box-shadow: 0 6px 0 color-mix(in oklab, var(--borde) 70%, #000), 0 18px 30px -16px rgb(0 0 0 / 0.65);
+  transition: translate 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+/* Llagas de mortero en la esquina inferior. */
+.ladrillo::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: 5.5rem;
+  height: 2.6rem;
+  opacity: 0.22;
+  border-radius: 0 0 13px 0;
+  background:
+    linear-gradient(var(--maiz) 2px, transparent 2px) 0 0 / 100% 13px,
+    linear-gradient(90deg, var(--maiz) 2px, transparent 2px) 0 0 / 26px 26px;
+  -webkit-mask-image: linear-gradient(315deg, #000, transparent 75%);
+  mask-image: linear-gradient(315deg, #000, transparent 75%);
+}
+.alzar:hover {
+  translate: 0 -5px;
+  border-color: var(--maiz);
+  box-shadow: 0 11px 0 color-mix(in oklab, var(--borde) 70%, #000), 0 28px 36px -16px rgb(0 0 0 / 0.7);
+}
+.alzar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.14) 50%, transparent 65%) 200% 0 / 220% 100% no-repeat;
+  transition: background-position 0.7s;
+}
+.alzar:hover::before { background-position: -100% 0; }
+
+/* Letrero colgado de dos cadenas. */
+.letrero {
+  position: relative;
+  margin-top: 1.4rem;
+  border: 2px solid var(--maiz);
+  border-radius: 6px;
+  background: var(--panel);
+  box-shadow: 0 4px 0 color-mix(in oklab, var(--maiz) 45%, #000);
+  transform-origin: 50% -1.4rem;
+  animation: mecer 5s ease-in-out infinite;
+}
+.letrero::before, .letrero::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  width: 3px;
+  height: 1.4rem;
+  background: repeating-linear-gradient(var(--maiz) 0 4px, transparent 4px 6px);
+}
+.letrero::before { left: 16%; }
+.letrero::after { right: 16%; }
+
+/* Teja esmaltada de bordes escalonados para la palabra resaltada. */
+.teja {
+  display: inline-block;
+  padding: 0 0.35em 0.08em;
+  color: #fff7ea;
+  background: linear-gradient(180deg, #d94a2c, #a8321b);
+  clip-path: polygon(0 18%, 4% 18%, 4% 0, 96% 0, 96% 18%, 100% 18%, 100% 82%, 96% 82%, 96% 100%, 4% 100%, 4% 82%, 0 82%);
+  rotate: -1.2deg;
+}
+.boton-obra { box-shadow: 0 4px 0 color-mix(in oklab, var(--borde) 55%, #000); }
+.boton-obra:active { translate: 0 3px; box-shadow: 0 1px 0 color-mix(in oklab, var(--borde) 55%, #000); }
+
+/* Arco de boca de horno. */
+.arco { border-radius: 999px 999px 10px 10px; }
+
+@keyframes caer { from { opacity: 0; translate: 0 -26px; } 70% { opacity: 1; translate: 0 3px; } }
+@keyframes mecer { 25% { rotate: 1deg; } 75% { rotate: -1deg; } }
+@keyframes humo { from { opacity: 0.55; translate: 0 0; scale: 0.5; } to { opacity: 0; translate: 14px -46px; scale: 1.6; } }
+@keyframes llama { 50% { scale: 0.92 1.14; opacity: 0.85; } }
+@keyframes izar { 50% { translate: 0 14px; } }
+@keyframes cascote { from { translate: 0 -10vh; rotate: 0deg; } to { translate: 0 105vh; rotate: 540deg; opacity: 0.2; } }
+@keyframes apilar { 0%, 15% { opacity: 0; translate: 0 -14px; } 35%, 80% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+.cae { animation: caer 0.6s cubic-bezier(0.25, 1, 0.5, 1) backwards; }
+.humo { animation: humo 3.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.llama { animation: llama 0.9s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.izar { animation: izar 4s ease-in-out infinite; }
+.cascote { animation: cascote linear forwards; }
+.apilar { animation: apilar 1.6s ease-in-out infinite both; }
+
+@media print { .ladrillo { box-shadow: none; } }
