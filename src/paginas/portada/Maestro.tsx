@@ -16,7 +16,7 @@ export function Maestro() {
   return (
     <Seccion id="maestro" fondo="azulejo" etiqueta="Taller" titulo="Pregúntale al" resalte="maestro" texto="Elige un muro y una forma. El piloto marca su jugada y te dice qué queda después. Compárala con la segunda y la peor.">
       <div className="grid w-full items-stretch gap-4 md:grid-cols-2">
-        <div className="flex flex-col items-center gap-4 rounded-3xl border border-borde bg-panel p-5 text-center">
+        <div className="flex flex-col items-center gap-4 ladrillo p-5 text-center">
           <Segmentos etiqueta="Muro" valor={muro} alElegir={setMuro} opciones={[[0, 'Escalera'], [1, 'Pozo'], [2, 'Desordenado']]} />
           <Segmentos etiqueta="Forma" valor={tipo} alElegir={setTipo} opciones={TIPOS.map((t) => [t, t])} />
           <Segmentos etiqueta="Jugada" valor={puesto} alElegir={setPuesto} opciones={[[0, 'La mejor'], [1, 'La segunda'], [99, 'La peor']]} />
@@ -29,7 +29,7 @@ export function Maestro() {
             ))}
           </dl>
         </div>
-        <div className="grid place-items-center rounded-3xl border border-borde bg-panel p-5">
+        <div className="grid place-items-center ladrillo p-5">
           <Muro rejilla={MUROS[muro]} pieza={opinion?.pieza} desde={10} etiqueta="Jugada propuesta" className="w-full max-w-72" />
         </div>
       </div>
