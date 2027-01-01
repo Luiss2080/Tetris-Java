@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/figtree';
+
+@theme inline {
+  --font-titulo: 'Bricolage Grotesque Variable', sans-serif;
+  --font-sans: 'Figtree Variable', sans-serif;
+  --color-brasa: var(--brasa);
+  --color-esmalte: var(--esmalte);
+  --color-maiz: var(--maiz);
+  --color-fondo: var(--fondo);
+  --color-panel: var(--panel);
+  --color-texto: var(--texto);
+  --color-suave: var(--suave);
+  --color-borde: var(--borde);
+}
+
+:root {
+  --brasa: #ef5b3c;
+  --esmalte: #17b5a3;
+  --maiz: #f5b83d;
+  --fondo: #1b1124;
+  --panel: #2a1c36;
+  --texto: #fbf1e4;
+  --suave: #c3afc9;
+  --borde: #493455;
+  color-scheme: dark;
+}
+[data-tema='cal'] {
+  --brasa: #b93a20;
+  --esmalte: #0b6f65;
+  --maiz: #8a5a00;
+  --fondo: #f6ecdd;
+  --panel: #fffaf2;
+  --texto: #2b1b12;
+  --suave: #6d5647;
+  --borde: #ddc6aa;
+  color-scheme: light;
+}
+[data-tema='noche'] {
+  --brasa: #ff7a59;
+  --esmalte: #2ee6cf;
+  --maiz: #ffd05a;
+  --fondo: #080b16;
+  --panel: #131829;
+  --texto: #eef2ff;
+  --suave: #a6b0cf;
+  --borde: #2b3452;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--texto);
+  font-family: var(--font-sans);
+  background-color: var(--fondo);
+  background-image:
+    radial-gradient(60rem 30rem at 12% -5%, color-mix(in oklab, var(--brasa) 26%, transparent), transparent 70%),
+    radial-gradient(50rem 28rem at 95% 20%, color-mix(in oklab, var(--esmalte) 22%, transparent), transparent 70%),
+    radial-gradient(55rem 32rem at 50% 112%, color-mix(in oklab, var(--maiz) 26%, transparent), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cpath d='M0 0H80M0 20H80M20 0V20M60 20V40' stroke='%23b98a6a' stroke-opacity='.13' fill='none'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+h1, h2, h3 { font-family: var(--font-titulo); letter-spacing: -0.01em; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--maiz); outline-offset: 2px; }
+canvas { display: block; }
+
+@keyframes subir { from { opacity: 0; translate: 0 18px; } }
+@keyframes flotar { 50% { translate: 0 -8px; } }
+@keyframes cinta { to { translate: -50% 0; } }
+.aparece { animation: subir 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.flota { animation: flotar 3.6s ease-in-out infinite; }
+.cinta { animation: cinta 28s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
