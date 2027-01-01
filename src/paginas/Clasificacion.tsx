@@ -29,6 +29,10 @@ export function Clasificacion() {
   const pedido = parametros.get('tabla') ?? ''
   const categoria: Categoria = categoriaValida(pedido) ? pedido : 'maraton'
   const pagina = Math.max(1, Number(parametros.get('pagina')) || 1)
+  const [reto, setReto] = useState<{ titulo: string | null; nota: string; abierto: boolean }>()
+  useEffect(() => {
+    if (categoria === 'reto') api<NonNullable<typeof reto>>('GET', '/api/reto').then(setReto).catch(() => {})
+  }, [categoria])
   const clave = `${categoria}|${pagina}|${usuario?.id ?? 0}`
   const [carga, setCarga] = useState<{ clave: string; datos?: Respuesta; error?: string }>({ clave: '' })
 
@@ -52,6 +56,11 @@ export function Clasificacion() {
       <Encabezado etiqueta="Partidas comprobadas en el servidor" titulo="Los muros más" resalte="altos" texto="La mejor marca de cada jugador. En sprint gana el menor tiempo; en duelo solo cuentan las victorias." />
       <Segmentos etiqueta="Tabla" valor={categoria} alElegir={(c) => ir(c)} opciones={OPCIONES} />
       {categoria === 'reto' && <p className="m-0 text-center text-sm text-suave">Reto del {datos?.fecha?.split('-').reverse().join('/') ?? 'día'}: dos minutos, las mismas piezas para todos y {INTENTOS_RETO} intentos.</p>}
+      {categoria === 'reto' && reto && (reto.titulo || !reto.abierto) && (
+        <p className="m-0 rounded-2xl border border-maiz px-4 py-2 text-center text-sm">
+          <b>{reto.titulo ?? 'Reto de hoy'}</b>{reto.nota && ` · ${reto.nota}`}{!reto.abierto && ' · Hoy está cerrado.'}
+        </p>
+      )}
       {!datos && !error && <p role="status" className="py-10 text-suave">Contando ladrillos…</p>}
       {(error || (datos && !datos.filas.length)) && (
         <div className="flex w-full flex-col items-center gap-3 rounded-2xl border border-dashed border-borde p-8 text-center">
