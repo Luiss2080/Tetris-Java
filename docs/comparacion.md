@@ -62,3 +62,20 @@ cuenta ni número. Las capturas de comprobación con redes usaron valores falsos
 - Textos legales genéricos: necesitan revisión legal.
 - No se probó en teléfonos reales, con lector de pantalla ni con Lighthouse.
 - Tema «noche» y sin conexión (service worker) sin comprobar en este tramo.
+
+## Ronda visual de la obra
+
+Referencia: LibroDesk, **solo sus capturas** `docs/capturas/inicio.jpg` y `resumen.jpg`; su código no se abrió, así que
+ninguna fila cuenta como «leído». HagamosTech, CrucePass y LaBoutique no se volvieron a abrir en esta ronda.
+
+| Pieza | Qué tiene Hornada ahora | Sigue distinto de LibroDesk | Comprobado en navegador |
+|---|---|---|---|
+| Cabecera y menús | Logo en boca de horno, cornisa de ladrillo, desplegables con pared y losetas | Sin buscador visible como campo | Escritorio y teléfono |
+| Pie | Silueta de obra, cornisa, columnas en bloque | Sin mapa ni horario | Escritorio |
+| Buscador, chat y ventanas | Marco de horno, pared de ladrillo, burbujas sobre el muro | WhatsApp sin número configurado: no se vio | Buscador y chat; WhatsApp no |
+| Botones flotantes en teléfono | Sin globo y se apartan al bajar | Pueden tapar contenido mientras se está quieto o subiendo | 390 px |
+| Panel: tablas | Avatar con iniciales, miniatura por modo, hiladas y pastillas | Sin miniaturas de fotos | Marcas y jugadores |
+| Panel: gráficos | Actividad de 14 días y reparto por modo, con vista de tabla | Sin anillo ni minigráficas en las cifras | Escritorio y teléfono |
+| Modales | Crear, editar, borrar (jugadores y sellos) y ver | El reto diario no se creó ni se borró | Sí |
+| Temas y movimiento | `cal`, `noche` y movimiento reducido | Lo único invisible con movimiento reducido es el humo, que es decorativo | Sí |
+| Funciones nuevas | Reto superado, tarjeta, enlace, esmalte, sombrero e insertable | Sin sincronizar con la cuenta | Sí |
