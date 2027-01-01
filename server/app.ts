@@ -9,6 +9,10 @@ import { ErrorHttp } from './errores'
 import { rutasClasificacion } from './rutas/clasificacion'
 import { rutasCuenta } from './rutas/cuenta'
 import { rutasGestion } from './rutas/gestion'
+import { rutasAjustes } from './rutas/panel/ajustes'
+import { rutasContenido } from './rutas/panel/contenido'
+import { rutasJugadores } from './rutas/panel/jugadores'
+import { rutasListas } from './rutas/panel/listas'
 import { rutasPartidas } from './rutas/partidas'
 import { rutasPerfil } from './rutas/perfil'
 import { rutasProgreso } from './rutas/progreso'
@@ -46,7 +50,10 @@ export async function crearApp({ config, base, correo, ahora = Date.now, registr
     return { estado: 'ok' }
   })
 
-  for (const rutas of [rutasCuenta, rutasRecuperacion, rutasPerfil, rutasProgreso, rutasPartidas, rutasClasificacion, rutasGestion]) {
+  for (const rutas of [
+    rutasCuenta, rutasRecuperacion, rutasPerfil, rutasProgreso, rutasPartidas, rutasClasificacion,
+    rutasGestion, rutasListas, rutasJugadores, rutasContenido, rutasAjustes,
+  ]) {
     await app.register(async (ambito) => rutas(ambito, contexto))
   }
   return app
