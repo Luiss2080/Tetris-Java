@@ -75,6 +75,10 @@ function progreso({ almacen }: Fuente): Respuesta {
 }
 
 const REGLAS: [RegExp, (f: Fuente) => Respuesta][] = [
+  [/\b(clasificacion|ranking|reto|tabla de posiciones)/, () => ({
+    texto: 'Con cuenta apareces en la clasificación de maratón, sprint, ultra y duelo, y tienes tres intentos diarios en el reto, con las mismas piezas para todos. El servidor comprueba cada partida jugada por jugada.',
+    enlaces: [{ etiqueta: 'Ver clasificación', ruta: '/clasificacion' }, { etiqueta: 'Jugar el reto', ruta: '/jugar/reto' }],
+  })],
   [/\b(record|marca|estadistic|logro|progreso|mi mejor)/, progreso],
   [/\b(control|tecla|boton|como (se )?(juega|muevo|rota)|tactil)/, controles],
   [/\b(punt|velocidad|nivel del juego)/, puntos],
