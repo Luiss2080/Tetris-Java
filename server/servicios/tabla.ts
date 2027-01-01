@@ -14,7 +14,8 @@ export interface Fila {
 }
 
 /** Orden fijo por categoría: nunca se arma con texto del cliente. */
-const orden = (c: Categoria): string => (c === 'sprint' ? 'tiempo_ms ASC, id ASC' : 'puntos DESC, lineas DESC, id ASC')
+const orden = (c: Categoria, t: 'p' | 'm'): string =>
+  c === 'sprint' ? `${t}.tiempo_ms ASC, ${t}.id ASC` : `${t}.puntos DESC, ${t}.lineas DESC, ${t}.id ASC`
 
 function mejores(categoria: Categoria, fecha: string | null): [string, Valor[]] {
   const filtros = ['p.categoria = ?', 'p.oculta = 0']
@@ -25,10 +26,10 @@ function mejores(categoria: Categoria, fecha: string | null): [string, Valor[]] 
   }
   if (categoria === 'sprint' || categoria === 'duelo') filtros.push('p.ganada = 1')
   const sql = `WITH mejores AS (
-      SELECT p.*, ROW_NUMBER() OVER (PARTITION BY p.usuario_id ORDER BY ${orden(categoria)}) AS n
+      SELECT p.*, ROW_NUMBER() OVER (PARTITION BY p.usuario_id ORDER BY ${orden(categoria, 'p')}) AS n
       FROM puntuaciones p WHERE ${filtros.join(' AND ')}),
     tabla AS (
-      SELECT ROW_NUMBER() OVER (ORDER BY ${orden(categoria)}) AS puesto, m.usuario_id AS usuarioId, u.nombre, u.es_demo AS esDemo,
+      SELECT ROW_NUMBER() OVER (ORDER BY ${orden(categoria, 'm')}) AS puesto, m.usuario_id AS usuarioId, u.nombre, u.es_demo AS esDemo,
         m.puntos, m.lineas, m.tiempo_ms AS tiempoMs, m.creado_en AS fecha
       FROM mejores m JOIN usuarios u ON u.id = m.usuario_id WHERE m.n = 1)`
   return [sql, valores]
