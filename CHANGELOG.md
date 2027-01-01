@@ -4,6 +4,20 @@ Todos los cambios relevantes de **TetrisIA** se documentan en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Cambiado
+
+- El juego pasa de Java/Swing a una aplicación web con el nombre de producto Hornada.
+
+### Añadido
+
+- Cinco modos, cuatro niveles de piloto, pista, reserva, fantasma, cola, repetición, récords, logros y opciones.
+
+### Corregido
+
+- La heurística ya cuenta las líneas que elimina cada jugada.
+
 ## [1.0.0] - 2026-10-19
 
 ### Añadido
