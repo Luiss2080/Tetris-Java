@@ -1,5 +1,5 @@
 /** Menú de cuenta: cifras, accesos e ingreso o salida. */
-import { Award, ListOrdered, LogIn, LogOut, Settings, Trophy, User, UserPlus } from 'lucide-react'
+import { Award, LayoutDashboard, ListOrdered, LogIn, LogOut, Settings, Trophy, User, UserPlus } from 'lucide-react'
 import { useCallback, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { numero } from '../componentes/formato'
@@ -43,6 +43,7 @@ export function MiHorno() {
           ))}
           {usuario ? (
             <>
+              {usuario.rol !== 'jugador' && <Link to="/panel" onClick={cerrar} className={FILA}><LayoutDashboard aria-hidden className="size-4 text-maiz" /> Panel de gestión</Link>}
               <Link to="/perfil" onClick={cerrar} className={FILA}><User aria-hidden className="size-4 text-esmalte" /> Mi perfil</Link>
               <button type="button" onClick={() => { cerrar(); void salir().catch(() => {}) }} className={`${FILA} cursor-pointer border-0 bg-transparent`}>
                 <LogOut aria-hidden className="size-4 text-brasa" /> Cerrar sesión
