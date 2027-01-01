@@ -27,7 +27,9 @@ export interface Base {
 
 export function abrirBase(db: Config['db'], extra: PoolOptions = {}): Base {
   const { pool: connectionLimit, ...datos } = db
-  const pool: Pool = mysql.createPool({ ...datos, connectionLimit, charset: 'utf8mb4', timezone: 'Z', ...extra })
+  // Sin TLS, la clave pública de caching_sha2 solo se pide a un MySQL de este mismo equipo.
+  const local = ['127.0.0.1', 'localhost', '::1'].includes(datos.host)
+  const pool: Pool = mysql.createPool({ ...datos, connectionLimit, charset: 'utf8mb4', timezone: 'Z', allowPublicKeyRetrieval: local, ...extra })
   const filas = async <T>(sql: string, valores: Valor[] = []) =>
     (await conReintento(() => pool.query<RowDataPacket[]>(sql, valores)))[0] as T[]
   return {
