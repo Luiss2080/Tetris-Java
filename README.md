@@ -14,6 +14,8 @@ mascota propios (Tito, un hornero albañil). No está afiliado a Tetris ni a sus
 | Portada | Partida con pista y nota |
 |:---:|:---:|
 | ![Portada con los cinco modos](docs/screenshots/portada.png) | ![Partida con reserva, cola, fantasma y consejo](docs/screenshots/partida.png) |
+| **Ingreso de dos zonas** | **Clasificación comprobada** |
+| ![Pantalla de ingreso con acceso rápido de desarrollo](docs/screenshots/ingreso.png) | ![Tabla de posiciones de maratón](docs/screenshots/clasificacion.png) |
 | **Duelo contra el piloto** | **Piloto automático** |
 | ![Duelo con el tablero del rival](docs/screenshots/duelo.png) | ![El piloto completando líneas](docs/screenshots/piloto.png) |
 
@@ -28,7 +30,9 @@ mascota propios (Tito, un hornero albañil). No está afiliado a Tetris ni a sus
 - **Personalización:** tres temas, cuatro estilos de bloque, volumen de efectos y música, teclas y repetición configurables.
 - **Web:** portada con el piloto en vivo y el taller «Pregúntale al maestro», buscador con Ctrl K, chat con Tito,
   preguntas, páginas legales, créditos y novedades. Comparación con la referencia en `docs/comparacion.md`.
-- **Progreso:** récords por modo, estadísticas, once logros y repetición de la última partida. Todo en el navegador.
+- **Progreso:** récords por modo, estadísticas, once logros y repetición de la última partida. Sin cuenta, todo queda en el navegador.
+- **Cuentas (opcionales):** roles de jugador, moderador y administrador, recuperación de contraseña, perfil,
+  sincronización, clasificación por modo y reto diario.
 
 ## Inicio rápido
 
@@ -40,6 +44,30 @@ npm run dev        # http://localhost:5320
 ```
 
 En Windows basta con `ejecutar.bat`. Para producción: `npm run build` y `npm run preview`.
+
+## Cuentas, API y base de datos
+
+Requiere MySQL 8 en marcha (en Laragon basta con iniciarlo).
+
+```bash
+npm run db:crear      # bases hornada_web y hornada_web_test, usuario propio, .env y migraciones
+npm run db:demo       # cuentas y partidas de demostración (marcadas como demo)
+npm run db:verificar  # migraciones, roles y cada marca reproducida con el motor
+npm run api           # http://127.0.0.1:4320 (la web la usa a través de /api)
+```
+
+El acceso rápido por rol aparece solo en desarrollo, con `ACCESO_RAPIDO=1`. El correo es simulado: cada mensaje
+queda en `server/correos/`.
+
+**Cómo se valida una marca:** el servidor entrega la semilla, recibe solo las pulsaciones y vuelve a jugar la
+partida con el mismo motor; además compara la duración con su propio reloj. Esto impide inventar puntos, pero no
+distingue a una persona de un programa que pulse teclas válidas.
+
+Clasifican maratón, sprint, ultra, duelo (solo victorias) y el reto diario (tres intentos), siempre con las
+opciones de juego estándar y sin piloto ni pista. Zen no clasifica.
+
+En producción, la API necesita `NODE_ENV=production` y un proxy con HTTPS que sirva la web y `/api` en el mismo
+origen.
 
 ## Contacto y redes
 
@@ -66,6 +94,8 @@ src/persistencia/  Ajustes, récords y logros detrás de la interfaz Almacen
 src/dibujo, audio/ Lienzo, partículas y sonido sintetizado
 src/componentes, paginas, diseno/  Interfaz React
 src/sitio, chat, widgets/  Web pública, respuestas de Tito y ventanas flotantes
+src/compartido, cuenta/    Reglas y verificación comunes con la API; sesión y sincronización
+server/                    API (Fastify + mysql2), migraciones, semilla y pruebas
 src/pruebas/       Pruebas con Vitest
 ```
 
@@ -81,12 +111,12 @@ nunca actuaba; ahora se cuentan las que la jugada elimina. No es una red entrena
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-82 pruebas (incluyen el porte de las 42 pruebas JUnit de la versión en Java). La interfaz no tiene pruebas
-automáticas.
+106 pruebas (incluyen el porte de las 42 pruebas JUnit de la versión en Java). Las 13 de la API usan la base
+`hornada_web_test` y se omiten si no se ejecutó `db:crear` (como en CI). La interfaz no tiene pruebas automáticas.
 
 ## Lo que todavía no existe
 
-Cuentas, clasificación en línea, panel, y la web pública completa (pie, chat, WhatsApp).
+El panel de administración. Moderar marcas y asignar roles ya existe en la API, todavía sin pantallas.
 
 ## 🤝 Contribuir
 
