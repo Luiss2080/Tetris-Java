@@ -1,0 +1,32 @@
+/* Fondos de las secciones de la portada y la cinta, con los tres colores de la marca. */
+.fondo-ladrillos {
+  background:
+    radial-gradient(40rem 22rem at 80% 10%, color-mix(in oklab, var(--brasa) 24%, transparent), transparent 70%),
+    linear-gradient(color-mix(in oklab, var(--borde) 55%, transparent) 2px, transparent 2px) 0 0 / 100% 28px,
+    linear-gradient(90deg, color-mix(in oklab, var(--borde) 35%, transparent) 2px, transparent 2px) 0 0 / 64px 100%;
+}
+.fondo-brasas {
+  background:
+    radial-gradient(30rem 20rem at 10% 100%, color-mix(in oklab, var(--brasa) 34%, transparent), transparent 70%),
+    radial-gradient(28rem 18rem at 90% 0%, color-mix(in oklab, var(--maiz) 28%, transparent), transparent 70%),
+    radial-gradient(color-mix(in oklab, var(--maiz) 35%, transparent) 1.5px, transparent 2px) 0 0 / 34px 34px,
+    var(--panel);
+}
+.fondo-azulejo {
+  background:
+    radial-gradient(45rem 24rem at 50% 0%, color-mix(in oklab, var(--esmalte) 30%, transparent), transparent 70%),
+    conic-gradient(from 45deg, color-mix(in oklab, var(--esmalte) 10%, transparent) 25%, transparent 0 50%, color-mix(in oklab, var(--esmalte) 10%, transparent) 0 75%, transparent 0) 0 0 / 56px 56px;
+}
+.fondo-plano {
+  background:
+    radial-gradient(35rem 20rem at 100% 100%, color-mix(in oklab, var(--maiz) 26%, transparent), transparent 70%),
+    linear-gradient(color-mix(in oklab, var(--esmalte) 14%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, color-mix(in oklab, var(--esmalte) 14%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
+    var(--panel);
+}
+.fondo-ondas {
+  background:
+    radial-gradient(circle at 50% 120%, color-mix(in oklab, var(--brasa) 40%, transparent), transparent 55%),
+    repeating-radial-gradient(circle at 50% 120%, transparent 0 38px, color-mix(in oklab, var(--maiz) 16%, transparent) 38px 40px);
+}
+.cinta-pausa:hover .cinta { animation-play-state: paused; }
