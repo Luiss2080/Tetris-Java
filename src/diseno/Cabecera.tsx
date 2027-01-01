@@ -9,7 +9,7 @@ import { MiHorno } from './MiHorno'
 import { Navegacion } from './Navegacion'
 import { useDesplazado } from './useDesplazado'
 
-const REDONDO = 'grid size-10 cursor-pointer place-items-center rounded-full border border-borde bg-panel text-texto hover:border-maiz'
+const REDONDO = 'boton-obra grid size-10 cursor-pointer place-items-center rounded-t-full rounded-b-lg border border-borde bg-panel text-texto hover:border-maiz'
 
 export function Cabecera({ enJuego }: { enJuego: boolean }) {
   const bajado = useDesplazado()
@@ -35,7 +35,7 @@ export function Cabecera({ enJuego }: { enJuego: boolean }) {
       <div className={`border-b border-borde bg-panel/90 backdrop-blur-md transition-shadow ${bajado && !enJuego ? 'shadow-xl' : ''}`}>
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-1.5">
           <Link to="/" className="flex items-center gap-2 font-titulo text-xl font-extrabold text-texto no-underline">
-            <img src="/favicon.svg" alt="" className="size-9" /> Hornada
+            <span className="arco pared grid h-11 w-10 place-items-center pt-1"><img src="/favicon.svg" alt="" className="size-7" /></span> Hornada
           </Link>
           <Navegacion />
           <div className="flex items-center gap-2">
@@ -46,7 +46,7 @@ export function Cabecera({ enJuego }: { enJuego: boolean }) {
                   <kbd className="text-xs text-suave max-xl:hidden">Ctrl K</kbd>
                 </button>
                 <MiHorno />
-                <Link to="/jugar/maraton" className="flex min-h-10 items-center gap-1.5 rounded-full bg-maiz px-4 font-titulo font-extrabold text-fondo no-underline transition hover:brightness-110 max-sm:hidden">
+                <Link to="/jugar/maraton" className="flex min-h-10 items-center gap-1.5 boton-obra rounded-lg bg-maiz px-4 font-titulo font-extrabold text-fondo no-underline transition hover:brightness-110 max-sm:hidden">
                   Jugar <ArrowRight aria-hidden className="size-4" />
                 </Link>
               </>
@@ -57,6 +57,7 @@ export function Cabecera({ enJuego }: { enJuego: boolean }) {
           </div>
         </div>
       </div>
+      {!enJuego && <div aria-hidden className="cornisa" />}
       {menu && <MenuMovil alCerrar={cerrarMenu} />}
       {buscando && <Buscador alCerrar={cerrarBusqueda} />}
     </header>
