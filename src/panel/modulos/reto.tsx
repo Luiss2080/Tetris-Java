@@ -1,7 +1,8 @@
-import { CalendarDays, Medal, Pencil, Repeat, Tag, ToggleRight, Trash2, Users } from 'lucide-react'
+import { CalendarDays, Check, Lock, Medal, Pencil, Repeat, Tag, ToggleRight, Trash2, Users } from 'lucide-react'
 import { api } from '../../api/cliente'
 import { dia, HOY, num, texto } from '../formato'
 import type { Campo, Definicion, Valores } from '../tipos'
+import { Pastilla } from '../Adornos'
 
 const CAMPOS: Campo[] = [
   { nombre: 'titulo', etiqueta: 'Título' },
@@ -20,7 +21,7 @@ export const reto: Definicion = {
     { clave: 'intentos', titulo: 'Intentos', icono: Repeat, orden: 'intentos', celda: (f) => num(f.intentos) },
     { clave: 'jugadores', titulo: 'Jugadores', icono: Users, orden: 'jugadores', celda: (f) => num(f.jugadores) },
     { clave: 'mejor', titulo: 'Mejor', icono: Medal, orden: 'mejor', celda: (f) => num(f.mejor) },
-    { clave: 'activo', titulo: 'Estado', icono: ToggleRight, celda: (f) => <span className={`rounded-full border px-2 py-0.5 text-xs font-bold ${f.activo ? 'border-esmalte text-esmalte' : 'border-brasa text-brasa'}`}>{f.activo ? 'Abierto' : 'Cerrado'}</span> },
+    { clave: 'activo', titulo: 'Estado', icono: ToggleRight, celda: (f) => <Pastilla bien={Boolean(f.activo)} icono={f.activo ? Check : Lock}>{f.activo ? 'Abierto' : 'Cerrado'}</Pastilla> },
   ],
   filtros: [
     { nombre: 'desde', etiqueta: 'Desde', tipo: 'date' },
