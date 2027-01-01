@@ -31,7 +31,7 @@ function mejores(categoria: Categoria, fecha: string | null): [string, Valor[]] 
     tabla AS (
       SELECT ROW_NUMBER() OVER (ORDER BY ${orden(categoria, 'm')}) AS puesto, m.usuario_id AS usuarioId, u.nombre, u.es_demo AS esDemo,
         m.puntos, m.lineas, m.tiempo_ms AS tiempoMs, m.creado_en AS fecha
-      FROM mejores m JOIN usuarios u ON u.id = m.usuario_id WHERE m.n = 1)`
+      FROM mejores m JOIN usuarios u ON u.id = m.usuario_id WHERE m.n = 1 AND u.bloqueado = 0)`
   return [sql, valores]
 }
 
