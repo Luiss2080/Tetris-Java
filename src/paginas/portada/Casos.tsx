@@ -16,7 +16,7 @@ export function Casos() {
     <Seccion id="casos" fondo="brasas" etiqueta="Casos de uso" titulo="Un muro para cada" resalte="momento" texto="Formas de aprovechar Hornada según lo que necesites.">
       <ul className="m-0 grid w-full list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
         {CASOS.map(({ icono: Icono, titulo, texto, ruta, boton }) => (
-          <li key={titulo} className="group flex flex-col items-center gap-3 rounded-3xl border border-borde bg-panel p-5 text-center transition hover:-translate-y-1 hover:border-esmalte hover:shadow-2xl">
+          <li key={titulo} className="ladrillo alzar group flex flex-col items-center gap-3 p-5 text-center">
             <Icono aria-hidden className="size-10 text-esmalte transition group-hover:scale-125" />
             <h3 className="m-0 text-xl font-extrabold">{titulo}</h3>
             <p className="m-0 grow text-suave">{texto}</p>
