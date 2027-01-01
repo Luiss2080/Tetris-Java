@@ -45,5 +45,5 @@ export function TableroLienzo({ juego, vista, efectos, etiqueta, className = '',
     return () => cancelAnimationFrame(cuadro)
   }, [juego, efectos])
 
-  return <canvas ref={lienzo} role="img" aria-label={etiqueta} className={`aspect-[1/2] touch-none rounded-xl border-4 border-borde bg-black/25 ${className}`} {...gestos} />
+  return <canvas ref={lienzo} role="img" aria-label={etiqueta} className={`aspect-[1/2] touch-none rounded-xl border-4 border-borde pozo ${className}`} {...gestos} />
 }
