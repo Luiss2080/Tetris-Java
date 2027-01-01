@@ -5,7 +5,7 @@ import { claseBoton } from '../../componentes/claseBoton'
 import { Mascota } from '../../componentes/Mascota'
 import { MuroVivo } from './MuroVivo'
 
-const INSIGNIAS = ['Sin cuentas', 'Sin anuncios', 'Funciona sin conexión', 'Táctil y teclado']
+const INSIGNIAS = ['Cuenta opcional', 'Sin anuncios', 'Funciona sin conexión', 'Táctil y teclado']
 
 export function Hero() {
   return (
