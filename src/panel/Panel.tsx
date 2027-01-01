@@ -2,6 +2,8 @@
 import { Lock } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Cargando } from '../arte/Cargando'
+import { MuroRoto } from '../arte/MuroRoto'
 import { api, mensajeDe } from '../api/cliente'
 import { claseBoton } from '../componentes/claseBoton'
 import type { Resumen } from '../compartido/panel'
@@ -78,15 +80,16 @@ export default function Panel() {
   if (error)
     return (
       <main className="grid min-h-dvh place-items-center p-6">
-        <div className="flex flex-col items-center gap-3 rounded-3xl border border-borde bg-panel p-8 text-center">
-          <Lock aria-hidden className="size-12 text-maiz" />
+        <div className="ladrillo flex flex-col items-center gap-3 p-8 text-center">
+          <MuroRoto className="w-44" />
+          <Lock aria-hidden className="size-10 text-maiz" />
           <h1 className="m-0 text-2xl font-extrabold">Panel cerrado</h1>
           <p className="m-0">{error}</p>
           <Link to="/" className={`${claseBoton('brasa')} no-underline`}>Volver al juego</Link>
         </div>
       </main>
     )
-  if (!datos) return <p role="status" className="p-10 text-center text-suave">Encendiendo el horno…</p>
+  if (!datos) return <Cargando className="min-h-dvh" />
 
   return (
     <ContextoPanel.Provider value={{ ...datos, refrescar }}>
