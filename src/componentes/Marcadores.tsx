@@ -4,7 +4,7 @@ import { numero, tiempo } from './formato'
 
 function Dato({ titulo, valor, tono = 'text-texto' }: { titulo: string; valor: string; tono?: string }) {
   return (
-    <div className="rounded-xl border border-borde bg-panel px-2 py-1.5 text-center">
+    <div className="ladrillo px-2 py-1.5 text-center">
       <div className="text-xs font-semibold text-suave">{titulo}</div>
       <div className={`font-titulo text-lg font-extrabold tabular-nums lg:text-2xl ${tono}`}>{valor}</div>
     </div>
