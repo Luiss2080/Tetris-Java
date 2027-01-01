@@ -1,7 +1,8 @@
 /** WhatsApp a la derecha, con borrador editable. Sin número configurado no existe. */
 import { SendHorizontal } from 'lucide-react'
 import { useCallback, useState } from 'react'
-import { CONTACTO, enlaceWhatsApp } from '../sitio/config'
+import { enlaceWhatsApp } from '../sitio/config'
+import { useContacto } from '../sitio/contacto'
 import { LogoRed } from '../sitio/Redes'
 import { Ventana } from './Ventana'
 
@@ -16,7 +17,7 @@ export function WidgetWhatsApp() {
   const [abierto, setAbierto] = useState(false)
   const [mensaje, setMensaje] = useState('')
   const cerrar = useCallback(() => setAbierto(false), [])
-  const numero = CONTACTO.whatsapp
+  const numero = useContacto().whatsapp
   if (!numero) return null
 
   if (!abierto)
