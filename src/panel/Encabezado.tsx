@@ -9,7 +9,7 @@ export function EncabezadoPanel({ modulo, acciones }: { modulo: Modulo; acciones
   const Icono = modulo.icono
   return (
     <section className="ladrillo cae overflow-hidden p-4 sm:p-5">
-      <Andamio className="pointer-events-none absolute -top-1 right-56 h-full w-64 opacity-40 max-xl:hidden" />
+      {!acciones && <Andamio className="pointer-events-none absolute -top-1 right-0 h-full w-64 opacity-60 max-lg:hidden" />}
       <nav aria-label="Migas" className="mb-3 flex flex-wrap items-center justify-center gap-1 text-xs text-suave print:hidden lg:justify-start">
         <Link to="/panel" className="flex items-center gap-1 text-suave no-underline hover:text-maiz"><House aria-hidden className="size-3.5" /> Panel</Link>
         <ChevronRight aria-hidden className="size-3" />
