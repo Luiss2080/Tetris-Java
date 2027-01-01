@@ -59,7 +59,6 @@ body {
     radial-gradient(50rem 28rem at 95% 20%, color-mix(in oklab, var(--esmalte) 22%, transparent), transparent 70%),
     radial-gradient(55rem 32rem at 50% 112%, color-mix(in oklab, var(--maiz) 26%, transparent), transparent 70%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cpath d='M0 0H80M0 20H80M20 0V20M60 20V40' stroke='%23b98a6a' stroke-opacity='.13' fill='none'/%3E%3C/svg%3E");
-  background-attachment: fixed;
 }
 h1, h2, h3 { font-family: var(--font-titulo); letter-spacing: -0.01em; }
 button, a { -webkit-tap-highlight-color: transparent; }
