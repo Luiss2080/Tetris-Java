@@ -13,13 +13,17 @@ import { FinPartida } from '../componentes/FinPartida'
 import { Marcadores } from '../componentes/Marcadores'
 import { TableroLienzo } from '../componentes/TableroLienzo'
 import { Tactil } from '../componentes/Tactil'
+import { ajustesClasificados } from '../compartido/reglas'
+import { useCuenta } from '../cuenta/contexto'
 import { Efectos } from '../dibujo/particulas'
 import { NIVELES_IA } from '../ia/niveles'
 import { useAjustes } from '../estado/contexto'
 import { cerrarSesion, type Resumen } from '../juego/cierre'
 import { Sesion } from '../juego/sesion'
+import type { Admision } from '../juego/useBoleto'
 import { useBucle } from '../juego/useBucle'
 import { useEntrada } from '../juego/useEntrada'
+import { useEnvioPartida } from '../juego/useEnvioPartida'
 import { useGestos } from '../juego/useGestos'
 import { MODOS, type Modo } from '../motor/modos'
 import type { Repeticion } from '../motor/repeticion'
@@ -29,13 +33,18 @@ interface Props {
   repeticion?: Repeticion
   alReiniciar: () => void
   alVer: () => void
+  admision: Admision
+  reto?: boolean
 }
 
 type Fase = 'listo' | 'jugando' | 'pausa' | 'fin'
 
-export function Partida({ modo, repeticion, alReiniciar, alVer }: Props) {
+export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto }: Props) {
   const { ajustes, cambiar, almacen } = useAjustes()
-  const [sesion] = useState(() => new Sesion(modo, ajustes, repeticion))
+  const { sincronizar } = useCuenta()
+  const { boleto, aviso } = admision
+  const [sesion] = useState(() => new Sesion(modo, boleto ? ajustesClasificados(ajustes) : ajustes, repeticion, boleto?.semilla))
+  const envio = useEnvioPartida(boleto)
   const [efectos] = useState(() => ({ yo: new Efectos(), rival: new Efectos() }))
   const [fase, setFase] = useState<Fase>('listo')
   const [resumen, setResumen] = useState<Resumen | null>(null)
@@ -51,7 +60,7 @@ export function Partida({ modo, repeticion, alReiniciar, alVer }: Props) {
   const alOrden = (orden: 'pausa' | 'piloto' | 'pista') => {
     if (orden === 'pausa') pausar()
     else if (orden === 'piloto') alternarPiloto()
-    else cambiar({ pista: !ajustes.pista })
+    else if (!boleto) cambiar({ pista: !ajustes.pista })
   }
   const { pulsar, soltar, repetir } = useEntrada({ sesion, ajustes, activo, alOrden })
   const gestos = useGestos(sesion, activo)
@@ -59,9 +68,16 @@ export function Partida({ modo, repeticion, alReiniciar, alVer }: Props) {
     sesion, ajustes, efectos, repetir, velocidad, corriendo: activo,
     alTerminar: () => {
       setResumen(cerrarSesion(sesion, almacen))
+      if (!sesion.reproductor) void envio.enviar(sesion).then(sincronizar)
       setFase('fin')
     },
   })
+
+  // La partida puede arrancar con el botón, Escape o la tecla de pausa.
+  const { empezar } = envio
+  useEffect(() => {
+    if (activo) empezar()
+  }, [activo, empezar])
 
   useEffect(() => {
     if (activo && !ajustes.silencio) tocarMusica()
@@ -77,7 +93,7 @@ export function Partida({ modo, repeticion, alReiniciar, alVer }: Props) {
 
   const vista = () => ({
     tema: ajustes.tema, estilo: ajustes.estilo, fantasma: ajustes.fantasma,
-    pista: ajustes.pista && !sesion.automatico && !sesion.reproductor ? sesion.pista() : null,
+    pista: ajustes.pista && !boleto && !sesion.automatico && !sesion.reproductor ? sesion.pista() : null,
   })
   const tablero = sesion.rival ? 'w-[min(62vw,calc((100dvh-25rem)/2))] lg:w-[min(21rem,calc((100dvh-11rem)/2))]' : 'w-[min(82vw,calc((100dvh-25rem)/2))] lg:w-[min(23rem,calc((100dvh-11rem)/2))]'
 
@@ -95,7 +111,7 @@ export function Partida({ modo, repeticion, alReiniciar, alVer }: Props) {
             <Reserva sesion={sesion} alGuardar={() => pulsar('reserva')} />
             <Siguientes sesion={sesion} cuantas={ajustes.siguientes} />
           </div>
-          <div className="max-lg:hidden"><Consejo sesion={sesion} pista={ajustes.pista} /></div>
+          <div className="max-lg:hidden"><Consejo sesion={sesion} pista={ajustes.pista && !boleto} /></div>
         </aside>
         <div className="flex items-start justify-center gap-3">
           <TableroLienzo juego={sesion.partida.juego} vista={vista} efectos={efectos.yo} etiqueta="Tu tablero" className={`${tablero} min-w-32`} {...gestos} />
@@ -118,8 +134,9 @@ export function Partida({ modo, repeticion, alReiniciar, alVer }: Props) {
       </div>
       <Tactil pulsar={pulsar} soltar={soltar} />
       {fase === 'listo' && (
-        <Dialogo titulo={repeticion ? 'Repetición' : MODOS[modo].nombre} alCerrar={pausar}>
-          <p className="m-0 text-suave">{repeticion ? 'La última partida, paso a paso.' : MODOS[modo].lema}</p>
+        <Dialogo titulo={repeticion ? 'Repetición' : reto ? 'Reto diario' : MODOS[modo].nombre} alCerrar={pausar}>
+          <p className="m-0 text-suave">{repeticion ? 'La última partida, paso a paso.' : reto ? 'Dos minutos con las mismas piezas que todos hoy.' : MODOS[modo].lema}</p>
+          {aviso && !repeticion && <p className="m-0 text-sm font-bold text-esmalte">{aviso}</p>}
           <Boton tono="brasa" onClick={pausar}>Empezar</Boton>
           <Link to="/" className={claseBoton('contorno')}>Volver</Link>
         </Dialogo>
@@ -131,7 +148,7 @@ export function Partida({ modo, repeticion, alReiniciar, alVer }: Props) {
           <Link to="/" className={claseBoton('contorno')}>Salir</Link>
         </Dialogo>
       )}
-      {fase === 'fin' && resumen && <FinPartida sesion={sesion} resumen={resumen} alRepetir={alReiniciar} alVer={alVer} alCerrar={alReiniciar} />}
+      {fase === 'fin' && resumen && <FinPartida sesion={sesion} resumen={resumen} alRepetir={alReiniciar} alVer={alVer} alCerrar={alReiniciar} nota={envio.nota} />}
     </div>
   )
 }
