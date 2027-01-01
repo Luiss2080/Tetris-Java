@@ -12,6 +12,9 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- Lenguaje visual de la obra: bloques apilados, letreros, horno, grúa, diálogos con boca de horno, 404 y cargas propias.
+- Temporada de obra (pase gratuito), encargos del día, alacena de esmaltes y sombreros.
+- Tarjeta de obra descargable, reto por enlace con la misma semilla e insertable para colegios y negocios.
 - Cinco modos, cuatro niveles de piloto, pista, reserva, fantasma, cola, repetición, récords, logros y opciones.
 - Cuentas opcionales con roles, ingreso de dos zonas, registro, recuperación, perfil y sincronización.
 - Clasificación por modo y reto diario, comprobados en el servidor reproduciendo cada partida.
