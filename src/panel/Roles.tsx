@@ -1,10 +1,10 @@
-/** Los tres roles, cuántas cuentas tienen y qué puede hacer el moderador. */
+/** Los tres roles, cuántas cuentas tienen y la matriz editable de permisos. */
 import { Check, Gamepad2, ShieldCheck, ShieldHalf, X } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { api, mensajeDe } from '../api/cliente'
 import { Boton } from '../componentes/Boton'
 import { NOMBRE_ROL, ROLES } from '../compartido/cuentas'
-import { LISTA_PERMISOS, PERMISOS, type Permiso } from '../compartido/panel'
+import { asignable, LISTA_PERMISOS, PERMISOS, ROLES_CONFIGURABLES, type Permiso, type RolConfigurable } from '../compartido/panel'
 import { usePanel } from './contexto'
 import { EncabezadoPanel } from './Encabezado'
 import { Modal } from './Modal'
@@ -12,22 +12,22 @@ import type { Modulo } from './modulos'
 
 interface Datos {
   cuentas: Record<string, number>
-  moderador: Permiso[]
+  matriz: Record<RolConfigurable, Permiso[]>
 }
 
 const ICONOS = { jugador: Gamepad2, moderador: ShieldHalf, administrador: ShieldCheck }
-const ASIGNABLES = LISTA_PERMISOS.filter((p) => p !== 'roles.gestionar')
+const VACIA: Datos['matriz'] = { jugador: [], moderador: [] }
 
 export function Roles({ modulo }: { modulo: Modulo }) {
   const { refrescar } = usePanel()
   const [datos, setDatos] = useState<Datos>()
-  const [marcados, setMarcados] = useState<Permiso[]>([])
+  const [marcados, setMarcados] = useState<Datos['matriz']>(VACIA)
   const [confirmar, setConfirmar] = useState(false)
   const [mensaje, setMensaje] = useState('')
 
   const cargar = useCallback(() => {
     api<Datos>('GET', '/api/panel/roles')
-      .then((d) => { setDatos(d); setMarcados(d.moderador) })
+      .then((d) => { setDatos(d); setMarcados(d.matriz) })
       .catch((e) => setMensaje(mensajeDe(e)))
   }, [])
   useEffect(cargar, [cargar])
@@ -35,7 +35,7 @@ export function Roles({ modulo }: { modulo: Modulo }) {
   const guardar = async () => {
     setConfirmar(false)
     try {
-      await api('PUT', '/api/panel/roles/moderador', { permisos: marcados })
+      for (const r of cambiados) await api('PUT', `/api/panel/roles/${r}`, { permisos: marcados[r] })
       setMensaje('Permisos guardados.')
       cargar()
       refrescar()
@@ -44,8 +44,11 @@ export function Roles({ modulo }: { modulo: Modulo }) {
     }
   }
 
-  const puede = (rol: string, p: Permiso) => rol === 'administrador' || (rol === 'moderador' && marcados.includes(p))
-  const cambios = datos ? ASIGNABLES.filter((p) => datos.moderador.includes(p) !== marcados.includes(p)).length : 0
+  const difieren = (r: RolConfigurable) => LISTA_PERMISOS.filter((p) => datos?.matriz[r].includes(p) !== marcados[r].includes(p)).length
+  const cambiados = datos ? ROLES_CONFIGURABLES.filter((r) => difieren(r) > 0) : []
+  const cambios = datos ? ROLES_CONFIGURABLES.reduce((n, r) => n + difieren(r), 0) : 0
+  const alternar = (r: RolConfigurable, p: Permiso, si: boolean) =>
+    setMarcados((m) => ({ ...m, [r]: si ? [...m[r], p] : m[r].filter((x) => x !== p) }))
 
   return (
     <div className="flex flex-col gap-4">
@@ -58,7 +61,7 @@ export function Roles({ modulo }: { modulo: Modulo }) {
               <Icono aria-hidden className="size-8 text-maiz" />
               <b className="font-titulo text-lg">{NOMBRE_ROL[r]}</b>
               <span className="font-titulo text-3xl font-extrabold text-esmalte">{datos?.cuentas[r] ?? 0}</span>
-              <span className="text-sm text-suave">{r === 'administrador' ? 'Todos los permisos' : r === 'jugador' ? 'Solo juega' : `${marcados.length} de ${ASIGNABLES.length} permisos`}</span>
+              <span className="text-sm text-suave">{r === 'administrador' ? 'Todos los permisos' : `${marcados[r].length} de ${LISTA_PERMISOS.filter((p) => asignable(r, p)).length} permisos`}</span>
             </li>
           )
         })}
@@ -77,9 +80,9 @@ export function Roles({ modulo }: { modulo: Modulo }) {
                 <th scope="row" className="p-2 font-semibold">{PERMISOS[p]}</th>
                 {ROLES.map((r) => (
                   <td key={r} className="p-2">
-                    {r === 'moderador' && p !== 'roles.gestionar' ? (
-                      <input type="checkbox" aria-label={`${PERMISOS[p]} para ${NOMBRE_ROL[r]}`} checked={marcados.includes(p)} onChange={(e) => setMarcados((m) => (e.target.checked ? [...m, p] : m.filter((x) => x !== p)))} className="size-5 accent-[var(--esmalte)]" />
-                    ) : puede(r, p) ? <Check role="img" aria-label="Sí" className="mx-auto size-5 text-esmalte" /> : <X role="img" aria-label="No" className="mx-auto size-5 text-suave" />}
+                    {r !== 'administrador' && asignable(r, p) ? (
+                      <input type="checkbox" aria-label={`${PERMISOS[p]} para ${NOMBRE_ROL[r]}`} checked={marcados[r].includes(p)} onChange={(e) => alternar(r, p, e.target.checked)} className="size-5 accent-[var(--esmalte)]" />
+                    ) : r === 'administrador' ? <Check role="img" aria-label="Sí" className="mx-auto size-5 text-esmalte" /> : <X role="img" aria-label="No" className="mx-auto size-5 text-suave" />}
                   </td>
                 ))}
               </tr>
@@ -88,17 +91,17 @@ export function Roles({ modulo }: { modulo: Modulo }) {
         </table>
       </section>
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <Boton disabled={!cambios} onClick={() => setMarcados(datos!.moderador)}>Descartar</Boton>
+        <Boton disabled={!cambios} onClick={() => setMarcados(datos!.matriz)}>Descartar</Boton>
         <Boton tono="maiz" disabled={!cambios} onClick={() => setConfirmar(true)}>Guardar permisos</Boton>
         <span role="status" className="text-sm font-bold text-esmalte">{mensaje}</span>
       </div>
       {confirmar && (
         <Modal
-          ficha={{ titulo: 'Rol Moderador', destacado: ['Cambios', String(cambios)], datos: [['Cuentas afectadas', String(datos?.cuentas.moderador ?? 0)], ['Permisos', String(marcados.length)]] }}
+          ficha={{ titulo: cambiados.map((r) => NOMBRE_ROL[r]).join(' y '), destacado: ['Cambios', String(cambios)], datos: [['Cuentas afectadas', String(cambiados.reduce((n, r) => n + (datos?.cuentas[r] ?? 0), 0))]] }}
           titulo="¿Aplicar los nuevos permisos?" icono={ShieldHalf} alCerrar={() => setConfirmar(false)}
           pie={<><Boton onClick={() => setConfirmar(false)} data-foco>Cancelar</Boton><Boton tono="brasa" onClick={() => void guardar()}>Aplicar</Boton></>}
         >
-          <p className="m-0 rounded-2xl border border-dashed border-brasa p-4 text-center">El cambio vale de inmediato para todas las cuentas de moderación y queda en la auditoría.</p>
+          <p className="m-0 rounded-2xl border border-dashed border-brasa p-4 text-center">El cambio vale de inmediato para todas las cuentas de esos roles y queda en la auditoría.</p>
         </Modal>
       )}
     </div>
