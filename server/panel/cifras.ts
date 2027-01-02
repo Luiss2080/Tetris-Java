@@ -60,7 +60,7 @@ export const cifrasObras = calcular([
 
 export const cifrasAuditoria = calcular([
   ['Hoy', 'Acciones en 24 horas', 'SELECT COUNT(*) AS v FROM auditoria WHERE creado_en >= UTC_TIMESTAMP() - INTERVAL 1 DAY'],
-  ['Autores', 'Personas con acciones', 'SELECT COUNT(DISTINCT usuario_id) AS v FROM auditoria'],
+  ['Autores', 'Personas con acciones', 'SELECT COUNT(DISTINCT usuario_nombre) AS v FROM auditoria'],
   ['Borrados', 'Registros eliminados', "SELECT COUNT(*) AS v FROM auditoria WHERE accion = 'borrar'"],
   ['Anulaciones', 'Marcas retiradas', "SELECT COUNT(*) AS v FROM auditoria WHERE accion = 'anular'"],
 ])
