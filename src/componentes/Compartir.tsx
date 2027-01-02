@@ -17,7 +17,7 @@ export function Compartir({ sesion, ganada }: { sesion: Sesion; ganada: boolean 
   const { partida, modo } = sesion
   const svg = tarjetaSvg({
     modo: MODOS[modo].nombre, puntos: numero(partida.juego.puntuacion), lineas: partida.juego.lineas, tiempo: tiempo(partida.tiempoMs),
-    rejilla: partida.juego.rejilla, colores: coloresDe(ajustes.esmaltado) ?? COLORES[ajustes.tema],
+    rejilla: partida.juego.rejilla, colores: coloresDe(ajustes.esmaltado, ajustes.daltonismo) ?? COLORES[ajustes.tema],
   })
   const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
   const meta = modo === 'sprint' ? (ganada ? Math.round(partida.tiempoMs) : 0) : partida.juego.puntuacion
