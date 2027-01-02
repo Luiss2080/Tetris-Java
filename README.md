@@ -23,6 +23,12 @@ mascota propios (Tito, un hornero albañil). No está afiliado a Tetris ni a sus
 | **Panel: detalle** | **Panel: roles** |
 | ![Modal de dos columnas con la repetición comprobada](docs/screenshots/panel-modal.png) | ![Matriz de permisos por rol](docs/screenshots/panel-roles.png) |
 
+| **Campaña por niveles** | **Opciones y accesibilidad** |
+|:---:|:---:|
+| ![Campaña con rango y niveles](docs/screenshots/campana.png) | ![Opciones de aspecto, sonido y reglas](docs/screenshots/opciones.png) |
+
+![Panel de niveles propios](docs/screenshots/panel-niveles.png)
+
 | **Temporada de obra** | **Insertable para colegios y negocios** |
 |:---:|:---:|
 | ![Pase, encargos y alacena](docs/screenshots/temporada.png) | ![Generador del marco con vista previa](docs/screenshots/negocios.png) |
@@ -35,16 +41,21 @@ mascota propios (Tito, un hornero albañil). No está afiliado a Tetris ni a sus
 - **Piloto:** cuatro niveles (Aprendiz, Oficial con la heurística original, Maestro y Arquitecto, que miran piezas
   siguientes), velocidad regulable, pista sobre el tablero y nota de cada pieza colocada.
 - **Juego:** reserva, pieza fantasma, cola de hasta cinco piezas, fijado suave o inmediato, bolsa de siete o azar puro.
-- **Personalización:** tres temas, cuatro estilos de bloque, volumen de efectos y música, teclas y repetición configurables.
+- **Campaña:** doce niveles en capítulos, tres dificultades, estrellas, desbloqueos, experiencia y rango; más los niveles propios creados en el panel.
+- **Personalización:** cinco temas, cuatro estilos de bloque, volumen de efectos y música, teclas y repetición configurables,
+  hasta cinco perfiles de ajustes sincronizados con la cuenta.
+- **Accesibilidad y ayuda:** tamaño de texto, contraste, colores para daltonismo, movimiento reducido, vibración,
+  tutorial de primer uso y atajos (tecla `?`).
 - **Web:** portada con el piloto en vivo y el taller «Pregúntale al maestro», buscador con Ctrl K, chat con Tito,
   preguntas, páginas legales, créditos y novedades. Comparación con la referencia en `docs/comparacion.md`.
-- **Progreso:** récords por modo, estadísticas, once logros y repetición de la última partida. Sin cuenta, todo queda en el navegador.
+- **Progreso:** récords por modo, estadísticas, catorce logros por categorías y repetición de la última partida. Sin cuenta, todo queda en el navegador.
 - **Obra y temporada:** pase gratuito con doce niveles, tres encargos diarios, esmaltes y sombreros que se ganan jugando.
 - **Compartir:** tarjeta de obra en SVG, reto por enlace (misma semilla, sin servidor) y juego insertable en `/negocios`.
 - **Cuentas (opcionales):** roles de jugador, moderador y administrador, recuperación de contraseña, perfil,
   sincronización, clasificación por modo y reto diario.
 - **Panel de gestión** (`/panel`, moderación y administración): jugadores, marcas (anular, restaurar, borrar),
-  clasificaciones, reto diario, logros, auditoría, permisos del moderador y ajustes de redes y contacto. Listados con
+  clasificaciones, reto diario, logros, niveles de campaña, auditoría, permisos por rol (jugador y moderador, aplicados
+  en la API) y ajustes de redes y contacto. Listados con
   búsqueda, filtros, pestañas, orden y paginación en el servidor, exportación CSV, buscador con Ctrl K y gráficos de actividad y modos.
 
 ## Inicio rápido
@@ -128,13 +139,14 @@ nunca actuaba; ahora se cuentan las que la jugada elimina. No es una red entrena
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-125 pruebas (incluyen el porte de las 42 pruebas JUnit de la versión en Java). Las 23 de la API usan la base
-`hornada_web_test` y se omiten si no se ejecutó `db:crear` (como en CI). La interfaz no tiene pruebas automáticas.
+169 pruebas (incluyen el porte de las 42 pruebas JUnit de la versión en Java). Las de la API usan la base
+`hornada_web_test` y se omiten si no se ejecutó `db:crear`; en CI se levanta un MySQL desechable para ejecutarlas.
+La interfaz no tiene pruebas automáticas.
 
 ## Lo que todavía no existe
 
-No hay roles nuevos (los tres son fijos), papelera ni importación de datos. La interfaz del panel no tiene pruebas
-automáticas.
+No hay roles nuevos (los tres son fijos), papelera ni importación de datos. Las estrellas de la campaña se guardan
+como progreso del jugador: el servidor no las comprueba. La interfaz no tiene pruebas automáticas.
 
 ## 🤝 Contribuir
 
