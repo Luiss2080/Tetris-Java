@@ -42,11 +42,12 @@ interface Props {
   desafio?: Desafio | null
   /** Nivel de campaña que se está jugando. */
   nivel?: Nivel
+  alSeguir?: (id: string) => void
 }
 
 type Fase = 'listo' | 'jugando' | 'pausa' | 'fin'
 
-export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto, desafio, nivel }: Props) {
+export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto, desafio, nivel, alSeguir }: Props) {
   const { ajustes, cambiar, almacen } = useAjustes()
   const { sincronizar } = useCuenta()
   const { boleto, aviso } = admision
@@ -156,7 +157,7 @@ export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto, 
           <Link to="/" className={claseBoton('contorno')}>Salir</Link>
         </Dialogo>
       )}
-      {fase === 'fin' && resumen && <FinPartida sesion={sesion} resumen={resumen} alRepetir={alReiniciar} alVer={alVer} alCerrar={alReiniciar} nota={envio.nota} desafio={desafio} nivel={nivel} />}
+      {fase === 'fin' && resumen && <FinPartida sesion={sesion} resumen={resumen} alRepetir={alReiniciar} alVer={alVer} alCerrar={alReiniciar} nota={envio.nota} desafio={desafio} nivel={nivel} alSeguir={alSeguir} />}
     </div>
   )
 }
