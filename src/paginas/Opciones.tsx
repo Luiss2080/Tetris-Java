@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { sonar } from '../audio/sonidos'
 import { Campo, Deslizador, Interruptor, Segmentos } from '../componentes/Campos'
 import { Miniatura } from '../componentes/Miniatura'
@@ -7,15 +6,9 @@ import { NIVELES_IA, type NivelIA } from '../ia/niveles'
 import { TIPOS } from '../motor/piezas'
 import { Encabezado } from './Encabezado'
 import { OpcionesControles } from './OpcionesControles'
-
-function Grupo({ titulo, children }: { titulo: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-4 ladrillo p-5">
-      <h2 className="m-0 text-center text-2xl font-extrabold">{titulo}</h2>
-      {children}
-    </section>
-  )
-}
+import { Accesibilidad } from './opciones/Accesibilidad'
+import { Grupo } from './opciones/Grupo'
+import { Perfiles } from './opciones/Perfiles'
 
 const porciento = (v: number) => `${Math.round(v * 100)} %`
 
@@ -26,7 +19,7 @@ export function Opciones() {
       <Encabezado etiqueta="Se guarda solo" titulo="Arma tu" resalte="taller" texto="Aspecto, sonido, reglas, piloto y controles a tu gusto." />
       <div className="grid w-full gap-4 lg:grid-cols-2">
         <Grupo titulo="Aspecto">
-          <Campo titulo="Tema"><Segmentos etiqueta="Tema" valor={a.tema} alElegir={(tema) => cambiar({ tema })} opciones={[['horno', 'Horno'], ['cal', 'Cal'], ['noche', 'Noche']]} /></Campo>
+          <Campo titulo="Tema"><Segmentos etiqueta="Tema" valor={a.tema} alElegir={(tema) => cambiar({ tema })} opciones={[['horno', 'Horno'], ['cal', 'Cal'], ['noche', 'Noche'], ['azulejo', 'Azulejo'], ['jardin', 'Jardín']]} /></Campo>
           <Campo titulo="Estilo de bloque"><Segmentos etiqueta="Estilo de bloque" valor={a.estilo} alElegir={(estilo) => cambiar({ estilo })} opciones={[['ladrillo', 'Ladrillo'], ['esmalte', 'Esmalte'], ['plano', 'Plano'], ['plano-linea', 'Contorno']]} /></Campo>
           <div className="flex flex-wrap justify-center gap-2" aria-hidden>
             {TIPOS.map((t) => <Miniatura key={t} tipo={t} className="h-7 w-14" />)}
@@ -57,6 +50,8 @@ export function Opciones() {
         <Grupo titulo="Controles">
           <OpcionesControles />
         </Grupo>
+        <Accesibilidad />
+        <Perfiles />
       </div>
     </div>
   )
