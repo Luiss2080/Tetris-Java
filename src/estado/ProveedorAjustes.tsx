@@ -10,7 +10,11 @@ export function ProveedorAjustes({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     guardarAjustes(almacenLocal, ajustes)
-    document.documentElement.dataset.tema = ajustes.tema
+    const raiz = document.documentElement
+    raiz.dataset.tema = ajustes.tema
+    raiz.toggleAttribute('data-contraste', ajustes.contraste)
+    raiz.toggleAttribute('data-quieto', ajustes.quieto)
+    raiz.style.fontSize = ajustes.escala === 100 ? '' : `${ajustes.escala}%`
     const volumen = ajustes.silencio ? 0 : ajustes.musica
     ajustarVolumen(volumen)
     if (!volumen) detenerMusica()
