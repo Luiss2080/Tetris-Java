@@ -18,7 +18,16 @@ export type Evento =
   | { tipo: 'nivel'; nivel: number }
   | { tipo: 'fin'; ganada: boolean }
 
+/** Meta de un nivel de campaña: cuánto hay que levantar, en cuánto tiempo y sobre cuánto escombro. */
+export interface Obra {
+  tipo: 'lineas' | 'puntos' | 'cuartetos'
+  valor: number
+  limiteMs: number
+  escombro: number
+}
+
 export interface Config {
+  obra?: Obra
   modo: Modo
   semilla: number
   reparto: Reparto
@@ -45,6 +54,14 @@ export class Partida {
   constructor(config: Config) {
     this.config = config
     this.juego = new Juego(config.semilla, config.reparto)
+    // El escombro de salida se apoya en el suelo, con huecos distintos en cada fila.
+    for (let i = 0; i < (config.obra?.escombro ?? 0); i++) this.juego.recibirEscombro(1, config.semilla + i * 3)
+  }
+
+  /** Cuánto se lleva hecho de la meta del nivel de campaña. */
+  get avanceObra(): number {
+    const tipo = this.config.obra?.tipo
+    return tipo === 'puntos' ? this.juego.puntuacion : tipo === 'cuartetos' ? this.cuartetos : this.juego.lineas
   }
 
   get tiempoMs(): number {
@@ -142,7 +159,10 @@ export class Partida {
     const info = MODOS[this.config.modo]
     const j = this.juego
     let ganada: boolean | null = null
-    if (info.metaLineas && j.lineas >= info.metaLineas) ganada = true
+    const { obra } = this.config
+    if (obra && this.avanceObra >= obra.valor) ganada = true
+    else if (obra && (j.terminado || this.tiempoMs >= obra.limiteMs)) ganada = false
+    else if (info.metaLineas && j.lineas >= info.metaLineas) ganada = true
     else if (info.limiteMs && this.tiempoMs >= info.limiteMs) ganada = true
     else if (j.terminado && this.config.modo === 'zen') {
       j.despejar()
