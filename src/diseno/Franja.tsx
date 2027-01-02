@@ -1,5 +1,5 @@
 /** Franja superior: estado real (con o sin conexión) y cambio de tema. Se encoge al bajar. */
-import { Moon, Palette, Sun } from 'lucide-react'
+import { Grid2x2, Moon, Palette, Sprout, Sun } from 'lucide-react'
 import { useSyncExternalStore } from 'react'
 import { useAjustes } from '../estado/contexto'
 import type { Tema } from '../persistencia/ajustes'
@@ -16,7 +16,9 @@ const suscribir = (aviso: () => void) => {
 const TEMAS: Record<Tema, { nombre: string; sigue: Tema; icono: typeof Sun }> = {
   horno: { nombre: 'Horno', sigue: 'cal', icono: Palette },
   cal: { nombre: 'Cal', sigue: 'noche', icono: Sun },
-  noche: { nombre: 'Noche', sigue: 'horno', icono: Moon },
+  noche: { nombre: 'Noche', sigue: 'azulejo', icono: Moon },
+  azulejo: { nombre: 'Azulejo', sigue: 'jardin', icono: Grid2x2 },
+  jardin: { nombre: 'Jardín', sigue: 'horno', icono: Sprout },
 }
 
 export function Franja({ encogida }: { encogida: boolean }) {
