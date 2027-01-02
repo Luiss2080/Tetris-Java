@@ -16,6 +16,8 @@ const PRUEBA: Record<Exclude<Permiso, 'roles.gestionar'>, [Metodo, string, objec
   'reto.gestionar': ['DELETE', '/api/panel/retos/2000-01-01'],
   'logros.ver': ['GET', '/api/panel/listas/logros'],
   'logros.gestionar': ['DELETE', '/api/panel/logros/999999'],
+  'obras.ver': ['GET', '/api/panel/listas/obras'],
+  'obras.gestionar': ['DELETE', '/api/panel/obras/999999'],
   'auditoria.ver': ['GET', '/api/panel/listas/auditoria'],
   'ajustes.gestionar': ['PUT', '/api/panel/ajustes', {}],
   'juego.clasificar': ['POST', '/api/partidas', { categoria: 'ultra' }],
