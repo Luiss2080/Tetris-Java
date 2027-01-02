@@ -14,7 +14,7 @@ Referencia en `C:\laragon\www\HagamosTech\src`, de solo lectura, levantada y cap
 | Migas | Layout/GlobalBreadcrumb.jsx: leído | Migas en las páginas interiores, no en la partida | Van sobre el contenido, no incrustadas en la primera sección | 273d5ec |
 | Pie | Layout/Footer.jsx y footer.css: leídos | Banda «Necesito», columnas con iconos, redes, contacto con copiar, legales y subir | Sin mapa ni horario de atención: no hay dirección ni horario reales | 7f5b1f2 |
 | Widget de WhatsApp | components/Widgets/ChatWhatsApp.jsx: leído | Consultas del juego, borrador editable y «Así llega» | Sin número configurado no se muestra | 2f98af6 |
-| Chat | chat/AsistenteChat.jsx y chat/components (10 archivos): leídos | Tito con mirada, saludo, insignia, temas, guía con resumen editable, memoria y reinicio | Entiende por palabras clave; el motor de lenguaje de Niko (chat/data, chat/hooks) no se leyó | 9a8485b |
+| Chat | chat/AsistenteChat.jsx, components, hooks y data (buscador, configuración, guía, intenciones, lenguaje, sinónimos, temas, texto): leídos | Tito con mirada, saludo, insignia, temas, guía con resumen editable, memoria, reinicio y corrección de erratas | Niko además puntúa sinónimos, recuerda el tema anterior y atiende varias consultas en un mensaje; Tito no. Sin leer: estilosNiko.css y las pruebas | 9a8485b |
 | Portada | Reglas A del proyecto (no se leyeron las páginas de la referencia) | Entrada, muro en vivo, cinta, modos, taller, puntos, casos, preguntas y cierre | Referencia de portada no comparada archivo por archivo; sin fotografías | b4f8af6 |
 
 ## Cuentas (tramo 3)
@@ -38,14 +38,14 @@ Referencias de solo lectura; se leyó el código, no se levantaron.
 
 | Pieza | Referencia leída | Qué tiene Hornada | Qué faltaba o sigue distinto | Commit |
 |---|---|---|---|---|
-| Menú y cabecera | CrucePass/backend/panel/src/App.jsx: leído en parte | Categorías plegables con contadores, reducción a iconos con memoria, Ctrl K, avisos, fecha y perfil | Fila sin «leído»: archivo no abierto entero | 662f9d6 |
+| Menú y cabecera | CrucePass/backend/panel/src/App.jsx: leído | Categorías plegables con descripción y contadores, reducción a iconos con memoria, tarjeta de usuario con salida, Ctrl K, avisos, fecha y perfil | Sin enlaces rápidos en la cabecera; estilos CSS de la referencia no leídos | 662f9d6 |
 | Encabezado | CrucePass components/CabeceraPagina.jsx: leído | Migas, icono, etiqueta, título resaltado, texto y acciones | Nada relevante | 3c703e9 |
 | Paginación | CrucePass components/PiePagina.jsx: leído | Resumen, páginas y filas por página, en el servidor | Nada relevante | abe7024 |
-| Filtros, pestañas y tabla | CrucePass pages/Usuarios.jsx: leído | Cifras, filtros, pestañas con conteo, tabla con icono por columna | No se leyeron blocks.jsx, icons.jsx ni los estilos | d0204db |
+| Filtros, pestañas y tabla | CrucePass pages/Usuarios.jsx, blocks.jsx e icons.jsx: leídos | Cifras, filtros, pestañas con conteo, tabla con icono por columna | Estilos CSS no leídos | d0204db |
 | Modal de dos columnas | LaBoutique PanelLateralModal.jsx: leído | Panel de color con dato destacado y contenido sin repetir | Sin fotografías ni lista en el panel de color | eaa6873 |
 | Confirmaciones | LaBoutique Modales/ModalConfirmacion.jsx: leído | Confirmación propia en dos columnas | Nada relevante | 7c7acf4 |
-| Formularios y filtros avanzados | ModalGestion.jsx y ModalFiltrosAvanzados.jsx: leídos en parte | Formulario, contador, chips y reinicio | Fila sin «leído»; no se leyeron los modales de Clientes | 9e2df93 |
-| Segunda referencia | VOLTRA: no leída | | No hecha | |
+| Formularios y filtros avanzados | ModalGestion.jsx, ModalFiltrosAvanzados.jsx, DetalleClienteModal.jsx y ModalClienteForm.jsx: leídos | Formulario con foco en el primer campo, editar desde el detalle, contador, chips y reinicio | El detalle no lleva listas relacionadas ni acciones de contacto | 9e2df93 |
+| Segunda referencia | VOLTRA Modal, RowActions, ConfirmDialog, ConfirmProvider, PageHero y SummaryCards (.tsx): leídos | Modal de dos columnas, acciones por fila, confirmación propia, encabezado y cifras | Las cifras de cada módulo no son enlaces ni llevan anillo de porcentaje | |
 
 ## Idea propia
 
@@ -60,6 +60,8 @@ cuenta ni número. Las capturas de comprobación con redes usaron valores falsos
 ## Pendiente o no comprobado
 
 - Textos legales genéricos: necesitan revisión legal.
+- El servicio de MySQL del CI no se ha ejecutado en GitHub (no se ha subido nada).
+- En teléfono, Tito puede tapar contenido si se está quieto o subiendo a media página.
 - No se probó en teléfonos reales, con lector de pantalla ni con Lighthouse.
 - Tema «noche» y sin conexión (service worker) sin comprobar en este tramo.
 
