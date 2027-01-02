@@ -1,5 +1,5 @@
 /** Estructura de la cabecera, el pie y el menú móvil. */
-import { Award, BookOpen, Bot, Calculator, CalendarDays, CircleUserRound, Cookie, Flame, HardHat, HelpCircle, Hourglass, Image, Leaf, ListOrdered, Megaphone, ScrollText, Settings, ShieldCheck, Store, Swords, Timer, Trophy } from 'lucide-react'
+import { Award, BookOpen, Bot, Calculator, CalendarDays, CircleUserRound, Cookie, Flame, HardHat, HelpCircle, Hourglass, Image, Leaf, ListOrdered, Megaphone, Milestone, ScrollText, Settings, ShieldCheck, Store, Swords, Timer, Trophy } from 'lucide-react'
 import { MODOS, type Modo } from '../motor/modos'
 
 export type Icono = typeof Flame
@@ -43,11 +43,12 @@ export const MENUS: Menu[] = [
     nombre: 'Tu progreso',
     pie: 'Juega sin cuenta o sincroniza con una.',
     enlaces: [
+      { ruta: '/campana', nombre: 'Campaña por niveles', detalle: 'Doce niveles, estrellas y rango.', icono: Milestone },
       { ruta: '/temporada', nombre: 'Temporada de obra', detalle: 'Pase gratuito, encargos y alacena.', icono: HardHat },
       { ruta: '/clasificacion', nombre: 'Clasificación', detalle: 'Los muros más altos por modo.', icono: ListOrdered },
       { ruta: '/jugar/reto', nombre: 'Reto diario', detalle: 'Las mismas piezas para todos.', icono: CalendarDays },
       { ruta: '/records', nombre: 'Récords', detalle: 'Tus diez mejores por modo.', icono: Trophy },
-      { ruta: '/logros', nombre: 'Logros', detalle: 'Once metas por cumplir.', icono: Award },
+      { ruta: '/logros', nombre: 'Logros', detalle: 'Sellos por categorías.', icono: Award },
       { ruta: '/opciones', nombre: 'Opciones', detalle: 'Tema, sonido y controles.', icono: Settings },
       { ruta: '/perfil', nombre: 'Mi cuenta', detalle: 'Ingresar, perfil y sincronización.', icono: CircleUserRound },
     ],
