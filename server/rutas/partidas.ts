@@ -3,6 +3,7 @@ import type { FastifyInstance } from 'fastify'
 import { randomBytes, randomInt } from 'node:crypto'
 import { categoriaValida, INTENTOS_RETO, modoDe, type Categoria } from '../../src/compartido/reglas'
 import { EnvioInvalido, leerEnvio, verificarPartida, type Resultado } from '../../src/compartido/verificar'
+import { exigirPermiso } from '../panel/acceso'
 import type { Contexto } from '../contexto'
 import { ErrorHttp, exigir, texto } from '../errores'
 import { crearLimite } from '../seguridad/limite'
@@ -20,7 +21,8 @@ interface Boleto {
 
 const COLUMNAS = "categoria, DATE_FORMAT(reto_fecha, '%Y-%m-%d') AS reto_fecha, semilla, iniciado_en, usado_en"
 
-export async function rutasPartidas(app: FastifyInstance, { base, sesiones, config, ahora }: Contexto) {
+export async function rutasPartidas(app: FastifyInstance, contexto: Contexto) {
+  const { base, sesiones, config, ahora } = contexto
   const boletos = crearLimite(60, 600_000, ahora)
 
   const intentos = async (usuarioId: number, fecha: string): Promise<number> =>
@@ -43,8 +45,8 @@ export async function rutasPartidas(app: FastifyInstance, { base, sesiones, conf
   })
 
   app.post('/api/partidas', async (peticion, respuesta) => {
-    const u = await sesiones.exigir(peticion)
     const categoria = texto(peticion.body, 'categoria', 10)
+    const u = await exigirPermiso(contexto, peticion, categoria === 'reto' ? 'juego.reto' : 'juego.clasificar')
     exigir(categoriaValida(categoria), 400, 'Ese modo no tiene clasificación.')
     exigir(boletos.intentar(String(u.id)), 429, 'Demasiadas partidas seguidas. Espera un momento.')
     const fecha = categoria === 'reto' ? fechaReto(ahora()) : null
