@@ -50,6 +50,31 @@
   --borde: #2b3452;
 }
 
+[data-tema='azulejo'] {
+  --brasa: #ff7b72;
+  --esmalte: #43d9ff;
+  --maiz: #ffd166;
+  --fondo: #0b1d33;
+  --panel: #12294a;
+  --texto: #eef7ff;
+  --suave: #a9c2e0;
+  --borde: #25457a;
+}
+[data-tema='jardin'] {
+  --brasa: #ff8a66;
+  --esmalte: #5fe0b0;
+  --maiz: #f2d45c;
+  --fondo: #10201a;
+  --panel: #19312a;
+  --texto: #f1f8ec;
+  --suave: #b0cabb;
+  --borde: #2f5345;
+}
+/* Accesibilidad: más contraste, texto grande y sin movimiento, aunque el sistema no lo pida. */
+[data-contraste] { --suave: var(--texto); --borde: color-mix(in oklab, var(--texto) 70%, var(--fondo)); }
+[data-contraste] body { background-image: none; }
+[data-quieto] *, [data-quieto] *::before, [data-quieto] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
 body {
   margin: 0;
   min-height: 100dvh;
