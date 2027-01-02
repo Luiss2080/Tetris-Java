@@ -1,5 +1,5 @@
 /** Ver, formulario (crear y editar) y confirmación, armados con la definición del módulo. */
-import { Check, Eye, Trash2 } from 'lucide-react'
+import { Check, Eye, Pencil, Trash2 } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, mensajeDe } from '../api/cliente'
 import { Boton } from '../componentes/Boton'
@@ -19,6 +19,8 @@ interface Props {
   alCerrar: () => void
   /** Se llama al guardar o borrar, con el aviso que se muestra. */
   alHecho: (aviso: string) => void
+  /** Pasa del detalle al formulario, si el módulo y los permisos lo permiten. */
+  alEditar?: () => void
 }
 
 function useEnviar(accion: () => Promise<unknown>, alHecho: () => void) {
@@ -41,14 +43,14 @@ function useEnviar(accion: () => Promise<unknown>, alHecho: () => void) {
 
 const Fallo = ({ texto }: { texto: string }) => (texto ? <p role="alert" className="m-0 rounded-xl border border-brasa p-2 text-center text-sm font-bold">{texto}</p> : null)
 
-function ModalVer({ def, fila, alCerrar }: { def: Definicion; fila: Fila; alCerrar: () => void }) {
+function ModalVer({ def, fila, alCerrar, alEditar }: { def: Definicion; fila: Fila; alCerrar: () => void; alEditar?: () => void }) {
   const [datos, setDatos] = useState<unknown>(null)
   const url = def.detalle?.url(fila)
   useEffect(() => {
     if (url) api<unknown>('GET', url).then(setDatos).catch(() => {})
   }, [url])
   return (
-    <Modal ficha={def.ficha(fila)} titulo={`Detalle de ${def.uno}`} icono={Eye} alCerrar={alCerrar} pie={<Boton onClick={alCerrar} data-foco>Cerrar</Boton>}>
+    <Modal ficha={def.ficha(fila)} titulo={`Detalle de ${def.uno}`} icono={Eye} alCerrar={alCerrar} pie={<>{alEditar && <Boton tono="maiz" onClick={alEditar}><Pencil aria-hidden className="size-4" /> Editar</Boton>}<Boton onClick={alCerrar} data-foco>Cerrar</Boton></>}>
       <dl className="m-0 grid gap-2 sm:grid-cols-2">
         {def.cuerpo(fila).map(([n, v], i, todos) => (
           <div key={n} className={`rounded-xl border border-borde bg-fondo p-3 text-center ${i === todos.length - 1 && i % 2 === 0 ? 'sm:col-span-2' : ''}`}>
@@ -90,8 +92,8 @@ function ModalConfirmar({ def, fila, confirmar, alCerrar, alHecho }: Omit<Props,
   )
 }
 
-export function ModalesModulo({ def, abierto, alCerrar, alHecho }: Props) {
-  if (abierto.tipo === 'ver') return <ModalVer def={def} fila={abierto.fila} alCerrar={alCerrar} />
+export function ModalesModulo({ def, abierto, alCerrar, alHecho, alEditar }: Props) {
+  if (abierto.tipo === 'ver') return <ModalVer def={def} fila={abierto.fila} alCerrar={alCerrar} alEditar={alEditar} />
   const comunes = { def, alCerrar, alHecho }
   return abierto.tipo === 'formulario'
     ? <ModalFormulario {...comunes} fila={abierto.fila} formulario={abierto.formulario} />
