@@ -14,13 +14,23 @@ export const PERMISOS = {
   'auditoria.ver': 'Consultar la auditoría',
   'ajustes.gestionar': 'Cambiar redes y contacto',
   'roles.gestionar': 'Cambiar los permisos de los roles',
+  'juego.clasificar': 'Enviar marcas a la clasificación',
+  'juego.reto': 'Jugar el reto diario',
+  'juego.sincronizar': 'Guardar progreso y opciones en la cuenta',
 } as const
 
 export type Permiso = keyof typeof PERMISOS
 export const LISTA_PERMISOS = Object.keys(PERMISOS) as Permiso[]
 
-/** El administrador siempre lo puede todo; solo el moderador es configurable. */
-export const ROL_CONFIGURABLE: Rol = 'moderador'
+/** El administrador siempre lo puede todo; los demás roles se configuran. */
+export const ROLES_CONFIGURABLES = ['jugador', 'moderador'] as const satisfies readonly Rol[]
+export type RolConfigurable = (typeof ROLES_CONFIGURABLES)[number]
+
+export const esDeJuego = (p: Permiso): boolean => p.startsWith('juego.')
+
+/** Un jugador nunca entra al panel; gestionar roles queda para el administrador. */
+export const asignable = (rol: Rol, p: Permiso): boolean =>
+  p !== 'roles.gestionar' && (rol === 'moderador' || (rol === 'jugador' && esDeJuego(p)))
 
 /** Estadísticas con las que se puede definir un logro nuevo. */
 export const METRICAS: Partial<Record<keyof Estadisticas, string>> = {
