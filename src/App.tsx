@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { ProveedorAvisos } from './avisos/ProveedorAvisos'
 import { ProveedorCuenta } from './cuenta/ProveedorCuenta'
 import { Disposicion } from './diseno/Disposicion'
 import { ProveedorAjustes } from './estado/ProveedorAjustes'
@@ -29,6 +30,7 @@ const Panel = lazy(() => import('./panel/Panel'))
 
 export function App() {
   return (
+    <ProveedorAvisos>
     <ProveedorAjustes>
       <ProveedorCuenta>
         <BrowserRouter>
@@ -58,5 +60,6 @@ export function App() {
         </BrowserRouter>
       </ProveedorCuenta>
     </ProveedorAjustes>
+    </ProveedorAvisos>
   )
 }
