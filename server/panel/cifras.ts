@@ -51,6 +51,13 @@ export const cifrasLogros = calcular([
   ['Métricas usadas', 'Tipos de meta distintos', 'SELECT COUNT(DISTINCT metrica) AS v FROM logros'],
 ])
 
+export const cifrasObras = calcular([
+  ['Niveles propios', 'Creados desde el panel', 'SELECT COUNT(*) AS v FROM obras'],
+  ['Publicados', 'Visibles en la campaña', 'SELECT COUNT(*) AS v FROM obras WHERE activo = 1'],
+  ['Con escombro', 'Empiezan con filas puestas', 'SELECT COUNT(*) AS v FROM obras WHERE escombro > 0'],
+  ['Minutos de meta', 'Suma del tiempo de todos', 'SELECT SUM(segundos) / 60 AS v FROM obras'],
+])
+
 export const cifrasAuditoria = calcular([
   ['Hoy', 'Acciones en 24 horas', 'SELECT COUNT(*) AS v FROM auditoria WHERE creado_en >= UTC_TIMESTAMP() - INTERVAL 1 DAY'],
   ['Autores', 'Personas con acciones', 'SELECT COUNT(DISTINCT usuario_id) AS v FROM auditoria'],
