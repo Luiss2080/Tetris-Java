@@ -16,6 +16,7 @@ export function Disposicion() {
   return (
     <>
       <Cabecera enJuego={enJuego} />
+      {!enJuego && <Aviso />}
       <main>
         {!enJuego && <Migas />}
         <Outlet />
@@ -23,7 +24,7 @@ export function Disposicion() {
       {!enJuego && (
         <>
           <Pie alPreguntar={() => setTimeout(() => setChat(true))} />
-          <Aviso />
+
           <ChatTito abierto={chat} alCambiar={setChat} />
           <WidgetWhatsApp />
         </>
