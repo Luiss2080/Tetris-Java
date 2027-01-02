@@ -18,6 +18,7 @@ const CONTEOS: Record<string, string> = {
   marcas: 'SELECT COUNT(*) AS n FROM puntuaciones',
   reto: 'SELECT COUNT(*) AS n FROM retos',
   logros: 'SELECT COUNT(*) AS n FROM logros',
+  obras: 'SELECT COUNT(*) AS n FROM obras',
   auditoria: 'SELECT COUNT(*) AS n FROM auditoria',
 }
 
