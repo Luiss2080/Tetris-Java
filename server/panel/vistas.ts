@@ -1,5 +1,5 @@
 /** Los listados del panel y lo que cada uno permite buscar, filtrar y ordenar. */
-import { cifrasAuditoria, cifrasClasificaciones, cifrasJugadores, cifrasLogros, cifrasMarcas, cifrasReto } from './cifras'
+import { cifrasAuditoria, cifrasClasificaciones, cifrasJugadores, cifrasLogros, cifrasMarcas, cifrasObras, cifrasReto } from './cifras'
 import type { Vista } from './listado'
 
 const FECHA = /^\d{4}-\d{2}-\d{2}$/
@@ -94,6 +94,17 @@ export const VISTAS: Record<string, Vista> = {
     filtros: { metrica: igual('t.metrica') },
     orden: ['nombre', 'asc'],
     cifras: cifrasLogros,
+  },
+  obras: {
+    permiso: 'obras.ver',
+    sql: 'SELECT id, nombre, tipo, valor, segundos, gravedad, escombro, activo FROM obras',
+    columnas: [['nombre', 'Nombre'], ['tipo', 'Meta'], ['valor', 'Cantidad'], ['segundos', 'Segundos'], ['gravedad', 'Velocidad'], ['escombro', 'Escombro'], ['activo', 'Publicado']],
+    ordenables: ['nombre', 'tipo', 'valor', 'segundos', 'gravedad'],
+    buscar: ['t.nombre'],
+    pestanas: [{ id: 'todas', nombre: 'Todos' }, { id: 'publicados', nombre: 'Publicados', donde: 't.activo = 1' }, { id: 'ocultos', nombre: 'Ocultos', donde: 't.activo = 0' }],
+    filtros: { tipo: igual('t.tipo') },
+    orden: ['nombre', 'asc'],
+    cifras: cifrasObras,
   },
   auditoria: {
     permiso: 'auditoria.ver',
