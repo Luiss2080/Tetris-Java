@@ -2,7 +2,9 @@ import { Link } from 'react-router-dom'
 import { Confeti } from '../arte/Confeti'
 import { useAjustes } from '../estado/contexto'
 import { superado, type Desafio } from '../taller/retoEnlace'
+import { siguienteDe, type Nivel } from '../taller/campania'
 import { Compartir } from './Compartir'
+import { ResumenFin } from './ResumenFin'
 import type { Resumen } from '../juego/cierre'
 import type { Sesion } from '../juego/sesion'
 import { Boton } from './Boton'
@@ -19,17 +21,21 @@ interface Props {
   alCerrar: () => void
   nota?: string
   desafio?: Desafio | null
+  nivel?: Nivel
+  alSeguir?: (id: string) => void
 }
 
-function titulo({ modo, reproductor }: Sesion, ganada: boolean): string {
+function titulo({ modo, reproductor, partida }: Sesion, ganada: boolean): string {
   if (reproductor) return 'Fin de la repetición'
+  if (partida.config.obra) return ganada ? 'Nivel superado' : 'El nivel queda pendiente'
   if (modo === 'duelo') return ganada ? 'Ganaste el duelo' : 'Ganó el piloto'
   if (modo === 'sprint' && ganada) return '40 hiladas listas'
   if (modo === 'ultra' && ganada) return 'Se acabó el tiempo'
   return 'El muro llegó al techo'
 }
 
-export function FinPartida({ sesion, resumen, alRepetir, alVer, alCerrar, nota, desafio }: Props) {
+export function FinPartida({ sesion, resumen, alRepetir, alVer, alCerrar, nota, desafio, nivel, alSeguir }: Props) {
+  const siguiente = nivel && resumen.estrellas ? siguienteDe(nivel.id) : undefined
   const { partida } = sesion
   const { ajustes } = useAjustes()
   const venciste = desafio && !sesion.usoPiloto ? superado(desafio, partida.juego.puntuacion, partida.tiempoMs, resumen.ganada) : false
@@ -61,11 +67,13 @@ export function FinPartida({ sesion, resumen, alRepetir, alVer, alCerrar, nota, 
       {resumen.logros.map((l) => (
         <p key={l.id} className="m-0 font-bold text-esmalte">Logro nuevo: {l.nombre}</p>
       ))}
-      {!sesion.reproductor && !sesion.usoPiloto && <Compartir sesion={sesion} ganada={resumen.ganada} />}
+      <ResumenFin sesion={sesion} resumen={resumen} />
+      {!sesion.reproductor && !sesion.usoPiloto && !nivel && <Compartir sesion={sesion} ganada={resumen.ganada} />}
       <div className="flex flex-wrap justify-center gap-2">
+        {siguiente && alSeguir && <Boton tono="esmalte" onClick={() => alSeguir(siguiente.id)} data-foco>Siguiente nivel</Boton>}
         <Boton tono="brasa" onClick={alRepetir}>Otra vez</Boton>
         {!sesion.reproductor && <Boton tono="maiz" onClick={alVer}>Ver repetición</Boton>}
-        <Link to="/" className={claseBoton('contorno')}>Salir</Link>
+        <Link to={nivel ? '/campana' : '/'} className={claseBoton('contorno')}>{nivel ? 'Al mapa' : 'Salir'}</Link>
       </div>
     </Dialogo>
   )
