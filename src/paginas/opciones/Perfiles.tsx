@@ -41,7 +41,7 @@ export function Perfiles() {
           setNombre('')
         }}
       >
-        <input value={nombre} onChange={(e) => setNombre(e.target.value)} maxLength={24} aria-label="Nombre del perfil" placeholder="Nombre del perfil" className="min-h-11 min-w-0 flex-1 rounded-full border border-borde bg-fondo px-4 text-base text-texto" />
+        <input value={nombre} onChange={(e) => setNombre(e.target.value)} maxLength={24} aria-label="Nombre del perfil" placeholder="Nombre del perfil" className="min-h-11 min-w-48 flex-1 rounded-full border border-borde bg-fondo px-4 text-base text-texto" />
         <Boton tono="maiz" type="submit"><Save aria-hidden className="size-4" /> Guardar</Boton>
       </form>
       {ajustes.perfiles.length === 0 && <p className="m-0 rounded-xl border border-dashed border-borde p-3 text-center text-sm">Aún no guardaste ningún perfil.</p>}
