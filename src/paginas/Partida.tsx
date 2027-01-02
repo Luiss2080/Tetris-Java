@@ -30,6 +30,7 @@ import { MODOS, type Modo } from '../motor/modos'
 import type { Repeticion } from '../motor/repeticion'
 import { coloresDe } from '../taller/coleccion'
 import type { Desafio } from '../taller/retoEnlace'
+import { DIFICULTADES, obraDe, textoMeta, type Nivel } from '../taller/campania'
 
 interface Props {
   modo: Modo
@@ -39,15 +40,17 @@ interface Props {
   admision: Admision
   reto?: boolean
   desafio?: Desafio | null
+  /** Nivel de campaña que se está jugando. */
+  nivel?: Nivel
 }
 
 type Fase = 'listo' | 'jugando' | 'pausa' | 'fin'
 
-export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto, desafio }: Props) {
+export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto, desafio, nivel }: Props) {
   const { ajustes, cambiar, almacen } = useAjustes()
   const { sincronizar } = useCuenta()
   const { boleto, aviso } = admision
-  const [sesion] = useState(() => new Sesion(modo, boleto || desafio ? ajustesClasificados(ajustes) : ajustes, repeticion, boleto?.semilla ?? desafio?.semilla))
+  const [sesion] = useState(() => new Sesion(modo, boleto || desafio ? ajustesClasificados(ajustes) : ajustes, repeticion, boleto?.semilla ?? desafio?.semilla, nivel && obraDe(nivel, ajustes.dificultad)))
   const envio = useEnvioPartida(boleto)
   const [efectos] = useState(() => ({ yo: new Efectos(), rival: new Efectos() }))
   const [fase, setFase] = useState<Fase>('listo')
@@ -71,7 +74,7 @@ export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto, 
   useBucle({
     sesion, ajustes, efectos, repetir, velocidad, corriendo: activo,
     alTerminar: () => {
-      setResumen(cerrarSesion(sesion, almacen))
+      setResumen(cerrarSesion(sesion, almacen, undefined, nivel?.id))
       if (!sesion.reproductor) void envio.enviar(sesion).then(sincronizar)
       setFase('fin')
     },
@@ -96,14 +99,14 @@ export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto, 
   }, [])
 
   const vista = () => ({
-    tema: ajustes.tema, estilo: ajustes.estilo, fantasma: ajustes.fantasma, colores: coloresDe(ajustes.esmaltado),
+    tema: ajustes.tema, estilo: ajustes.estilo, fantasma: ajustes.fantasma, colores: coloresDe(ajustes.esmaltado, ajustes.daltonismo),
     pista: ajustes.pista && !boleto && !sesion.automatico && !sesion.reproductor ? sesion.pista() : null,
   })
   const tablero = sesion.rival ? 'w-[min(62vw,calc((100dvh-25rem)/2))] lg:w-[min(21rem,calc((100dvh-11rem)/2))]' : 'w-[min(82vw,calc((100dvh-25rem)/2))] lg:w-[min(23rem,calc((100dvh-11rem)/2))]'
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-2 px-3 py-2 lg:gap-4">
-      <BarraPartida sesion={sesion} alPausar={pausar} alPiloto={alternarPiloto} titulo={reto ? 'Reto diario' : undefined} sinPista={Boolean(boleto)} />
+      <BarraPartida sesion={sesion} alPausar={pausar} alPiloto={alternarPiloto} titulo={nivel?.nombre ?? (reto ? 'Reto diario' : undefined)} sinPista={Boolean(boleto)} />
       {sesion.reproductor && (
         <Segmentos etiqueta="Velocidad de la repetición" valor={velocidad} alElegir={setVelocidad} opciones={[[1, 'x1'], [2, 'x2'], [4, 'x4']]} />
       )}
@@ -138,12 +141,12 @@ export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto, 
       </div>
       <Tactil pulsar={pulsar} soltar={soltar} />
       {fase === 'listo' && (
-        <Dialogo titulo={repeticion ? 'Repetición' : reto ? 'Reto diario' : MODOS[modo].nombre} alCerrar={pausar}>
-          <p className="m-0 text-suave">{repeticion ? 'La última partida, paso a paso.' : reto ? 'Dos minutos con las mismas piezas que todos hoy.' : MODOS[modo].lema}</p>
+        <Dialogo titulo={repeticion ? 'Repetición' : nivel ? nivel.nombre : reto ? 'Reto diario' : MODOS[modo].nombre} alCerrar={pausar}>
+          <p className="m-0 text-suave">{repeticion ? 'La última partida, paso a paso.' : nivel && sesion.partida.config.obra ? `Meta: ${textoMeta(nivel.tipo, nivel.valor)} en ${tiempo(sesion.partida.config.obra.limiteMs)}. Dificultad ${DIFICULTADES[ajustes.dificultad].nombre.toLowerCase()}.` : reto ? 'Dos minutos con las mismas piezas que todos hoy.' : MODOS[modo].lema}</p>
           {desafio && !repeticion && <p className="m-0 font-bold text-maiz">Reto de {desafio.nombre}: supera {desafio.modo === 'sprint' ? tiempo(desafio.meta) : `${numero(desafio.meta)} puntos`} con sus mismas piezas.</p>}
           {aviso && !repeticion && <p className="m-0 text-sm font-bold text-esmalte">{aviso}</p>}
           <Boton tono="brasa" onClick={pausar}>Empezar</Boton>
-          <Link to="/" className={claseBoton('contorno')}>Volver</Link>
+          <Link to={nivel ? '/campana' : '/'} className={claseBoton('contorno')}>Volver</Link>
         </Dialogo>
       )}
       {fase === 'pausa' && (
@@ -153,7 +156,7 @@ export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto, 
           <Link to="/" className={claseBoton('contorno')}>Salir</Link>
         </Dialogo>
       )}
-      {fase === 'fin' && resumen && <FinPartida sesion={sesion} resumen={resumen} alRepetir={alReiniciar} alVer={alVer} alCerrar={alReiniciar} nota={envio.nota} desafio={desafio} />}
+      {fase === 'fin' && resumen && <FinPartida sesion={sesion} resumen={resumen} alRepetir={alReiniciar} alVer={alVer} alCerrar={alReiniciar} nota={envio.nota} desafio={desafio} nivel={nivel} />}
     </div>
   )
 }
