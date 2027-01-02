@@ -2,7 +2,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { tocarMusica, detenerMusica } from '../audio/musica'
+import { Atajos } from '../componentes/Atajos'
 import { BarraPartida } from '../componentes/BarraPartida'
+import { CLAVE_TUTORIAL, Tutorial } from '../componentes/Tutorial'
 import { Boton } from '../componentes/Boton'
 import { claseBoton } from '../componentes/claseBoton'
 import { Segmentos } from '../componentes/Campos'
@@ -59,6 +61,7 @@ export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto, 
   const [velocidad, setVelocidad] = useState(1)
   const [, refrescar] = useState(0)
   const activo = fase === 'jugando'
+  const [ayuda, setAyuda] = useState<'tutorial' | 'atajos' | null>(() => (!repeticion && !almacen.leer(CLAVE_TUTORIAL, false) ? 'tutorial' : null))
 
   const pausar = useCallback(() => setFase((f) => (f === 'jugando' ? 'pausa' : f === 'fin' ? f : 'jugando')), [])
   const alternarPiloto = () => {
@@ -70,7 +73,7 @@ export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto, 
     else if (orden === 'piloto') alternarPiloto()
     else if (!boleto) cambiar({ pista: !ajustes.pista })
   }
-  const { pulsar, soltar, repetir } = useEntrada({ sesion, ajustes, activo, alOrden })
+  const { pulsar, soltar, repetir } = useEntrada({ sesion, ajustes, activo, alOrden: (o) => !ayuda && alOrden(o) })
   const gestos = useGestos(sesion, activo)
   useBucle({
     sesion, ajustes, efectos, repetir, velocidad, corriendo: activo,
@@ -80,6 +83,19 @@ export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto, 
       setFase('fin')
     },
   })
+
+  // «?» abre los atajos y R reinicia desde la pausa.
+  useEffect(() => {
+    const tecla = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || ayuda) return
+      if (e.key === '?') {
+        setFase((f) => (f === 'jugando' ? 'pausa' : f))
+        setAyuda('atajos')
+      } else if (e.code === 'KeyR' && fase === 'pausa' && !Object.values(ajustes.controles).includes('KeyR')) alReiniciar()
+    }
+    window.addEventListener('keydown', tecla)
+    return () => window.removeEventListener('keydown', tecla)
+  }, [ayuda, fase, ajustes.controles, alReiniciar])
 
   // La partida puede arrancar con el botón, Escape o la tecla de pausa.
   const { empezar } = envio
@@ -141,7 +157,9 @@ export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto, 
         </aside>
       </div>
       <Tactil pulsar={pulsar} soltar={soltar} />
-      {fase === 'listo' && (
+      {ayuda === 'tutorial' && <Tutorial alTerminar={() => setAyuda(null)} />}
+      {ayuda === 'atajos' && <Atajos alCerrar={() => setAyuda(null)} alTutorial={() => setAyuda('tutorial')} />}
+      {!ayuda && fase === 'listo' && (
         <Dialogo titulo={repeticion ? 'Repetición' : nivel ? nivel.nombre : reto ? 'Reto diario' : MODOS[modo].nombre} alCerrar={pausar}>
           <p className="m-0 text-suave">{repeticion ? 'La última partida, paso a paso.' : nivel && sesion.partida.config.obra ? `Meta: ${textoMeta(nivel.tipo, nivel.valor)} en ${tiempo(sesion.partida.config.obra.limiteMs)}. Dificultad ${DIFICULTADES[ajustes.dificultad].nombre.toLowerCase()}.` : reto ? 'Dos minutos con las mismas piezas que todos hoy.' : MODOS[modo].lema}</p>
           {desafio && !repeticion && <p className="m-0 font-bold text-maiz">Reto de {desafio.nombre}: supera {desafio.modo === 'sprint' ? tiempo(desafio.meta) : `${numero(desafio.meta)} puntos`} con sus mismas piezas.</p>}
@@ -150,10 +168,11 @@ export function Partida({ modo, repeticion, alReiniciar, alVer, admision, reto, 
           <Link to={nivel ? '/campana' : '/'} className={claseBoton('contorno')}>Volver</Link>
         </Dialogo>
       )}
-      {fase === 'pausa' && (
+      {!ayuda && fase === 'pausa' && (
         <Dialogo titulo="En pausa" alCerrar={pausar}>
           <Boton tono="esmalte" onClick={pausar}>Reanudar</Boton>
-          <Boton onClick={alReiniciar}>Reiniciar</Boton>
+          <Boton onClick={alReiniciar}>Reiniciar (R)</Boton>
+          <Boton onClick={() => setAyuda('atajos')}>Atajos (?)</Boton>
           <Link to="/" className={claseBoton('contorno')}>Salir</Link>
         </Dialogo>
       )}
