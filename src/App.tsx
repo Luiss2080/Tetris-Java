@@ -16,6 +16,8 @@ import { Logros } from './paginas/Logros'
 import { Opciones } from './paginas/Opciones'
 import { Records } from './paginas/Records'
 import { Cargando } from './arte/Cargando'
+import { Campania } from './paginas/obra/Campania'
+import { NivelJuego } from './paginas/obra/NivelJuego'
 import { MarcoJuego } from './paginas/obra/MarcoJuego'
 import { Negocios } from './paginas/obra/Negocios'
 import { NoEncontrado } from './paginas/obra/NoEncontrado'
@@ -40,6 +42,8 @@ export function App() {
             <Route element={<Disposicion />}>
               <Route index element={<Inicio />} />
               <Route path="jugar/:modo" element={<Jugar />} />
+              <Route path="campana" element={<Campania />} />
+              <Route path="obra/:id" element={<NivelJuego />} />
               <Route path="records" element={<Records />} />
               <Route path="clasificacion" element={<Clasificacion />} />
               <Route path="perfil" element={<Perfil />} />
