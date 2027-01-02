@@ -13,6 +13,7 @@ import { rutasAjustes } from './rutas/panel/ajustes'
 import { rutasContenido } from './rutas/panel/contenido'
 import { rutasJugadores } from './rutas/panel/jugadores'
 import { rutasListas } from './rutas/panel/listas'
+import { rutasObras } from './rutas/panel/obras'
 import { rutasPartidas } from './rutas/partidas'
 import { rutasPerfil } from './rutas/perfil'
 import { rutasProgreso } from './rutas/progreso'
@@ -52,7 +53,7 @@ export async function crearApp({ config, base, correo, ahora = Date.now, registr
 
   for (const rutas of [
     rutasCuenta, rutasRecuperacion, rutasPerfil, rutasProgreso, rutasPartidas, rutasClasificacion,
-    rutasGestion, rutasListas, rutasJugadores, rutasContenido, rutasAjustes,
+    rutasGestion, rutasListas, rutasObras, rutasJugadores, rutasContenido, rutasAjustes,
   ]) {
     await app.register(async (ambito) => rutas(ambito, contexto))
   }
