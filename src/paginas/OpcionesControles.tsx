@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useAvisar } from '../avisos/contexto'
 import { Boton } from '../componentes/Boton'
 import { Deslizador } from '../componentes/Campos'
 import { nombreTecla } from '../componentes/formato'
@@ -7,6 +8,7 @@ import { AJUSTES_BASE, ORDENES, reasignar, type Orden } from '../persistencia/aj
 
 export function OpcionesControles() {
   const { ajustes, cambiar } = useAjustes()
+  const avisar = useAvisar()
   const [esperando, setEsperando] = useState<Orden | null>(null)
 
   useEffect(() => {
@@ -34,7 +36,15 @@ export function OpcionesControles() {
       </ul>
       <Deslizador titulo="Demora antes de repetir" valor={ajustes.demora} min={60} max={300} paso={10} formato={(v) => `${v} ms`} alCambiar={(demora) => cambiar({ demora })} />
       <Deslizador titulo="Intervalo de repetición" valor={ajustes.repeticion} min={15} max={120} paso={5} formato={(v) => `${v} ms`} alCambiar={(repeticion) => cambiar({ repeticion })} />
-      <Boton onClick={() => cambiar({ controles: AJUSTES_BASE.controles, demora: AJUSTES_BASE.demora, repeticion: AJUSTES_BASE.repeticion })}>Restaurar controles</Boton>
+      <Boton
+        onClick={() => {
+          const { controles, demora, repeticion } = ajustes
+          cambiar({ controles: AJUSTES_BASE.controles, demora: AJUSTES_BASE.demora, repeticion: AJUSTES_BASE.repeticion })
+          avisar('Controles restaurados.', () => cambiar({ controles, demora, repeticion }))
+        }}
+      >
+        Restaurar controles
+      </Boton>
       <p className="m-0 text-sm text-suave">En pantalla táctil: toca para rotar, arrastra para mover, desliza rápido hacia abajo para soltar y hacia arriba para guardar.</p>
     </>
   )
