@@ -80,5 +80,7 @@ for (const [i, [titulo, nota]] of RETOS.entries()) {
 }
 const SELLOS: [string, string, string, number][] = [['Albañil constante', 'Juega cinco partidas.', 'partidas', 5], ['Pared larga', 'Completa 30 líneas en total.', 'lineas', 30], ['Buen acopio', 'Coloca 200 piezas.', 'piezas', 200]]
 for (const sello of SELLOS) await base.ejecutar('INSERT IGNORE INTO logros (nombre, detalle, metrica, meta) VALUES (?, ?, ?, ?)', sello)
+const OBRAS: [string, string, number, number, number, number][] = [['Patio de Equipetrol', 'lineas', 10, 180, 2, 2], ['Vereda del mercado', 'puntos', 2500, 200, 3, 0]]
+for (const obra of OBRAS) await base.ejecutar('INSERT IGNORE INTO obras (nombre, tipo, valor, segundos, gravedad, escombro) VALUES (?, ?, ?, ?, ?, ?)', obra)
 await base.cerrar()
 console.log(`Demostración lista: ${CUENTAS.length} cuentas y ${partidas} partidas verificadas.`)
