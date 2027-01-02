@@ -8,6 +8,7 @@ import type { Almacen } from '../persistencia/almacen'
 import { conseguidos, leerEstadisticas, LOGROS } from '../persistencia/progreso'
 import { leerRecords } from '../persistencia/records'
 import { normalizar } from '../sitio/buscar'
+import { corregir } from './corregir'
 import { PREGUNTAS } from '../sitio/preguntas'
 import type { Opcion, Respuesta } from './tipos'
 
@@ -75,6 +76,14 @@ function progreso({ almacen }: Fuente): Respuesta {
 }
 
 const REGLAS: [RegExp, (f: Fuente) => Respuesta][] = [
+  [/\b(campana|rango|experiencia|desbloque|obra)/, () => ({
+    texto: 'La campaña son niveles con una meta cada uno: al cumplirla se abre el siguiente y ganas estrellas. Jugar también te da experiencia y sube tu rango de hornero.',
+    enlaces: [{ etiqueta: 'Ver la campaña', ruta: '/campana' }, { etiqueta: 'Ver mi rango', ruta: '/logros' }],
+  })],
+  [/\b(accesib|daltonism|contraste|vibracion|tutorial|atajos|perfiles|letra grande|tamano)/, () => ({
+    texto: 'En Opciones cambias tamaño de texto, contraste, colores para daltonismo, movimiento y vibración, y guardas perfiles de ajustes. En la partida, la tecla ? muestra los atajos.',
+    enlaces: [{ etiqueta: 'Abrir opciones', ruta: '/opciones' }],
+  })],
   [/\b(clasificacion|ranking|reto|tabla de posiciones)/, () => ({
     texto: 'Con cuenta apareces en la clasificación de maratón, sprint, ultra y duelo, y tienes tres intentos diarios en el reto, con las mismas piezas para todos. El servidor comprueba cada partida jugada por jugada.',
     enlaces: [{ etiqueta: 'Ver clasificación', ruta: '/clasificacion' }, { etiqueta: 'Jugar el reto', ruta: '/jugar/reto' }],
@@ -92,7 +101,7 @@ const FRECUENTES: Record<string, RegExp> = {
 }
 
 export function responder(consulta: string, fuente: Fuente): Respuesta {
-  const t = normalizar(consulta)
+  const t = corregir(normalizar(consulta))
   const modo = MODOS_ID.find((m) => t.includes(m))
   if (modo) return unModo(modo, fuente)
   const frecuente = PREGUNTAS.find((p) => FRECUENTES[p.id]?.test(t))
