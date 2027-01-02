@@ -123,7 +123,7 @@ describe.skipIf(!HAY_BASE)('API del panel', () => {
   })
 
   it('cambia los permisos del moderador y los aplica al instante', async () => {
-    const { datos } = await admin.pedir<{ moderador: string[] }>('GET', '/api/panel/roles')
+    const { datos: { matriz: datos } } = await admin.pedir<{ matriz: { moderador: string[] } }>('GET', '/api/panel/roles')
     expect((await admin.pedir('PUT', '/api/panel/roles/moderador', { permisos: ['roles.gestionar'] })).estado).toBe(400)
     await admin.pedir('PUT', '/api/panel/roles/moderador', { permisos: ['auditoria.ver'] })
     expect((await mod.pedir('GET', '/api/panel/listas/auditoria')).estado).toBe(200)
