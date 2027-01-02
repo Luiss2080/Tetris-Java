@@ -19,13 +19,14 @@ import { clasificaciones } from './modulos/clasificaciones'
 import { jugadores } from './modulos/jugadores'
 import { logros } from './modulos/logros'
 import { marcas } from './modulos/marcas'
+import { obras } from './modulos/obras'
 import { reto } from './modulos/reto'
 import { ModuloLista } from './ModuloLista'
 import { Paleta } from './Paleta'
 import { Roles } from './Roles'
 import { Tope } from './Tope'
 
-const LISTAS = { jugadores, marcas, clasificaciones, reto, logros, auditoria }
+const LISTAS = { jugadores, marcas, clasificaciones, reto, logros, obras, auditoria }
 const PLEGADA = 'hornada:panel-plegado'
 
 function MenuMovil({ alCerrar }: { alCerrar: () => void }) {
