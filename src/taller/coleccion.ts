@@ -1,4 +1,5 @@
 /** Alacena: esmaltes para los ladrillos y sombreros para Tito, ganados con el pase. */
+import { COLORES_DALTONISMO } from '../dibujo/colores'
 
 export interface Esmalte {
   id: string
@@ -32,4 +33,6 @@ export const SOMBREROS: Sombrero[] = [
 
 export const abierto = (cosmetico: { nivel: number }, nivel: number): boolean => nivel >= cosmetico.nivel
 
-export const coloresDe = (id: string): string[] | undefined => ESMALTES.find((e) => e.id === id)?.colores
+/** Colores a usar: la paleta para daltonismo manda sobre el esmalte. */
+export const coloresDe = (id: string, daltonismo = false): string[] | undefined =>
+  daltonismo ? COLORES_DALTONISMO : ESMALTES.find((e) => e.id === id)?.colores
