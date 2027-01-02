@@ -30,6 +30,7 @@ function repartir({ quien, evento }: Aviso, o: Opciones): void {
       if (evento.combo > 1) lienzo.rotulo(`Racha x${evento.combo}`)
     }
     if (quien === 'yo') sonar(filas.length >= 4 ? 'cuarteto' : filas.length ? 'linea' : 'fijar', volumen)
+    if (quien === 'yo' && filas.length && o.ajustes.vibracion) navigator.vibrate?.(filas.length * 30)
     return
   }
   if (evento.tipo === 'nivel') lienzo.rotulo(`Nivel ${evento.nivel}`)
