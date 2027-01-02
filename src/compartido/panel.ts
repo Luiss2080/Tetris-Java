@@ -11,6 +11,8 @@ export const PERMISOS = {
   'reto.gestionar': 'Programar retos',
   'logros.ver': 'Ver logros',
   'logros.gestionar': 'Crear, editar y borrar logros',
+  'obras.ver': 'Ver niveles de campaña',
+  'obras.gestionar': 'Crear, editar y borrar niveles',
   'auditoria.ver': 'Consultar la auditoría',
   'ajustes.gestionar': 'Cambiar redes y contacto',
   'roles.gestionar': 'Cambiar los permisos de los roles',
@@ -76,3 +78,14 @@ export interface Graficos {
 }
 
 export const TAMANOS = [10, 25, 50]
+
+/** Nivel de campaña creado desde el panel. */
+export interface ObraPublica {
+  id: number
+  nombre: string
+  tipo: 'lineas' | 'puntos' | 'cuartetos'
+  valor: number
+  segundos: number
+  gravedad: number
+  escombro: number
+}
