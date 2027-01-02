@@ -1,6 +1,6 @@
 /** Redes y contacto (públicos) y matriz de permisos por rol. */
 import type { FastifyInstance } from 'fastify'
-import { LISTA_PERMISOS, ROL_CONFIGURABLE } from '../../../src/compartido/panel'
+import { asignable, LISTA_PERMISOS, ROLES_CONFIGURABLES } from '../../../src/compartido/panel'
 import { CAMPOS_SITIO, errorSitio, type CampoSitio } from '../../../src/compartido/sitio'
 import type { Contexto } from '../../contexto'
 import { exigir } from '../../errores'
@@ -38,20 +38,22 @@ export async function rutasAjustes(app: FastifyInstance, contexto: Contexto) {
   app.get('/api/panel/roles', async (peticion) => {
     await exigirPermiso(contexto, peticion, 'roles.gestionar')
     const cuentas = await base.filas<{ rol: string; n: number }>('SELECT rol, COUNT(*) AS n FROM usuarios GROUP BY rol')
-    const permisos = await base.filas<{ permiso: string }>('SELECT permiso FROM permisos WHERE rol = ?', [ROL_CONFIGURABLE])
-    return { cuentas: Object.fromEntries(cuentas.map((c) => [c.rol, c.n])), moderador: permisos.map((p) => p.permiso) }
+    const filas = await base.filas<{ rol: string; permiso: string }>('SELECT rol, permiso FROM permisos')
+    const matriz = Object.fromEntries(ROLES_CONFIGURABLES.map((r) => [r, filas.filter((f) => f.rol === r).map((f) => f.permiso)]))
+    return { cuentas: Object.fromEntries(cuentas.map((c) => [c.rol, c.n])), matriz }
   })
 
-  app.put<{ Body: { permisos?: unknown } }>('/api/panel/roles/moderador', async (peticion) => {
+  app.put<{ Params: { rol: string }; Body: { permisos?: unknown } }>('/api/panel/roles/:rol', async (peticion) => {
     const autor = await exigirPermiso(contexto, peticion, 'roles.gestionar')
+    const rol = ROLES_CONFIGURABLES.find((r) => r === peticion.params.rol)
+    exigir(rol, 404, 'Ese rol no se puede configurar.')
     const pedidos = peticion.body?.permisos
     exigir(Array.isArray(pedidos), 400, 'Indica los permisos.')
-    // Gestionar roles queda reservado al administrador.
-    const validos = LISTA_PERMISOS.filter((p) => p !== 'roles.gestionar' && pedidos.includes(p))
+    const validos = LISTA_PERMISOS.filter((p) => asignable(rol, p) && pedidos.includes(p))
     exigir(validos.length === new Set(pedidos).size, 400, 'Hay un permiso que no se puede asignar.')
-    await base.ejecutar('DELETE FROM permisos WHERE rol = ?', [ROL_CONFIGURABLE])
-    for (const p of validos) await base.ejecutar('INSERT INTO permisos (rol, permiso) VALUES (?, ?)', [ROL_CONFIGURABLE, p])
-    await auditar(contexto, autor, 'editar', 'roles', ROL_CONFIGURABLE, validos.join(', ') || 'sin permisos')
+    await base.ejecutar('DELETE FROM permisos WHERE rol = ?', [rol])
+    for (const p of validos) await base.ejecutar('INSERT INTO permisos (rol, permiso) VALUES (?, ?)', [rol, p])
+    await auditar(contexto, autor, 'editar', 'roles', rol, validos.join(', ') || 'sin permisos')
     return { ok: true }
   })
 }
