@@ -5,14 +5,16 @@ import { AJUSTES_BASE, type Ajustes } from '../persistencia/ajustes'
 import type { Almacen } from '../persistencia/almacen'
 import { leerEstadisticas } from '../persistencia/progreso'
 import { leerRecords } from '../persistencia/records'
+import { leerCampania } from '../taller/campania'
 
 const MODOS_TODOS = Object.keys(MODOS) as Modo[]
 
 export const leerProgresoLocal = (a: Almacen): Progreso =>
-  limpiarProgreso({ estadisticas: leerEstadisticas(a), records: Object.fromEntries(MODOS_TODOS.map((m) => [m, leerRecords(a, m)])) })
+  limpiarProgreso({ estadisticas: leerEstadisticas(a), campania: leerCampania(a), records: Object.fromEntries(MODOS_TODOS.map((m) => [m, leerRecords(a, m)])) })
 
 export function guardarProgresoLocal(a: Almacen, p: Progreso): void {
   a.guardar('estadisticas', p.estadisticas)
+  a.guardar('campania', p.campania)
   for (const modo of MODOS_TODOS) a.guardar(`records:${modo}`, p.records[modo] ?? [])
 }
 
