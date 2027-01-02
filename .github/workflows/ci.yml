@@ -14,6 +14,23 @@ jobs:
     strategy:
       matrix:
         node: [ 22, 24 ]
+    # Base desechable para que las pruebas de la API no se omitan. Los valores solo viven en esta ejecución.
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-${{ github.run_id }}
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1" --health-interval=10s --health-timeout=5s --health-retries=10
+
+    env:
+      DB_USUARIO: root
+      DB_CLAVE: ci-${{ github.run_id }}
+      DB_ADMIN_CLAVE: ci-${{ github.run_id }}
+      SECRETO: ${{ github.sha }}
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -25,6 +42,7 @@ jobs:
           cache: npm
 
       - run: npm ci
+      - run: npm run db:crear
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
