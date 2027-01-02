@@ -1,6 +1,6 @@
 /** Resumen del panel (contadores y avisos), listados y exportación CSV. */
 import type { FastifyInstance } from 'fastify'
-import type { Graficos, Resumen } from '../../../src/compartido/panel'
+import { esDeJuego, type Graficos, type Resumen } from '../../../src/compartido/panel'
 import type { Contexto } from '../../contexto'
 import { ErrorHttp, exigir } from '../../errores'
 import { exigirPermiso, permisosDe } from '../../panel/acceso'
@@ -34,7 +34,7 @@ export async function rutasListas(app: FastifyInstance, contexto: Contexto) {
   app.get('/api/panel/resumen', async (peticion): Promise<Resumen> => {
     const u = await sesiones.exigir(peticion)
     const permisos = await permisosDe(base, u)
-    exigir(permisos.length, 403, 'Tu cuenta no tiene permiso para el panel.')
+    exigir(permisos.some((p) => !esDeJuego(p)), 403, 'Tu cuenta no tiene permiso para el panel.')
     const conteos: Resumen['conteos'] = {}
     for (const [modulo, sql] of Object.entries(CONTEOS)) {
       if (permisos.includes(VISTAS[modulo].permiso)) conteos[modulo] = (await base.una<{ n: number }>(sql))!.n
