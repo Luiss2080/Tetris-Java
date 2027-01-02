@@ -10,7 +10,7 @@ import { Pie } from './Pie'
 import { useAncla } from './useAncla'
 
 export function Disposicion() {
-  const enJuego = useLocation().pathname.startsWith('/jugar')
+  const enJuego = useLocation().pathname.match(/^\/(jugar|obra)\//) !== null
   const [chat, setChat] = useState(false)
   useAncla()
   return (
