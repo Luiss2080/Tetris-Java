@@ -29,6 +29,8 @@ if (![db.database, db.user].every((n) => /^[a-z0-9_]+$/i.test(n))) throw new Err
 const admin = await mysql.createConnection({
   host: db.host, port: db.port,
   user: process.env.DB_ADMIN_USUARIO ?? 'root', password: process.env.DB_ADMIN_CLAVE ?? '',
+  // Sin TLS, la clave pública de caching_sha2 solo se pide a un MySQL de este mismo equipo.
+  allowPublicKeyRetrieval: ['127.0.0.1', 'localhost', '::1'].includes(db.host),
 })
 for (const nombre of [db.database, `${db.database}_test`]) {
   await admin.query(`CREATE DATABASE IF NOT EXISTS \`${nombre}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`)
