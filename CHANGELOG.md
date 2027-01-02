@@ -12,6 +12,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- Campaña de doce niveles con dificultades, estrellas, experiencia y rango, y niveles propios desde el panel.
+- Matriz de permisos editable para jugador y moderador, comprobada en la API.
+- Accesibilidad, perfiles de ajustes, temas Azulejo y Jardín, tutorial, atajos y avisos con deshacer.
+- Resumen de fin de partida y chat tolerante a erratas.
+
 - Lenguaje visual de la obra: bloques apilados, letreros, horno, grúa, diálogos con boca de horno, 404 y cargas propias.
 - Gráficos propios en el panel, miniaturas, avatares y pastillas en las tablas.
 - Temporada de obra (pase gratuito), encargos del día, alacena de esmaltes y sombreros.
