@@ -5,7 +5,7 @@ import { decidir } from '../ia/niveles'
 import { Piloto } from '../ia/piloto'
 import { semillaNueva } from '../motor/aleatorio'
 import type { Modo } from '../motor/modos'
-import { Partida, type Accion, type Evento } from '../motor/partida'
+import { Partida, type Accion, type Evento, type Obra } from '../motor/partida'
 import { Reproductor, type Repeticion } from '../motor/repeticion'
 import { copiar, ANCHO, type Rejilla } from '../motor/tablero'
 import type { Ajustes } from '../persistencia/ajustes'
@@ -35,9 +35,9 @@ export class Sesion {
   reservas = 0
   readonly ajustes: Ajustes
 
-  constructor(modo: Modo, ajustes: Ajustes, repeticion?: Repeticion, semilla = semillaNueva()) {
+  constructor(modo: Modo, ajustes: Ajustes, repeticion?: Repeticion, semilla = semillaNueva(), nivel?: { obra: Obra; nivelInicial: number }) {
     this.ajustes = ajustes
-    const config = { modo, semilla, reparto: ajustes.reparto, nivelInicial: ajustes.nivelInicial, fijadoInmediato: ajustes.fijadoInmediato }
+    const config = { modo, semilla, reparto: ajustes.reparto, nivelInicial: ajustes.nivelInicial, fijadoInmediato: ajustes.fijadoInmediato, ...nivel }
     if (repeticion) {
       this.reproductor = new Reproductor(repeticion)
       this.partida = this.reproductor.partida
