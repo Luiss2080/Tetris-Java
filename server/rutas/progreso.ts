@@ -5,7 +5,8 @@ import type { Contexto } from '../contexto'
 import { exigir } from '../errores'
 import { exigirPermiso } from '../panel/acceso'
 
-const MAX_AJUSTES = 4000
+// Caben las opciones activas y hasta cinco perfiles guardados.
+const MAX_AJUSTES = 14_000
 
 export async function rutasProgreso(app: FastifyInstance, contexto: Contexto) {
   const { base } = contexto
