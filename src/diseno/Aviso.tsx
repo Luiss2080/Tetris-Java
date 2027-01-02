@@ -8,7 +8,7 @@ export function Aviso() {
   const [visible, setVisible] = useState(() => localStorage.getItem(CLAVE) !== '1')
   if (!visible) return null
   return (
-    <aside aria-label="Aviso de almacenamiento" className="aparece fixed inset-x-3 bottom-20 z-30 mx-auto flex max-w-xl flex-wrap items-center justify-center gap-3 rounded-2xl border border-borde bg-panel p-3 text-center text-sm shadow-2xl sm:bottom-5">
+    <aside aria-label="Aviso de almacenamiento" className="aparece z-30 mx-auto flex max-w-xl flex-wrap items-center justify-center gap-3 border-borde bg-panel p-3 text-center text-sm max-sm:border-b sm:fixed sm:inset-x-3 sm:bottom-5 sm:rounded-2xl sm:border sm:shadow-2xl">
       <span>Sin cookies de rastreo: tus récords y ajustes se guardan en este navegador. <Link to="/cookies" className="text-maiz">Saber más</Link></span>
       <button
         type="button"
