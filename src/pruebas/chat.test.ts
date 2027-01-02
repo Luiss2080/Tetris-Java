@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { responder, type Fuente } from '../chat/conocimiento'
+import { corregir } from '../chat/corregir'
 import { avanzar, modoPara } from '../chat/guia'
 import { AJUSTES_BASE } from '../persistencia/ajustes'
 import { almacenMemoria } from '../persistencia/almacen'
@@ -24,6 +25,13 @@ describe('chat de Tito', () => {
   it('responde preguntas frecuentes y reconoce lo que no sabe', () => {
     expect(responder('¿es gratis?', fuente()).texto).toContain('Nada')
     expect(responder('zzz', fuente()).opciones?.length).toBeGreaterThan(0)
+  })
+
+  it('entiende erratas y las funciones nuevas', () => {
+    expect(corregir('contorles')).toBe('controles')
+    expect(responder('que conrtoles hay', fuente()).texto).toContain('Guardar pieza')
+    expect(responder('¿cómo va la campaña?', fuente()).enlaces?.[0].ruta).toBe('/campana')
+    expect(responder('tengo daltonismo', fuente()).enlaces?.[0].ruta).toBe('/opciones')
   })
 
   it('recorre la guía y permite corregir una respuesta', () => {
