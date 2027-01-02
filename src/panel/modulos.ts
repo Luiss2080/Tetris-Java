@@ -15,6 +15,9 @@ export interface Modulo {
 }
 
 export const GRUPOS = ['Comunidad', 'Competencia', 'Sistema'] as const
+export const DETALLE_GRUPO: Record<(typeof GRUPOS)[number], string> = {
+  Comunidad: 'Quién juega', Competencia: 'Marcas y metas', Sistema: 'Acceso y control',
+}
 
 export const INICIO: Modulo = {
   id: '', nombre: 'Inicio', grupo: 'Resumen', titulo: 'El taller del', resalte: 'horno', etiqueta: 'Resumen',
