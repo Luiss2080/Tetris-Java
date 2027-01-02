@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Confeti } from '../arte/Confeti'
 import { useAjustes } from '../estado/contexto'
@@ -37,6 +38,19 @@ function titulo({ modo, reproductor, partida }: Sesion, ganada: boolean): string
 export function FinPartida({ sesion, resumen, alRepetir, alVer, alCerrar, nota, desafio, nivel, alSeguir }: Props) {
   const siguiente = nivel && resumen.estrellas ? siguienteDe(nivel.id) : undefined
   const { partida } = sesion
+  // Quien viene soltando piezas con Espacio no debe cerrar el resumen sin verlo.
+  useEffect(() => {
+    const hasta = performance.now() + 1200
+    const frenar = (e: KeyboardEvent) => {
+      if ((e.code === 'Space' || e.code === 'Enter') && (performance.now() < hasta || e.repeat)) e.preventDefault()
+    }
+    window.addEventListener('keydown', frenar, true)
+    window.addEventListener('keyup', frenar, true)
+    return () => {
+      window.removeEventListener('keydown', frenar, true)
+      window.removeEventListener('keyup', frenar, true)
+    }
+  }, [])
   const { ajustes } = useAjustes()
   const venciste = desafio && !sesion.usoPiloto ? superado(desafio, partida.juego.puntuacion, partida.tiempoMs, resumen.ganada) : false
   const celebra = venciste || resumen.puesto === 1 || resumen.logros.length > 0 || resumen.encargos.length > 0 || !!resumen.nivelNuevo
