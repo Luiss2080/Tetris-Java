@@ -35,7 +35,7 @@ describe.skipIf(!HAY_BASE)('Matriz de permisos', () => {
     admin = await banco.registrado('jefa')
     await banco.base.ejecutar("UPDATE usuarios SET rol = 'administrador' WHERE id = ?", [admin.id])
     for (const rol of ROLES_CONFIGURABLES) {
-      cuentas[rol] = await banco.registrado(`cuenta ${rol}`)
+      cuentas[rol] = await banco.registrado(`cuenta-${rol}`)
       await banco.base.ejecutar('UPDATE usuarios SET rol = ? WHERE id = ?', [rol, cuentas[rol].id])
     }
     original = (await admin.pedir<{ matriz: Record<RolConfigurable, Permiso[]> }>('GET', '/api/panel/roles')).datos.matriz
