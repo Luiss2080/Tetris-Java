@@ -64,6 +64,9 @@ export function ModuloLista({ modulo, def }: { modulo: Modulo; def: Definicion }
     const r = a.abrir(fila)
     setAbierto('formulario' in r ? { tipo: 'formulario', fila, formulario: r.formulario } : { tipo: 'confirmar', fila, confirmar: r.confirmar })
   }
+  const editar = acciones.find((a) => a.nombre === 'Editar')
+  const filaVista = abierto?.tipo === 'ver' ? abierto.fila : null
+  const alEditar = editar && filaVista && (editar.si?.(filaVista) ?? true) ? () => actuar(editar, filaVista) : undefined
   const copiar = () => navigator.clipboard.writeText(location.href).then(() => setAviso('Enlace copiado.'), () => setAviso('No se pudo copiar el enlace.'))
 
   return (
@@ -109,7 +112,7 @@ export function ModuloLista({ modulo, def }: { modulo: Modulo; def: Definicion }
         {aviso && <Check aria-hidden className="size-4" />}{aviso}
       </p>
       {abierto && (
-        <ModalesModulo def={def} abierto={abierto} alCerrar={() => setAbierto(null)} alHecho={(texto) => { setAbierto(null); setAviso(texto); setVersion((v) => v + 1); refrescar() }} />
+        <ModalesModulo def={def} abierto={abierto} alEditar={alEditar} alCerrar={() => setAbierto(null)} alHecho={(texto) => { setAbierto(null); setAviso(texto); setVersion((v) => v + 1); refrescar() }} />
       )}
     </div>
   )
