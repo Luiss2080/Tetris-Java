@@ -1,7 +1,7 @@
 /** Lleva el progreso entre el navegador y la cuenta. Sin React. */
 import { limpiarProgreso, type Progreso } from '../compartido/fusion'
 import { MODOS, type Modo } from '../motor/modos'
-import { AJUSTES_BASE, type Ajustes } from '../persistencia/ajustes'
+import { AJUSTES_BASE, MAX_PERFILES, type Ajustes } from '../persistencia/ajustes'
 import type { Almacen } from '../persistencia/almacen'
 import { leerEstadisticas } from '../persistencia/progreso'
 import { leerRecords } from '../persistencia/records'
@@ -33,13 +33,26 @@ export function olvidarProgresoLocal(a: Almacen): void {
   a.guardar('duenio', null)
 }
 
+const perfilesSeguros = (v: unknown): Ajustes['perfiles'] =>
+  (Array.isArray(v) ? v : []).slice(0, MAX_PERFILES).flatMap((p: { nombre?: unknown; ajustes?: unknown } | null) =>
+    p && typeof p.nombre === 'string' && p.ajustes && typeof p.ajustes === 'object'
+      ? [{ nombre: p.nombre.slice(0, 24), ajustes: perfilLimpio(p.ajustes as Record<string, unknown>) }]
+      : [])
+
+function perfilLimpio(crudo: Record<string, unknown>) {
+  const copia = { ...crudo }
+  delete copia.perfiles
+  return ajustesSeguros(copia)
+}
+
 /** Preferencias llegadas del servidor: solo claves conocidas y con el mismo tipo. */
 export function ajustesSeguros(crudo: Record<string, unknown>): Partial<Ajustes> {
   const salida: Record<string, unknown> = {}
   for (const [clave, base] of Object.entries(AJUSTES_BASE)) {
     const v = crudo[clave]
     if (typeof v !== typeof base || v === null) continue
-    salida[clave] = clave === 'controles' ? { ...AJUSTES_BASE.controles, ...(v as object) } : v
+    if (clave === 'perfiles') salida[clave] = perfilesSeguros(v)
+    else salida[clave] = clave === 'controles' ? { ...AJUSTES_BASE.controles, ...(v as object) } : v
   }
   return salida as Partial<Ajustes>
 }
