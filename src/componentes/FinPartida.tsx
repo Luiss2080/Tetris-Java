@@ -26,8 +26,9 @@ interface Props {
   alSeguir?: (id: string) => void
 }
 
-function titulo({ modo, reproductor, partida }: Sesion, ganada: boolean): string {
+function titulo({ modo, reproductor, partida, usoPiloto }: Sesion, ganada: boolean): string {
   if (reproductor) return 'Fin de la repetición'
+  if (partida.config.obra && ganada && usoPiloto) return 'Lo terminó el piloto'
   if (partida.config.obra) return ganada ? 'Nivel superado' : 'El nivel queda pendiente'
   if (modo === 'duelo') return ganada ? 'Ganaste el duelo' : 'Ganó el piloto'
   if (modo === 'sprint' && ganada) return '40 hiladas listas'
